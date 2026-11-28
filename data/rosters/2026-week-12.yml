@@ -1,6 +1,6 @@
 season: 2026
 week: 12
-captured_at: '2026-11-28T05:28:55+00:00'
+captured_at: '2026-11-28T16:29:07+00:00'
 rosters:
 - manager_id: '{1C08B299-B471-49F1-88B2-99B47149F176}'
   team_id: 1
@@ -33,7 +33,7 @@ rosters:
   - player: Mike Evans
     pos: WR
     starter: true
-    proj: 11.09
+    proj: 11.11
     actual: null
     injury: QUESTIONABLE
     pro_team: SF
@@ -121,7 +121,7 @@ rosters:
   - player: Giants D/ST
     pos: D/ST
     starter: true
-    proj: 6.9
+    proj: 6.99
     actual: null
     injury: ''
     pro_team: NYG
@@ -273,7 +273,7 @@ rosters:
   - player: Christian McCaffrey
     pos: RB
     starter: true
-    proj: 16.49
+    proj: 16.5
     actual: null
     injury: ''
     pro_team: SF
@@ -385,7 +385,7 @@ rosters:
   - player: Patriots D/ST
     pos: D/ST
     starter: true
-    proj: 5.84
+    proj: 5.93
     actual: null
     injury: ''
     pro_team: NE
@@ -477,7 +477,7 @@ rosters:
   - player: C.J. Stroud
     pos: QB
     starter: true
-    proj: 23.8
+    proj: 23.79
     actual: null
     injury: ''
     pro_team: HOU
@@ -493,7 +493,7 @@ rosters:
   - player: Kimani Vidal
     pos: RB
     starter: false
-    proj: 6.09
+    proj: 9.3
     actual: null
     injury: ''
     pro_team: LAC
@@ -561,7 +561,7 @@ rosters:
   - player: Vikings D/ST
     pos: D/ST
     starter: true
-    proj: 6.39
+    proj: 6.38
     actual: null
     injury: ''
     pro_team: MIN
@@ -577,7 +577,7 @@ rosters:
   - player: Omarion Hampton
     pos: RB
     starter: true
-    proj: 11.96
+    proj: 12.99
     actual: null
     injury: ''
     pro_team: LAC
@@ -585,7 +585,7 @@ rosters:
   - player: George Kittle
     pos: TE
     starter: true
-    proj: 10.21
+    proj: 10.23
     actual: null
     injury: ''
     pro_team: SF
@@ -701,7 +701,7 @@ rosters:
   - player: Rhamondre Stevenson
     pos: RB
     starter: false
-    proj: 11.62
+    proj: 11.63
     actual: null
     injury: ''
     pro_team: NE
@@ -881,7 +881,7 @@ rosters:
   - player: Keenan Allen
     pos: WR
     starter: false
-    proj: 4.72
+    proj: 4.73
     actual: null
     injury: ''
     pro_team: SF
@@ -925,7 +925,7 @@ rosters:
   - player: Jonathan Taylor
     pos: RB
     starter: true
-    proj: 13.03
+    proj: 13.02
     actual: null
     injury: ''
     pro_team: IND
@@ -981,7 +981,7 @@ rosters:
   - player: Deebo Samuel Sr.
     pos: WR
     starter: true
-    proj: 9.58
+    proj: 9.59
     actual: null
     injury: ''
     pro_team: SF
@@ -1029,7 +1029,7 @@ rosters:
   - player: Tank Dell
     pos: WR
     starter: false
-    proj: 8.76
+    proj: 8.75
     actual: null
     injury: ''
     pro_team: HOU
@@ -1145,7 +1145,7 @@ rosters:
   - player: Seahawks D/ST
     pos: D/ST
     starter: false
-    proj: 6.29
+    proj: 6.27
     actual: null
     injury: ''
     pro_team: SEA
@@ -1453,7 +1453,7 @@ rosters:
   - player: Nico Collins
     pos: WR
     starter: true
-    proj: 12.88
+    proj: 12.87
     actual: null
     injury: ''
     pro_team: HOU
@@ -1477,7 +1477,7 @@ rosters:
   - player: Rams D/ST
     pos: D/ST
     starter: false
-    proj: 7.72
+    proj: 7.63
     actual: 12.0
     injury: ''
     pro_team: LAR
