@@ -478,6 +478,12 @@ detail:
         - James Cook III
     - week: 12
       parties:
+      - owner_id: alexandra
+        owner_name: Lexi
+        team: Cornstar
+        gave: []
+    - week: 12
+      parties:
       - owner_id: gganoom
         owner_name: Grant
         team: One Big Beautiful Dillbot
@@ -581,7 +587,7 @@ detail:
       conditions:
       - label: Dillon beats Grant in Week 12
         status: open
-        lean: ahead
+        lean: behind
       - label: Dillon beats Grant again in Week 13
         status: open
         lean: null
@@ -593,7 +599,7 @@ detail:
         lean: null
       - label: Jono loses to Jack (Week 12) or Lexi (Week 13)
         status: open
-        lean: null
+        lean: ahead
       - label: 'Trevor loses at least two of three: Lexi, Jack, Shawnee'
         status: open
         lean: null
