@@ -51,192 +51,192 @@ detail:
       logo: https://g.espncdn.com/lm-static/logo-packs/ffl/BoneHeads-ToddDetwiler/BoneHeads-07a.svg
       owner_id: jackperkins74
       owner_name: Jack
-      record: 9-2
-      pct: 0.8181818181818182
+      record: 10-2
+      pct: 0.8333333333333334
       tag: null
       gb: —
-      pct_str: '.818'
-      pf: 1502.3
+      pct_str: '.833'
+      pf: 1616.1
       pf_color: '#ee6b3b'
-      pa: 1215.3
-      pa_color: '#fac672'
-      all_play: 84-36-1
+      pa: 1315.0
+      pa_color: '#fac168'
+      all_play: 89-42-1
     - &id002
       finish: 2
       team: Tuten Your Mother, Respectfully
       logo: https://www.thedrawplay.com/wp-content/uploads/2021/08/Dolphins-3.png
       owner_id: zachzoske
       owner_name: Zach
-      record: 9-2
-      pct: 0.8181818181818182
+      record: 9-3
+      pct: 0.75
       tag: null
-      gb: —
-      pct_str: '.818'
-      pf: 1431.7
-      pf_color: '#f17f40'
-      pa: 1153.1
-      pa_color: '#fce6c2'
-      all_play: 86-35
+      gb: '1'
+      pct_str: '.750'
+      pf: 1556.1
+      pf_color: '#f07c3f'
+      pa: 1285.6
+      pa_color: '#fbce87'
+      all_play: 93-39
     - &id003
       finish: 3
       team: The People's Commissioner
       logo: https://g.espncdn.com/lm-static/logo-packs/core/DIS_Avengers_EndGame/DIS_Avengers_EndGame_Thanos.svg
       owner_id: sturmanator15
       owner_name: Wade
-      record: 7-4
-      pct: 0.6363636363636364
+      record: 8-4
+      pct: 0.6666666666666666
       tag: null
       gb: '2'
-      pct_str: '.636'
-      pf: 1448.8
-      pf_color: '#f07a3f'
-      pa: 1345.7
-      pa_color: '#ef743d'
-      all_play: 88-33
-    - &id004
-      finish: 4
+      pct_str: '.667'
+      pf: 1600.0
+      pf_color: '#ef6f3c'
+      pa: 1455.9
+      pa_color: '#f07a3f'
+      all_play: 97-35
+    - &id005
+      finish: 5
       team: Trick or Trick It’s Mike Vick
       logo: http://orig09.deviantart.net/9f0a/f/2009/034/b/b/michael_vick__pokemon_trainer_by_o12t14a86.jpg
       owner_id: whowonthelastsuperbowl
       owner_name: Nate
-      record: 7-4
-      pct: 0.6363636363636364
+      record: 7-5
+      pct: 0.5833333333333334
       tag: null
-      gb: '2'
-      pct_str: '.636'
-      pf: 1294.1
-      pf_color: '#f6a549'
-      pa: 1217.2
-      pa_color: '#fac570'
-      all_play: 63-58
-    - &id005
-      finish: 5
+      gb: '3'
+      pct_str: '.583'
+      pf: 1408.0
+      pf_color: '#f6a449'
+      pa: 1372.7
+      pa_color: '#f7a649'
+      all_play: 69-63
+    - &id004
+      finish: 4
       team: One Big Beautiful Dillbot
       logo: https://g.espncdn.com/lm-static/logo-packs/ffl/SmackTalk-LeoEspinosa/u_mad_bro-09.svg
       owner_id: gganoom
       owner_name: Grant
-      record: 6-5
-      pct: 0.5454545454545454
+      record: 7-5
+      pct: 0.5833333333333334
       tag: null
       gb: '3'
-      pct_str: '.545'
-      pf: 1341.9
-      pf_color: '#f59846'
-      pa: 1129.4
+      pct_str: '.583'
+      pf: 1446.5
+      pf_color: '#f59a46'
+      pa: 1199.0
       pa_color: '#fdf3e0'
-      all_play: 73-47-1
-    - &id006
-      finish: 6
+      all_play: 76-55-1
+    - &id009
+      finish: 9
       team: Return of the IDP
       logo: http://a.espncdn.com/photo/2012/0907/simmons_iliustration_g_mp_640.jpg
       owner_id: schirmerj
       owner_name: Jono
-      record: 5-6
-      pct: 0.45454545454545453
+      record: 5-7
+      pct: 0.4166666666666667
       tag: null
-      gb: '4'
-      pct_str: '.455'
-      pf: 1251.2
-      pf_color: '#f8b14c'
-      pa: 1350.3
-      pa_color: '#ef713c'
-      all_play: 59-62
-    - &id007
-      finish: 7
+      gb: '5'
+      pct_str: '.417'
+      pf: 1350.9
+      pf_color: '#f9b44d'
+      pa: 1464.1
+      pa_color: '#f0763e'
+      all_play: 60-72
+    - &id006
+      finish: 6
       team: I am dead inside
       logo: https://i.pinimg.com/564x/0b/e6/03/0be603a7f804d6d4b34b6f09510859ce.jpg
       owner_id: purpsworth
       owner_name: Trevor
-      record: 5-6
-      pct: 0.45454545454545453
+      record: 6-6
+      pct: 0.5
       tag: null
       gb: '4'
-      pct_str: '.455'
-      pf: 1106.3
-      pf_color: '#fbd292'
-      pa: 1191.0
-      pa_color: '#fbd291'
-      all_play: 38-83
-    - &id009
-      finish: 9
+      pct_str: '.500'
+      pf: 1272.8
+      pf_color: '#fac674'
+      pa: 1294.2
+      pa_color: '#faca7e'
+      all_play: 49-83
+    - &id008
+      finish: 8
       team: Swift kick in the Dak
       logo: https://g.espncdn.com/lm-static/logo-packs/ffl/Talent-ChipWass/talent-russini_2.svg
       owner_id: shawne2520997
       owner_name: Shawnee
-      record: 4-7
-      pct: 0.36363636363636365
+      record: 5-7
+      pct: 0.4166666666666667
       tag: null
       gb: '5'
-      pct_str: '.364'
-      pf: 1270.0
-      pf_color: '#f7ac4a'
-      pa: 1312.6
-      pa_color: '#f38a42'
-      all_play: 57-64
-    - &id008
-      finish: 8
+      pct_str: '.417'
+      pf: 1425.5
+      pf_color: '#f6a048'
+      pa: 1426.5
+      pa_color: '#f28942'
+      all_play: 67-65
+    - &id007
+      finish: 7
       team: Remember the Nice Guys, ChatGPT
       logo: http://news.images.itv.com/image/file/662476/stream_img.jpg
       owner_id: kevbots22
       owner_name: Kevin
-      record: 4-6-1
-      pct: 0.4090909090909091
+      record: 5-6-1
+      pct: 0.4583333333333333
       tag: null
       gb: '4.5'
-      pct_str: '.409'
-      pf: 1243.4
-      pf_color: '#f9b34c'
-      pa: 1359.9
+      pct_str: '.458'
+      pf: 1375.9
+      pf_color: '#f8ad4b'
+      pa: 1484.3
       pa_color: '#ee6b3b'
-      all_play: 64-56-1
+      all_play: 72-59-1
     - &id010
       finish: 10
       team: Cornstar
       logo: https://g.espncdn.com/lm-static/logo-packs/ffl/MickeyAndDonald-Disney/Disney-03.svg
       owner_id: alexandra
       owner_name: Lexi
-      record: 4-7
-      pct: 0.36363636363636365
+      record: 4-8
+      pct: 0.3333333333333333
       tag: null
-      gb: '5'
-      pct_str: '.364'
-      pf: 1193.6
-      pf_color: '#fabf62'
-      pa: 1255.7
-      pa_color: '#f8af4b'
-      all_play: 51-70
+      gb: '6'
+      pct_str: '.333'
+      pf: 1296.8
+      pf_color: '#fac167'
+      pa: 1422.2
+      pa_color: '#f38c43'
+      all_play: 53-79
     - &id011
       finish: 11
       team: Im Bleeding Making Me the Shiva
       logo: https://mystique-api.fantasy.espn.com/apis/v1/domains/lm/images/7062ab60-dd9b-11f1-8902-81b7ea60f4aa
       owner_id: theoceanpulse
       owner_name: Dillon
-      record: 3-7-1
-      pct: 0.3181818181818182
+      record: 3-8-1
+      pct: 0.2916666666666667
       tag: null
-      gb: '5.5'
-      pct_str: '.318'
-      pf: 1099.4
-      pf_color: '#fbd495'
-      pa: 1297.3
-      pa_color: '#f49445'
-      all_play: 37-83-1
+      gb: '6.5'
+      pct_str: '.292'
+      pf: 1169.0
+      pf_color: '#fcddac'
+      pa: 1401.9
+      pa_color: '#f49645'
+      all_play: 37-94-1
     - &id012
       finish: 12
       team: 2x Runner Up
       logo: https://g.espncdn.com/s/ffllm/logos/TeamMascots-RobbHarskamp/Team_Mascots-08.svg
       owner_id: lukstein
       owner_name: Luke
-      record: 2-9
-      pct: 0.18181818181818182
+      record: 2-10
+      pct: 0.16666666666666666
       tag: null
-      gb: '7'
-      pct_str: '.182'
-      pf: 962.4
+      gb: '8'
+      pct_str: '.167'
+      pf: 1072.6
       pf_color: '#fdf3e0'
-      pa: 1317.6
-      pa_color: '#f28742'
-      all_play: 24-97
+      pa: 1468.8
+      pa_color: '#ef733d'
+      all_play: 28-104
     standings_rows:
     - *id001
     - *id002
@@ -252,7 +252,7 @@ detail:
     - *id012
     notes:
     - Lexi joined the league; Henry departed (RIP King of the league).
-    weeks_played: 11
+    weeks_played: 12
     draft_order:
     - pick: 1
       owner_id: jackperkins74
@@ -481,7 +481,13 @@ detail:
       - owner_id: alexandra
         owner_name: Lexi
         team: Cornstar
-        gave: []
+        gave:
+        - Jeremiyah Love
+      - owner_id: jackperkins74
+        owner_name: Jack
+        team: Skatt
+        gave:
+        - Travis Etienne Jr.
     - week: 12
       parties:
       - owner_id: gganoom
@@ -573,137 +579,115 @@ detail:
     sacko: null
     bracket: null
     paths:
-    - fid: theoceanpulse
-      title: Dillon's Run to the Playoffs
-      nav: Dillon
-      intro: 'The only way in is the 5th seed at 6-7-1: Dillon wins out, and everyone
-        outside the top four finishes below him. Every box has to get checked.'
-      footnote: 'Technically there''s also the points route: finish with more points
-        than everyone outside the top five. Dillon is one of the league''s lowest
-        scorers, so this is the realistic one.'
-      in_text: Every box checked. He's in.
-      out_text: The run is over.
+    - fid: jackperkins74
+      title: Jack's Run to a Bye
+      nav: Jack
+      goal: bye
+      intro: 'Jack clinched a playoff spot weeks ago, so his run is for a first-round
+        bye: a top-two seed by record. One box locks it up, whatever anyone scores.'
+      footnote: ''
+      in_text: Box checked. He's locked in for a bye.
+      out_text: 'Not locked: the bye comes down to tiebreakers on points.'
+      final_text: null
       status: alive
       final: false
+      chance: 0.947
       done: 0
-      total: 9
+      total: 1
       conditions:
-      - label: Dillon beats Grant in Week 12
-        status: open
-        lean: behind
-        detail: null
-      - label: Dillon beats Grant again in Week 13
+      - label: Jack wins one more, or Wade drops one
         status: open
         lean: null
         detail: null
-      - label: Dillon beats Jono in Week 14
-        status: open
-        lean: null
-        detail: null
-      - label: Nate beats Grant in Week 14, so Grant finishes 6-8
-        status: open
-        lean: null
-        detail: null
-      - label: Jono loses to Jack (Week 12) or Lexi (Week 13)
-        status: open
-        lean: ahead
-        detail: null
-      - label: 'Trevor loses at least two of three: Lexi, Jack, Shawnee'
-        status: open
-        lean: null
-        detail: null
-      - label: 'Kevin wins at most one of three: Zach, Wade, Luke (at 6-7-1 he''d
-          win the tiebreak on points)'
-        status: open
-        lean: null
-        detail: null
-      - label: 'Shawnee loses at least one of three: Nate, Luke, Trevor'
-        status: open
-        lean: null
-        detail: null
-      - label: 'Lexi loses at least one of three: Trevor, Jono, Wade'
-        status: open
-        lean: ahead
-        detail: null
-    - fid: kevbots22
-      title: Kevin's Run to the Playoffs
-      nav: Kevin
-      intro: 'The record route is the 5th seed at 7-6-1: Kevin wins out, and only
-        four teams finish ahead of him. Every box has to get checked.'
-      footnote: 'The other route is the points wildcard: finish with more points than
-        every team outside the top five. That one''s a race, not a checklist; the
-        forecast''s PF Back column tracks it.'
-      in_text: Every box checked. He's in.
-      out_text: The record route is closed. Only the points route is left.
+        kind: any
+        options:
+        - label: 'Jack wins one of his last two: Trevor, then Zach'
+          status: open
+          detail: null
+          chance: 0.903
+        - label: 'Wade drops one of his last two: Kevin, then Lexi'
+          status: open
+          detail: null
+          chance: 0.459
+        chance: 0.947
+    - fid: zachzoske
+      title: Zach's Run to a Bye
+      nav: Zach
+      goal: bye
+      intro: 'Zach has clinched a playoff spot, so his run is for a first-round bye:
+        a top-two seed by record. Check the box and the bye is locked, whatever anyone
+        scores; miss it and it can still happen, but on tiebreakers.'
+      footnote: ''
+      in_text: Box checked. He's locked in for a bye.
+      out_text: 'Not locked: the bye comes down to tiebreakers on points.'
+      final_text: null
       status: alive
       final: false
+      chance: 0.533
       done: 0
-      total: 6
+      total: 1
       conditions:
-      - label: Kevin beats Zach in Week 12
-        status: open
-        lean: ahead
-        detail: null
-      - label: Kevin beats Wade in Week 13
+      - label: Any one of these three
         status: open
         lean: null
         detail: null
-      - label: Kevin beats Luke in Week 14
-        status: open
-        lean: null
-        detail: null
-      - label: 'Nate or Grant finishes 7-7: Nate loses out (Shawnee, Zach, Grant),
-          or Grant wins only one of his last three (Dillon, Dillon, Nate)'
-        status: open
-        lean: null
-        detail: null
-      - label: 'Trevor drops at least one of three: Lexi, Jack, Shawnee'
-        status: open
-        lean: null
-        detail: null
-      - label: 'Jono drops at least one of three: Jack, Lexi, Dillon'
-        status: open
-        lean: ahead
-        detail: null
-    - fid: purpsworth
-      title: Trevor's Run to the Playoffs
-      nav: Trevor
-      intro: 'The only way in is the 5th seed at 8-6: Trevor wins out, and only four
-        teams finish ahead of him. A tie at 8-6 goes to the other team on points,
-        so Trevor needs everyone else at 7 wins or fewer. Every box has to get checked.'
-      footnote: Trevor is too far back on points to chase the 6th seed, so this is
-        the realistic route.
-      in_text: Every box checked. He's in.
-      out_text: The run is over.
+        kind: any
+        options:
+        - label: 'Zach wins out: Nate, then Jack'
+          status: open
+          detail: null
+          chance: 0.29
+        - label: Zach wins one, and Wade drops one
+          status: open
+          detail: null
+          chance: 0.367
+        - label: Wade loses out, Dillon beats Grant, and Grant beats Nate
+          status: open
+          detail: null
+          chance: 0.015
+        chance: 0.533
+    - fid: sturmanator15
+      title: Wade's Run to a Bye
+      nav: Wade
+      goal: bye
+      intro: Wade clinches a playoff spot with one more win, or a single Trevor loss.
+        The bigger prize is a first-round bye, and the only way to lock one up is
+        to win out while Zach loses out. Anything less and a bye comes down to tiebreakers
+        on points.
+      footnote: ''
+      in_text: Every box checked. He's locked in for a bye.
+      out_text: 'Not locked: a bye would come down to tiebreakers on points.'
+      final_text: null
       status: alive
       final: false
+      chance: 0.121
       done: 0
-      total: 5
+      total: 4
       conditions:
-      - label: Trevor beats Lexi in Week 12
-        status: open
-        lean: ahead
-        detail: null
-      - label: Trevor beats Jack in Week 13
+      - label: Wade beats Kevin in Week 13
         status: open
         lean: null
         detail: null
-      - label: Trevor beats Shawnee in Week 14
+        chance: 0.707
+      - label: Wade beats Lexi in Week 14
         status: open
         lean: null
         detail: null
-      - label: 'Nate or Grant finishes 7-7: Nate loses out (Shawnee, Zach, Grant),
-          or Grant wins only one of his last three (Dillon, Dillon, Nate)'
+        chance: 0.757
+      - label: Zach loses to Nate in Week 13
         status: open
         lean: null
         detail: null
-      - label: 'Jono drops at least one of three: Jack, Lexi, Dillon'
+        chance: 0.371
+      - label: Zach loses to Jack in Week 14
         status: open
-        lean: ahead
+        lean: null
         detail: null
+        chance: 0.551
     - fid: gganoom
       title: Grant's Lock
       nav: Grant
+      goal: playoffs
       intro: Grant is a near-lock. Check both boxes and he's in no matter what anyone
         scores. Miss one and he's still very likely in, but it would come down to
         points and tiebreakers.
@@ -711,23 +695,47 @@ detail:
       in_text: Both boxes checked. He's locked in.
       out_text: 'Not locked: it comes down to points and tiebreakers now. He''s still
         a big favorite.'
+      final_text: null
       status: alive
       final: false
+      chance: 0.8
       done: 0
       total: 2
       conditions:
-      - label: 'Grant wins one of his last two: Dillon (Week 13) or Nate (Week 14)'
+      - label: Grant wins one of his last two
         status: open
         lean: null
         detail: null
-      - label: 'Trevor drops at least one of his last two: Jack (Week 13) or Shawnee
-          (Week 14)'
+        kind: any
+        options:
+        - label: Grant beats Dillon in Week 13
+          status: open
+          detail: null
+          chance: 0.735
+        - label: Grant beats Nate in Week 14
+          status: open
+          detail: null
+          chance: 0.528
+        chance: 0.872
+      - label: Trevor drops one of his last two
         status: open
         lean: null
         detail: null
+        kind: any
+        options:
+        - label: Jack beats Trevor in Week 13
+          status: open
+          detail: null
+          chance: 0.782
+        - label: Shawnee beats Trevor in Week 14
+          status: open
+          detail: null
+          chance: 0.636
+        chance: 0.917
     - fid: whowonthelastsuperbowl
       title: Nate's Lock
       nav: Nate
+      goal: playoffs
       intro: Nate is a near-lock. Check both boxes and he's in no matter what anyone
         scores. Miss one and he's still likely in, but it would come down to points
         and tiebreakers.
@@ -735,23 +743,168 @@ detail:
       in_text: Both boxes checked. He's locked in.
       out_text: 'Not locked: it comes down to points and tiebreakers now. He''s still
         a favorite.'
+      final_text: null
       status: alive
       final: false
+      chance: 0.614
       done: 0
       total: 2
       conditions:
-      - label: 'Nate wins one of his last two: Zach (Week 13) or Grant (Week 14)'
+      - label: Nate wins one of his last two
         status: open
         lean: null
         detail: null
-      - label: 'Trevor drops at least one of his last two: Jack (Week 13) or Shawnee
-          (Week 14)'
+        kind: any
+        options:
+        - label: Nate beats Zach in Week 13
+          status: open
+          detail: null
+          chance: 0.371
+        - label: Nate beats Grant in Week 14
+          status: open
+          detail: null
+          chance: 0.472
+        chance: 0.667
+      - label: Trevor drops one of his last two
         status: open
         lean: null
         detail: null
+        kind: any
+        options:
+        - label: Jack beats Trevor in Week 13
+          status: open
+          detail: null
+          chance: 0.782
+        - label: Shawnee beats Trevor in Week 14
+          status: open
+          detail: null
+          chance: 0.636
+        chance: 0.917
+    - fid: purpsworth
+      title: Trevor's Run to the Playoffs
+      nav: Trevor
+      goal: playoffs
+      intro: 'The only way in is the 5th seed at 8-6: Trevor wins out, and only four
+        teams finish ahead of him. A tie at 8-6 goes to the other team on points,
+        so Trevor needs everyone else at 7 wins or fewer. Every box has to get checked.'
+      footnote: Trevor is too far back on points to chase the 6th seed, so this is
+        the realistic route.
+      in_text: Every box checked. He's in.
+      out_text: The run is over.
+      final_text: null
+      status: alive
+      final: false
+      chance: 0.041
+      done: 2
+      total: 5
+      conditions:
+      - label: Trevor beats Lexi in Week 12
+        status: done
+        lean: null
+        detail: null
+        chance: null
+      - label: Trevor beats Jack in Week 13
+        status: open
+        lean: null
+        detail: null
+        chance: 0.217
+      - label: Trevor beats Shawnee in Week 14
+        status: open
+        lean: null
+        detail: null
+        chance: 0.364
+      - label: Nate or Grant finishes 7-7
+        status: open
+        lean: null
+        detail: null
+        kind: any
+        options:
+        - label: 'Nate loses his last two: Zach, then Grant'
+          status: open
+          detail: null
+          chance: 0.333
+        - label: 'Grant loses his last two: Dillon, then Nate'
+          status: open
+          detail: null
+          chance: 0.129
+        chance: 0.461
+      - label: 'Jono drops at least one of three: Jack, Lexi, Dillon'
+        status: done
+        lean: null
+        detail: null
+        chance: null
+    - fid: kevbots22
+      title: Kevin's Run to the Playoffs
+      nav: Kevin
+      goal: playoffs
+      intro: 'The record route is the 5th seed at 7-6-1: Kevin wins out, and only
+        four teams finish ahead of him. Every box has to get checked.'
+      footnote: 'The other route is the points wildcard: finish with more points than
+        every team outside the top five. That one''s a race, not a checklist; the
+        forecast''s PF Back column tracks it.'
+      in_text: Every box checked. He's in.
+      out_text: The record route is closed. Only the points route is left.
+      final_text: null
+      status: alive
+      final: false
+      chance: 0.103
+      done: 2
+      total: 6
+      conditions:
+      - label: Kevin beats Zach in Week 12
+        status: done
+        lean: null
+        detail: null
+        chance: null
+      - label: Kevin beats Wade in Week 13
+        status: open
+        lean: null
+        detail: null
+        chance: 0.293
+      - label: Kevin beats Luke in Week 14
+        status: open
+        lean: null
+        detail: null
+        chance: 0.776
+      - label: Nate or Grant finishes 7-7
+        status: open
+        lean: null
+        detail: null
+        kind: any
+        options:
+        - label: 'Nate loses his last two: Zach, then Grant'
+          status: open
+          detail: null
+          chance: 0.333
+        - label: 'Grant loses his last two: Dillon, then Nate'
+          status: open
+          detail: null
+          chance: 0.129
+        chance: 0.461
+      - label: Trevor drops one of his last two
+        status: open
+        lean: null
+        detail: null
+        kind: any
+        options:
+        - label: Jack beats Trevor in Week 13
+          status: open
+          detail: null
+          chance: 0.782
+        - label: Shawnee beats Trevor in Week 14
+          status: open
+          detail: null
+          chance: 0.636
+        chance: 0.917
+      - label: 'Jono drops at least one of three: Jack, Lexi, Dillon'
+        status: done
+        lean: null
+        detail: null
+        chance: null
     - fid: shawne2520997
       title: Shawnee's Run to the Playoffs
       nav: Shawnee
+      goal: playoffs
       intro: Shawnee holds the 6th seed, which goes to the team with the most points
         outside the top five by record. To keep it, she has to finish with more points
         than every team that doesn't make the top five. No result on the field locks
@@ -761,8 +914,10 @@ detail:
         out. If that comes through, the points boxes stop mattering.'
       in_text: Every box checked. She's in.
       out_text: She's out on points.
+      final_text: null
       status: alive
       final: false
+      chance: 0.885
       done: 0
       total: 7
       conditions:
@@ -770,33 +925,91 @@ detail:
         status: open
         lean: ahead
         detail: Ahead by 49.6
+        kind: any
+        options:
+        - label: Shawnee outscores Kevin on the season
+          status: open
+          detail: Ahead by 49.6
+          chance: 0.905
+        - label: Kevin makes the top five
+          status: open
+          detail: null
+          chance: 0.103
+        chance: 0.928
       - label: More points than Jono, unless Jono makes the top five
         status: open
         lean: ahead
         detail: Ahead by 74.6
+        kind: any
+        options:
+        - label: Shawnee outscores Jono on the season
+          status: open
+          detail: Ahead by 74.6
+          chance: 0.979
+        - label: Jono makes the top five
+          status: open
+          detail: null
+          chance: 0.009
+        chance: 0.981
       - label: More points than Trevor, unless Trevor makes the top five
         status: open
         lean: ahead
         detail: Ahead by 152.7
+        kind: any
+        options:
+        - label: Shawnee outscores Trevor on the season
+          status: open
+          detail: Ahead by 152.7
+          chance: 1.0
+        - label: Trevor makes the top five
+          status: open
+          detail: null
+          chance: 0.041
+        chance: 1.0
       - label: Grant makes the top five, or she finishes with more points than him
         status: open
         lean: null
         detail: Behind by 21.0
+        kind: any
+        options:
+        - label: Grant makes the top five
+          status: open
+          detail: null
+          chance: 0.921
+        - label: Shawnee outscores Grant on the season
+          status: open
+          detail: Behind by 21.0
+          chance: 0.296
+        chance: 0.984
       - label: Nate makes the top five, or she finishes with more points than him
         status: open
         lean: ahead
         detail: Ahead by 17.5
+        kind: any
+        options:
+        - label: Nate makes the top five
+          status: open
+          detail: null
+          chance: 0.765
+        - label: Shawnee outscores Nate on the season
+          status: open
+          detail: Ahead by 17.5
+          chance: 0.681
+        chance: 0.979
       - label: Jack, Zach and Wade all finish in the top five
         status: open
         lean: null
         detail: null
+        chance: 1.0
       - label: More points than Lexi, Dillon and Luke
         status: open
         lean: ahead
         detail: Ahead by 128.7
+        chance: 1.0
     - fid: schirmerj
       title: Jono's Run to the Playoffs
       nav: Jono
+      goal: playoffs
       intro: 'Jono can''t climb into the top five on wins alone, so the realistic
         way in is the 6th seed: the most points of any team outside the top five.
         That means finishing with more points than every team that doesn''t make the
@@ -808,8 +1021,10 @@ detail:
         points boxes stop mattering.'
       in_text: Every box checked. He's in.
       out_text: He's out on points.
+      final_text: null
       status: alive
       final: false
+      chance: 0.026
       done: 0
       total: 7
       conditions:
@@ -817,30 +1032,215 @@ detail:
         status: open
         lean: null
         detail: Behind by 74.6
+        kind: any
+        options:
+        - label: Jono outscores Shawnee on the season
+          status: open
+          detail: Behind by 74.6
+          chance: 0.021
+        - label: Shawnee makes the top five
+          status: open
+          detail: null
+          chance: 0.161
+        chance: 0.182
       - label: More points than Kevin, unless Kevin makes the top five
         status: open
         lean: null
         detail: Behind by 25.0
+        kind: any
+        options:
+        - label: Jono outscores Kevin on the season
+          status: open
+          detail: Behind by 25.0
+          chance: 0.246
+        - label: Kevin makes the top five
+          status: open
+          detail: null
+          chance: 0.103
+        chance: 0.337
       - label: More points than Trevor, unless Trevor makes the top five
         status: open
         lean: ahead
         detail: Ahead by 78.1
+        kind: any
+        options:
+        - label: Jono outscores Trevor on the season
+          status: open
+          detail: Ahead by 78.1
+          chance: 0.981
+        - label: Trevor makes the top five
+          status: open
+          detail: null
+          chance: 0.041
+        chance: 0.985
       - label: Grant makes the top five, or Jono finishes with more points than him
         status: open
         lean: null
         detail: Behind by 95.6
+        kind: any
+        options:
+        - label: Grant makes the top five
+          status: open
+          detail: null
+          chance: 0.921
+        - label: Jono outscores Grant on the season
+          status: open
+          detail: Behind by 95.6
+          chance: 0.006
+        chance: 0.924
       - label: Nate makes the top five, or Jono finishes with more points than him
         status: open
         lean: null
         detail: Behind by 57.1
+        kind: any
+        options:
+        - label: Nate makes the top five
+          status: open
+          detail: null
+          chance: 0.765
+        - label: Jono outscores Nate on the season
+          status: open
+          detail: Behind by 57.1
+          chance: 0.064
+        chance: 0.805
       - label: Jack, Zach and Wade all finish in the top five
         status: open
         lean: null
         detail: null
+        chance: 1.0
       - label: More points than Lexi, Dillon and Luke
         status: open
         lean: ahead
         detail: Ahead by 54.1
+        chance: 0.919
+    - fid: alexandra
+      title: Lexi's Escape from the Sacko Bye
+      nav: Lexi
+      goal: avoid_sacko_bye
+      intro: The bottom two by record get the Sacko bye, which skips the Sacko bracket's
+        first round and lands one loss from the Sacko final. To stay out of it, Lexi
+        has to finish ahead of at least two teams, by wins and then by points. Luke
+        is the first; she needs one more.
+      footnote: Winning the 6th seed would get her out of it too, but that's a points
+        race she's a long way back in.
+      in_text: Both boxes checked. She's out of the Sacko bye.
+      out_text: The Sacko bye is hers.
+      final_text: null
+      status: alive
+      final: false
+      chance: 0.754
+      done: 0
+      total: 2
+      conditions:
+      - label: Finish ahead of Luke
+        status: open
+        lean: null
+        detail: 2 games ahead
+        chance: 1.0
+      - label: Finish ahead of one more team
+        status: open
+        lean: null
+        detail: 0.5 games ahead
+        kind: any
+        options:
+        - label: Ahead of Dillon
+          status: open
+          detail: 0.5 games ahead
+          chance: 0.746
+        - label: Ahead of Jono
+          status: open
+          detail: 1 game back
+          chance: 0.08
+        - label: Ahead of Shawnee
+          status: open
+          detail: 1 game back
+          chance: 0.007
+        - label: Ahead of Kevin
+          status: open
+          detail: 1.5 games back
+          chance: 0.017
+        - label: Ahead of Trevor
+          status: open
+          detail: 2 games back
+          chance: 0.056
+        chance: 0.754
+    - fid: theoceanpulse
+      title: Dillon's Escape from the Sacko Bye
+      nav: Dillon
+      goal: avoid_sacko_bye
+      intro: 'The bottom two by record get the Sacko bye, which skips the Sacko bracket''s
+        first round and lands one loss from the Sacko final. To stay out of it, Dillon
+        has to finish ahead of at least two teams, by wins and then by points: Luke,
+        and one more.'
+      footnote: 'His run to the playoffs ended in Week 12, so this is the race that''s
+        left. Trevor is out of reach: he already has more wins than Dillon can get
+        to.'
+      in_text: Both boxes checked. He's out of the Sacko bye.
+      out_text: The Sacko bye is his.
+      final_text: null
+      status: alive
+      final: false
+      chance: 0.265
+      done: 0
+      total: 2
+      conditions:
+      - label: Finish ahead of Luke
+        status: open
+        lean: null
+        detail: 1.5 games ahead
+        chance: 0.977
+      - label: Finish ahead of one more team
+        status: open
+        lean: null
+        detail: 0.5 games back
+        kind: any
+        options:
+        - label: Ahead of Lexi
+          status: open
+          detail: 0.5 games back
+          chance: 0.254
+        - label: Ahead of Jono
+          status: open
+          detail: 1.5 games back
+          chance: 0.041
+        - label: Ahead of Shawnee
+          status: open
+          detail: 1.5 games back
+          chance: 0.006
+        - label: Ahead of Kevin
+          status: open
+          detail: 2 games back
+          chance: 0.0
+        chance: 0.265
+    - fid: lukstein
+      title: Luke's Escape from the Sacko Bye
+      nav: Luke
+      goal: avoid_sacko_bye
+      intro: The bottom two by record get the Sacko bye, which skips the Sacko bracket's
+        first round and lands one loss from the Sacko final. To stay out of it, Luke
+        has to finish ahead of both Dillon and Lexi, the only teams he can still catch.
+        That takes winning out while both of them lose out, and then outscoring Lexi
+        on the season.
+      footnote: Everyone else already has more wins than Luke can reach.
+      in_text: Both boxes checked. He's out of the Sacko bye. Somehow.
+      out_text: The Sacko bye is his.
+      final_text: null
+      status: alive
+      final: false
+      chance: 0.0
+      done: 0
+      total: 2
+      conditions:
+      - label: Finish ahead of Dillon
+        status: open
+        lean: null
+        detail: 1.5 games back
+        chance: 0.023
+      - label: Finish ahead of Lexi
+        status: open
+        lean: null
+        detail: 2 games back
+        chance: 0.0
   2025:
     year: 2025
     season_no: 12

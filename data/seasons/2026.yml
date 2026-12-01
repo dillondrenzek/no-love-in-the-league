@@ -4,7 +4,7 @@
 
 season: 2026
 source: the-league-espn-api
-updated_at: 2026-12-01T04:18:24+00:00
+updated_at: 2026-12-01T04:48:59+00:00
 weeks_in_regular_season: 14
 
 # Lifecycle state (see design/season-state.md) — the site renders off this,
@@ -156,12 +156,12 @@ matchups:
   - { week: 11, home: sturmanator15, away: shawne2520997, home_score: 92.6, away_score: 134.2, playoff: false }
   - { week: 11, home: whowonthelastsuperbowl, away: theoceanpulse, home_score: 121.8, away_score: 111.9, playoff: false }
   - { week: 11, home: zachzoske, away: purpsworth, home_score: 110.3, away_score: 62.3, playoff: false }
-  - { week: 12, home: alexandra, away: purpsworth, home_score: 103.2, away_score: 166.5, playoff: false, final: false, home_proj: 103.49, away_proj: 114.35 }
-  - { week: 12, home: schirmerj, away: jackperkins74, home_score: 99.7, away_score: 113.8, playoff: false, final: false, home_proj: 115.97, away_proj: 125.57 }
-  - { week: 12, home: sturmanator15, away: lukstein, home_score: 151.2, away_score: 110.2, playoff: false, final: false, home_proj: 116.26, away_proj: 107.43 }
-  - { week: 12, home: theoceanpulse, away: gganoom, home_score: 69.6, away_score: 104.6, playoff: false, final: false, home_proj: 108.4, away_proj: 116.87 }
-  - { week: 12, home: whowonthelastsuperbowl, away: shawne2520997, home_score: 113.9, away_score: 155.5, playoff: false, final: false, home_proj: 119.24, away_proj: 121.67 }
-  - { week: 12, home: zachzoske, away: kevbots22, home_score: 124.4, away_score: 132.5, playoff: false, final: false, home_proj: 132.86, away_proj: 119.44 }
+  - { week: 12, home: alexandra, away: purpsworth, home_score: 103.2, away_score: 166.5, playoff: false, home_proj: 103.49, away_proj: 114.35 }
+  - { week: 12, home: schirmerj, away: jackperkins74, home_score: 99.7, away_score: 113.8, playoff: false, home_proj: 115.97, away_proj: 125.57 }
+  - { week: 12, home: sturmanator15, away: lukstein, home_score: 151.2, away_score: 110.2, playoff: false, home_proj: 116.26, away_proj: 107.43 }
+  - { week: 12, home: theoceanpulse, away: gganoom, home_score: 69.6, away_score: 104.6, playoff: false, home_proj: 108.4, away_proj: 116.87 }
+  - { week: 12, home: whowonthelastsuperbowl, away: shawne2520997, home_score: 113.9, away_score: 155.5, playoff: false, home_proj: 119.24, away_proj: 121.67 }
+  - { week: 12, home: zachzoske, away: kevbots22, home_score: 124.4, away_score: 132.5, playoff: false, home_proj: 132.86, away_proj: 119.44 }
   - { week: 13, home: jackperkins74, away: purpsworth, playoff: false, played: false }
   - { week: 13, home: lukstein, away: shawne2520997, playoff: false, played: false }
   - { week: 13, home: schirmerj, away: alexandra, playoff: false, played: false }
@@ -189,7 +189,7 @@ matchups:
 # FAAB isn't in ESPN's trade feed: to record it, add an asset to that trade
 # by hand — `- {from: <giver fid>, to: <receiver fid>, faab: 5}`. It renders
 # as '$5 FAAB' and re-imports keep it (a trade's on-disk detail is preserved).
-trades_complete: false
+trades_complete: true
 trades_known_for:
   - jackperkins74
   - lukstein
@@ -372,8 +372,14 @@ trades:
   week: 12
   teams:
   - alexandra
-  assets: []
-  complete: false
+  - jackperkins74
+  assets:
+  - from: jackperkins74
+    to: alexandra
+    label: Travis Etienne Jr.
+  - from: alexandra
+    to: jackperkins74
+    label: Jeremiyah Love
 - id: 0874a569-1656-475f-9a7e-71599eb9689e
   week: 12
   teams:
@@ -702,6 +708,9 @@ rosters:
     via: add
     week: 11
     waiver: true
+  - player: Jeremiyah Love
+    via: trade
+    week: 12
   - player: CJ Daniels
     via: add
     week: 12
@@ -919,6 +928,9 @@ rosters:
     via: add
     week: 11
     waiver: false
+  - player: Travis Etienne Jr.
+    via: trade
+    week: 12
   - player: Deshaun Watson
     via: add
     week: 12

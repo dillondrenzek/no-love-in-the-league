@@ -1,0 +1,8 @@
+{%- comment -%}
+A checklist chance pill (sections/season/paths.html): the precomputed chance
+(0..1, from lib.paths.Ratings) as a whole percent, shaded likely (50%+) /
+possible (15%+) / long shot. Param: chance.
+{%- endcomment -%}
+{%- assign ch = include.chance -%}
+{%- assign pct = ch | times: 100 | round -%}
+<span class="run__chance {% if ch >= 0.5 %}run__chance--likely{% elsif ch >= 0.15 %}run__chance--possible{% else %}run__chance--longshot{% endif %}" title="Chance, from simulating the rest of the season with the forecast's team ratings">{% if pct < 1 %}&lt;1%{% elsif pct > 99 %}&gt;99%{% else %}{{ pct }}%{% endif %}</span>

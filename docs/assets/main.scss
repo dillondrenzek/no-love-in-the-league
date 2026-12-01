@@ -1089,6 +1089,30 @@ a.hero__subtitle--link:hover { text-decoration: underline; }
 .run__tag--ahead { color: var(--tag-added-ink); }
 .run__tag--behind { color: var(--danger-ink); }
 .run__foot { margin-top: 0.8em; }
+// An "any" box: each way to check it on its own line, with its chance.
+.run__options { list-style: none; margin: 0.45em 0 0.1em; padding: 0; }
+.season-section ul.run__options { padding: 0; }
+.run__option { display: flex; align-items: baseline; gap: 0.6em; padding: 0.2em 0 0.2em 0.75em;
+  border-left: 3px solid var(--rule); font-size: 0.88rem; color: var(--muted); flex-wrap: wrap; }
+.run__option + .run__option { margin-top: 0.15em; }
+.run__or { font-family: var(--mono); font-size: 0.66rem; text-transform: uppercase;
+  letter-spacing: 0.05em; color: var(--faint); flex: 0 0 3.6em; }
+.run__option-label { flex: 1 1 auto; }
+.run__detail { flex: 0 0 auto; font-family: var(--mono); font-size: 0.66rem; text-transform: uppercase;
+  letter-spacing: 0.04em; color: var(--faint); }
+.run__chance { flex: 0 0 auto; font-family: var(--mono); font-size: 0.7rem; padding: 1px 8px;
+  border-radius: 999px; background: var(--code-bg); color: var(--muted); white-space: nowrap; }
+.run__chance--likely { background: var(--tag-added-bg); color: var(--tag-added-ink); }
+.run__chance--possible { background: var(--gold-bg); color: var(--tag-shiva-ink); }
+.run__chance--longshot { background: var(--code-bg); color: var(--faint); }
+.run__option--likely { border-left-color: var(--tag-added-ink); color: var(--ink); }
+.run__option--possible { border-left-color: var(--gold-border); color: var(--ink); }
+.run__option--done { border-left-color: var(--tag-added-ink); color: var(--ink); }
+.run__option--done .run__chance { background: var(--tag-added-bg); color: var(--tag-added-ink); }
+.run__meta { flex: 0 0 auto; display: flex; align-items: baseline; gap: 0.6em; }
+.run__status-chance { color: var(--ink); }
+.run__option--dead { text-decoration: line-through; }
+.run__option--dead .run__chance { text-decoration: none; }
 
 // Owner page: Current Roster note + ineligible keeper cells.
 .current-roster__note { font-size: 0.8rem; color: var(--muted); margin: -0.4em 0 0.8em; }
