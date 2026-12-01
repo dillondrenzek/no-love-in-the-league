@@ -794,6 +794,53 @@ detail:
         status: open
         lean: ahead
         detail: Ahead by 128.7
+    - fid: schirmerj
+      title: Jono's Run to the Playoffs
+      nav: Jono
+      intro: 'Jono can''t climb into the top five on wins alone, so the realistic
+        way in is the 6th seed: the most points of any team outside the top five.
+        That means finishing with more points than every team that doesn''t make the
+        top five, starting with Shawnee, who holds the seed now. It''s a points race
+        to the end.'
+      footnote: 'A narrow record route also exists: win out to 7-7 and finish with
+        more points than every other 7-win team, with Nate or Grant among them, while
+        Kevin doesn''t win out and Trevor drops a game. If that comes through, the
+        points boxes stop mattering.'
+      in_text: Every box checked. He's in.
+      out_text: He's out on points.
+      status: alive
+      final: false
+      done: 0
+      total: 7
+      conditions:
+      - label: More points than Shawnee, unless Shawnee makes the top five
+        status: open
+        lean: null
+        detail: Behind by 74.6
+      - label: More points than Kevin, unless Kevin makes the top five
+        status: open
+        lean: null
+        detail: Behind by 25.0
+      - label: More points than Trevor, unless Trevor makes the top five
+        status: open
+        lean: ahead
+        detail: Ahead by 78.1
+      - label: Grant makes the top five, or Jono finishes with more points than him
+        status: open
+        lean: null
+        detail: Behind by 95.6
+      - label: Nate makes the top five, or Jono finishes with more points than him
+        status: open
+        lean: null
+        detail: Behind by 57.1
+      - label: Jack, Zach and Wade all finish in the top five
+        status: open
+        lean: null
+        detail: null
+      - label: More points than Lexi, Dillon and Luke
+        status: open
+        lean: ahead
+        detail: Ahead by 54.1
   2025:
     year: 2025
     season_no: 12

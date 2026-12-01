@@ -228,3 +228,51 @@
       A narrow record route also exists: win out, and finish 7-7 level with
       Nate or Grant but with more points than him, while Kevin doesn't win out.
       If that comes through, the points boxes stop mattering.
+
+  - fid: schirmerj
+    title: "Jono's Run to the Playoffs"
+    nav: "Jono"
+    intro: >-
+      Jono can't climb into the top five on wins alone, so the realistic way in
+      is the 6th seed: the most points of any team outside the top five. That
+      means finishing with more points than every team that doesn't make the
+      top five, starting with Shawnee, who holds the seed now. It's a points race
+      to the end.
+    in_text: "Every box checked. He's in."
+    out_text: "He's out on points."
+    conditions:
+      - label: "More points than Shawnee, unless Shawnee makes the top five"
+        any:
+          - pf_ahead: schirmerj
+            of: [shawne2520997]
+          - top_five: shawne2520997
+      - label: "More points than Kevin, unless Kevin makes the top five"
+        any:
+          - pf_ahead: schirmerj
+            of: [kevbots22]
+          - top_five: kevbots22
+      - label: "More points than Trevor, unless Trevor makes the top five"
+        any:
+          - pf_ahead: schirmerj
+            of: [purpsworth]
+          - top_five: purpsworth
+      - label: "Grant makes the top five, or Jono finishes with more points than him"
+        any:
+          - top_five: gganoom
+          - pf_ahead: schirmerj
+            of: [gganoom]
+      - label: "Nate makes the top five, or Jono finishes with more points than him"
+        any:
+          - top_five: whowonthelastsuperbowl
+          - pf_ahead: schirmerj
+            of: [whowonthelastsuperbowl]
+      - label: "Jack, Zach and Wade all finish in the top five"
+        top_five: [jackperkins74, zachzoske, sturmanator15]
+      - label: "More points than Lexi, Dillon and Luke"
+        pf_ahead: schirmerj
+        of: [alexandra, theoceanpulse, lukstein]
+    footnote: >-
+      A narrow record route also exists: win out to 7-7 and finish with more
+      points than every other 7-win team, with Nate or Grant among them, while
+      Kevin doesn't win out and Trevor drops a game. If that comes through, the
+      points boxes stop mattering.
