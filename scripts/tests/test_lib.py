@@ -2211,6 +2211,13 @@ def test_playoff_path_any_of():
     assert chk(r0) == ("dead", None)             # every part dead
     assert chk(r0, {"win": "r", "week": 13}) == ("open", "ahead")
     assert chk(r0, {"win": "n", "week": 13}) == ("open", "behind")
+    # all-of, and nested inside any-of.
+    n_lost = {"team": "n", "weeks": [12], "max_wins": 0}       # done
+    assert chk({"all": [n_lost, r_won]}) == ("done", None)
+    assert chk({"all": [n_lost, r0]}) == ("dead", None)
+    assert chk({"all": [n_lost, {"win": "n", "week": 13}]}) == ("open", "behind")
+    assert chk({"all": [n_lost, {"win": "r", "week": 13}]}) == ("open", "ahead")
+    assert chk(r0, {"all": [n_lost, r_won]}) == ("done", None)
 
 
 def test_playoff_path_points_races_top_five_and_season_end():
@@ -2240,6 +2247,83 @@ def test_playoff_path_points_races_top_five_and_season_end():
     assert (p["status"], p["final"]) == ("in", True)
     p = playoff_path(done, {"fid": "t05", "conditions": []})
     assert (p["status"], p["final"]) == ("dead", True)
+
+
+def test_playoff_path_option_chances():
+    from lib.paths import check_condition, condition_chance
+    season = _odds_season(12)                      # two weeks to go
+    coin = lambda a, b: 0.5
+    t00 = lambda wk: next(m for m in season["matchups"]
+                          if m["week"] == wk and "t00" in (m["home"], m["away"]))
+    one = {"win": "t00", "week": 13}
+    assert condition_chance(season, one, coin) == 0.5
+    both = {"team": "t00", "weeks": [13, 14], "min_wins": 2}
+    assert condition_chance(season, both, coin) == 0.25
+    # Overlapping games count once: "wins week 13" or "wins both" is just week 13.
+    assert condition_chance(season, {"any": [one, both]}, coin) == 0.5
+    # A decided game is fixed: t00 already lost week 12.
+    assert condition_chance(season, {"win": "t00", "week": 12}, coin) == 0.0
+    # Points races have no chance to compute.
+    assert condition_chance(season, {"pf_ahead": "t00", "of": ["t01"]}, coin) is None
+    # The win_prob is read from the home side.
+    m = t00(13)
+    home_wins = lambda a, b: 1.0 if a == m["home"] else 0.0
+    assert condition_chance(season, {"win": m["home"], "week": 13}, home_wins) == 1.0
+    # Labeled parts of an "any" come back as options, each with its own chance.
+    c = check_condition(season, {"label": "x", "any": [dict(one, label="a"),
+                                                       dict(both, label="b")]}, coin)
+    assert [(o["label"], o["status"], o["chance"]) for o in c["options"]] == [
+        ("a", "open", 0.5), ("b", "open", 0.25)]
+    # Unlabeled parts: no options list.
+    assert "options" not in check_condition(season, {"label": "x", "any": [one, both]}, coin)
+
+
+def test_playoff_path_ahead_goals_and_ratings():
+    from lib.paths import Ratings, check_condition, condition_chance, playoff_path
+    season = _odds_season(12)          # tNN scores 100 + 5*NN; two weeks to go
+    chk = lambda c: (lambda r: (r["status"], r["detail"]))(
+        check_condition(season, dict(c, label="x")))
+    # t05 (5-7) vs t04 (4-8): a game apart with two left, so either can still pass.
+    assert chk({"ahead": "t05", "of": "t04"}) == ("open", "1 game ahead")
+    # t11 (12-0) can't be caught by t00 (0-12).
+    assert chk({"ahead": "t11", "of": "t00"})[0] == "done"
+    assert chk({"ahead": "t00", "of": "t11"})[0] == "dead"
+    r = Ratings(season)
+    # The better team is favored, and the chances are complementary.
+    assert r.win_prob("t11", "t00") > 0.5
+    assert abs(r.win_prob("t11", "t00") + r.win_prob("t00", "t11") - 1) < 1e-9
+    a = condition_chance(season, {"ahead": "t05", "of": "t04"}, r.win_prob, r)
+    b = condition_chance(season, {"ahead": "t04", "of": "t05"}, r.win_prob, r)
+    assert 0.5 < a < 1 and abs(a + b - 1) < 1e-9
+    assert abs(condition_chance(season, {"top_five": "t11"}, r.win_prob, r) - 1) < 1e-9
+    p11 = condition_chance(season, {"pf_ahead": "t11", "of": ["t00"]}, r.win_prob, r)
+    assert p11 == 1.0                  # 660 points up with two weeks left
+    # Every open box gets a chance from the same simulated finishes, so a box
+    # agrees with its parts and a whole tab with its boxes.
+    one = {"label": "a", "win": "t05", "week": 13}
+    two = {"label": "b", "win": "t05", "week": 14}
+    box = check_condition(season, {"label": "x", "any": [one, two]}, r.win_prob, r)
+    assert box["chance"] >= max(o["chance"] for o in box["options"])
+    assert check_condition(season, one, r.win_prob, r)["chance"] == box["options"][0]["chance"]
+    assert check_condition(season, {"label": "x", "ahead": "t11", "of": "t00"},
+                           r.win_prob, r)["chance"] is None          # already decided
+    tab = playoff_path(season, {"fid": "t05", "conditions": [one, two]}, r.win_prob, r)
+    assert tab["chance"] <= min(c["chance"] for c in tab["conditions"])
+    assert Ratings(season).chance(one) == r.chance(one)             # seeded: repeatable
+    # Labeled parts of an "all" come back as options too.
+    c = check_condition(season, {"label": "x", "all": [
+        {"label": "a", "ahead": "t11", "of": "t00"},
+        {"label": "b", "ahead": "t05", "of": "t04"}]}, r.win_prob, r)
+    assert c["kind"] == "all" and [o["status"] for o in c["options"]] == ["done", "open"]
+    # Season over: each goal is settled by the seeding.
+    done = _odds_season(14)
+    path = lambda fid, goal: playoff_path(done, {"fid": fid, "goal": goal, "conditions": []})
+    assert (path("t11", "bye")["status"], path("t11", "bye")["final_text"]) == (
+        "in", "Got a first-round bye.")
+    assert path("t09", "bye")["status"] == "dead"            # 3rd seed
+    assert path("t00", "avoid_sacko_bye")["final_text"] == "Landed the Sacko bye."
+    assert path("t02", "avoid_sacko_bye")["status"] == "in"  # 10th of 12
+    assert path("t01", "avoid_sacko_bye")["status"] == "dead"
 
 
 def test_odds_rooting_goal_picks_the_open_question():

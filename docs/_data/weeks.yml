@@ -4725,7 +4725,127 @@
   projected_at: null
   updated_at: Nov 30, 8:48 PM PST
   current: true
-  power: []
+  power:
+  - rank: 1
+    fid: jackperkins74
+    team: Skatt
+    owner: Jack
+    logo: https://g.espncdn.com/lm-static/logo-packs/ffl/BoneHeads-ToddDetwiler/BoneHeads-07a.svg
+    record: 10-2
+    movement: 0
+    is_new: false
+    blurb: Still No. 1 on six straight wins and the league's best scoring average,
+      and Trevor gets the first crack at ending it.
+  - rank: 2
+    fid: zachzoske
+    team: Tuten Your Mother, Respectfully
+    owner: Zach
+    logo: https://www.thedrawplay.com/wp-content/uploads/2021/08/Dolphins-3.png
+    record: 9-3
+    movement: 0
+    is_new: false
+    blurb: Holds at two despite the Monday-night collapse, and now has Ashton Jeanty
+      and Garrett Wilson starting on bye against Nate.
+  - rank: 3
+    fid: sturmanator15
+    team: The People's Commissioner
+    owner: Wade
+    logo: https://g.espncdn.com/lm-static/logo-packs/core/DIS_Avengers_EndGame/DIS_Avengers_EndGame_Thanos.svg
+    record: 8-4
+    movement: 0
+    is_new: false
+    blurb: Holds at three after a wire-to-wire 151, one win from clinching, with Zay
+      Flowers starting on bye against Kevin.
+  - rank: 4
+    fid: shawne2520997
+    team: Swift kick in the Dak
+    owner: Shawnee
+    logo: https://g.espncdn.com/lm-static/logo-packs/ffl/Talent-ChipWass/talent-russini_2.svg
+    record: 5-7
+    movement: 2
+    is_new: false
+    blurb: Up two on a 152.6 average over three, the best run in the league, with
+      the Jets D/ST starting on bye against Luke.
+  - rank: 5
+    fid: kevbots22
+    team: Remember the Nice Guys, ChatGPT
+    owner: Kevin
+    logo: http://news.images.itv.com/image/file/662476/stream_img.jpg
+    record: 5-6-1
+    movement: 2
+    is_new: false
+    blurb: Up two after the 44-point Monday-night comeback, and the reward for a team
+      that has to win out is Wade.
+  - rank: 6
+    fid: whowonthelastsuperbowl
+    team: Trick or Trick It’s Mike Vick
+    owner: Nate
+    logo: http://orig09.deviantart.net/9f0a/f/2009/034/b/b/michael_vick__pokemon_trainer_by_o12t14a86.jpg
+    record: 7-5
+    movement: -2
+    is_new: false
+    blurb: Down two after the streak died, and Derrick Henry, Geno Smith and Jack
+      Bech are all starting on bye against Zach.
+  - rank: 7
+    fid: gganoom
+    team: One Big Beautiful Dillbot
+    owner: Grant
+    logo: https://g.espncdn.com/lm-static/logo-packs/ffl/SmackTalk-LeoEspinosa/u_mad_bro-09.svg
+    record: 7-5
+    movement: -2
+    is_new: false
+    blurb: Down two despite the win, on a 104 average over three that trails eight
+      teams, with Michael Mayer starting on bye against Dillon.
+  - rank: 8
+    fid: schirmerj
+    team: Return of the IDP
+    owner: Jono
+    logo: http://a.espncdn.com/photo/2012/0907/simmons_iliustration_g_mp_640.jpg
+    record: 5-7
+    movement: 0
+    is_new: false
+    blurb: Holds at eight on four straight losses, which says more about the bottom
+      four than about Jono; Lexi's next, and the loser does the dishes.
+  - rank: 9
+    fid: purpsworth
+    team: I am dead inside
+    owner: Trevor
+    logo: https://i.pinimg.com/564x/0b/e6/03/0be603a7f804d6d4b34b6f09510859ce.jpg
+    record: 6-6
+    movement: 2
+    is_new: false
+    blurb: Up two after the week's top score, though Jonathan Taylor and Jason Sanders
+      are starting on bye against first-place Jack.
+  - rank: 10
+    fid: alexandra
+    team: Cornstar
+    owner: Lexi
+    logo: https://g.espncdn.com/lm-static/logo-packs/ffl/MickeyAndDonald-Disney/Disney-03.svg
+    record: 4-8
+    movement: -1
+    is_new: false
+    blurb: Down one on three straight losses and the worst three-week average in the
+      league, with Tyler Warren and Riley Patterson starting on bye.
+  - rank: 11
+    fid: theoceanpulse
+    team: Im Bleeding Making Me the Shiva
+    owner: Dillon
+    logo: https://mystique-api.fantasy.espn.com/apis/v1/domains/lm/images/7062ab60-dd9b-11f1-8902-81b7ea60f4aa
+    record: 3-8-1
+    movement: -1
+    is_new: false
+    blurb: Down one after the week's low score and a defense that went negative, with
+      Breece Hall starting on bye in the Grant rematch.
+  - rank: 12
+    fid: lukstein
+    team: 2x Runner Up
+    owner: Luke
+    logo: https://g.espncdn.com/s/ffllm/logos/TeamMascots-RobbHarskamp/Team_Mascots-08.svg
+    record: 2-10
+    movement: 0
+    is_new: false
+    blurb: Still twelfth on six straight losses, with Matt Gay starting on bye against
+      the wildcard holder.
 2026-14:
   week: 14
   state: future
