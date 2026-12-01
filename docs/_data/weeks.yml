@@ -255,7 +255,7 @@
     result: miss
     winner_id: zachzoske
   projected_at: Sep 9, 2026 · 12:14 AM PDT
-  updated_at: Nov 30, 8:48 PM PST
+  updated_at: Dec 1, 4:59 AM PST
   current: false
   power:
   - rank: 1
@@ -654,7 +654,7 @@
     result: hit
     winner_id: schirmerj
   projected_at: Sep 17, 2026 · 1:57 PM PDT
-  updated_at: Nov 30, 8:48 PM PST
+  updated_at: Dec 1, 4:59 AM PST
   current: false
   power:
   - rank: 1
@@ -1046,7 +1046,7 @@
     result: hit
     winner_id: zachzoske
   projected_at: Sep 24, 2026 · 9:10 AM PDT
-  updated_at: Nov 30, 8:48 PM PST
+  updated_at: Dec 1, 4:59 AM PST
   current: false
   power:
   - rank: 1
@@ -1445,7 +1445,7 @@
     result: hit
     winner_id: zachzoske
   projected_at: Oct 1, 2026 · 3:13 PM PDT
-  updated_at: Nov 30, 8:48 PM PST
+  updated_at: Dec 1, 4:59 AM PST
   current: false
   power:
   - rank: 1
@@ -1825,7 +1825,7 @@
     result: miss
     winner_id: theoceanpulse
   projected_at: Oct 8, 2026 · 11:06 AM PDT
-  updated_at: Nov 30, 8:48 PM PST
+  updated_at: Dec 1, 4:59 AM PST
   current: false
   power:
   - rank: 1
@@ -2205,7 +2205,7 @@
     result: miss
     winner_id: zachzoske
   projected_at: Oct 15, 2026 · 3:56 PM PDT
-  updated_at: Nov 30, 8:48 PM PST
+  updated_at: Dec 1, 4:59 AM PST
   current: false
   power:
   - rank: 1
@@ -2585,7 +2585,7 @@
     result: hit
     winner_id: zachzoske
   projected_at: Oct 22, 2026 · 11:48 AM PDT
-  updated_at: Nov 30, 8:48 PM PST
+  updated_at: Dec 1, 4:59 AM PST
   current: false
   power:
   - rank: 1
@@ -2965,7 +2965,7 @@
     result: hit
     winner_id: zachzoske
   projected_at: Oct 29, 2026 · 12:13 PM PDT
-  updated_at: Nov 30, 8:48 PM PST
+  updated_at: Dec 1, 4:59 AM PST
   current: false
   power:
   - rank: 1
@@ -3345,7 +3345,7 @@
     result: hit
     winner_id: zachzoske
   projected_at: Nov 5, 2026 · 1:24 PM PST
-  updated_at: Nov 30, 8:48 PM PST
+  updated_at: Dec 1, 4:59 AM PST
   current: false
   power:
   - rank: 1
@@ -3725,7 +3725,7 @@
     result: hit
     winner_id: zachzoske
   projected_at: Nov 12, 2026 · 1:08 PM PST
-  updated_at: Nov 30, 8:48 PM PST
+  updated_at: Dec 1, 4:59 AM PST
   current: false
   power:
   - rank: 1
@@ -4105,7 +4105,7 @@
     result: hit
     winner_id: zachzoske
   projected_at: Nov 19, 2026 · 2:01 PM PST
-  updated_at: Nov 30, 8:48 PM PST
+  updated_at: Dec 1, 4:59 AM PST
   current: false
   power:
   - rank: 1
@@ -4253,8 +4253,6 @@
     winner_id: purpsworth
     tie: false
     margin: 63.3
-    home_proj: 103.5
-    away_proj: 114.3
   - home_id: schirmerj
     home_team: Return of the IDP
     home_owner: Jono
@@ -4276,8 +4274,6 @@
     winner_id: jackperkins74
     tie: false
     margin: 14.1
-    home_proj: 116.0
-    away_proj: 125.6
   - home_id: sturmanator15
     home_team: The People's Commissioner
     home_owner: Wade
@@ -4299,8 +4295,6 @@
     winner_id: sturmanator15
     tie: false
     margin: 41.0
-    home_proj: 116.3
-    away_proj: 107.4
   - home_id: theoceanpulse
     home_team: Im Bleeding Making Me the Shiva
     home_owner: Dillon
@@ -4322,8 +4316,6 @@
     winner_id: gganoom
     tie: false
     margin: 35.0
-    home_proj: 108.4
-    away_proj: 116.9
   - home_id: whowonthelastsuperbowl
     home_team: Trick or Trick It’s Mike Vick
     home_owner: Nate
@@ -4345,8 +4337,6 @@
     winner_id: shawne2520997
     tie: false
     margin: 41.6
-    home_proj: 119.2
-    away_proj: 121.7
   - home_id: zachzoske
     home_team: Tuten Your Mother, Respectfully
     home_owner: Zach
@@ -4368,8 +4358,6 @@
     winner_id: kevbots22
     tie: false
     margin: 8.1
-    home_proj: 132.9
-    away_proj: 119.4
   highlights:
   - key: top
     label: Top Score
@@ -4497,7 +4485,7 @@
     result: miss
     winner_id: kevbots22
   projected_at: Nov 26, 2026 · 6:41 PM PST
-  updated_at: Nov 30, 8:48 PM PST
+  updated_at: Dec 1, 4:59 AM PST
   current: false
   power:
   - rank: 1
@@ -4635,11 +4623,13 @@
     home_record: 10-2
     away_record: 6-6
     scored: false
-    home_yet: null
-    away_yet: null
+    home_yet: 10
+    away_yet: 10
     final: false
     live: false
     playoff: false
+    home_proj: 112.6
+    away_proj: 100.4
   - home_id: lukstein
     home_team: 2x Runner Up
     home_owner: Luke
@@ -4651,11 +4641,13 @@
     home_record: 2-10
     away_record: 5-7
     scored: false
-    home_yet: null
-    away_yet: null
+    home_yet: 10
+    away_yet: 10
     final: false
     live: false
     playoff: false
+    home_proj: 92.4
+    away_proj: 98.8
   - home_id: schirmerj
     home_team: Return of the IDP
     home_owner: Jono
@@ -4667,11 +4659,13 @@
     home_record: 5-7
     away_record: 4-8
     scored: false
-    home_yet: null
-    away_yet: null
+    home_yet: 10
+    away_yet: 10
     final: false
     live: false
     playoff: false
+    home_proj: 107.3
+    away_proj: 65.5
   - home_id: sturmanator15
     home_team: The People's Commissioner
     home_owner: Wade
@@ -4683,11 +4677,13 @@
     home_record: 8-4
     away_record: 5-6-1
     scored: false
-    home_yet: null
-    away_yet: null
+    home_yet: 10
+    away_yet: 10
     final: false
     live: false
     playoff: false
+    home_proj: 111.1
+    away_proj: 116.1
   - home_id: theoceanpulse
     home_team: Im Bleeding Making Me the Shiva
     home_owner: Dillon
@@ -4699,11 +4695,13 @@
     home_record: 3-8-1
     away_record: 7-5
     scored: false
-    home_yet: null
-    away_yet: null
+    home_yet: 10
+    away_yet: 10
     final: false
     live: false
     playoff: false
+    home_proj: 89.8
+    away_proj: 107.3
   - home_id: zachzoske
     home_team: Tuten Your Mother, Respectfully
     home_owner: Zach
@@ -4715,15 +4713,17 @@
     home_record: 9-3
     away_record: 7-5
     scored: false
-    home_yet: null
-    away_yet: null
+    home_yet: 8
+    away_yet: 8
     final: false
     live: false
     playoff: false
+    home_proj: 99.6
+    away_proj: 83.5
   highlights: []
   projections: []
   projected_at: null
-  updated_at: Nov 30, 8:48 PM PST
+  updated_at: Dec 1, 4:59 AM PST
   current: true
   power:
   - rank: 1
@@ -4949,6 +4949,6 @@
   highlights: []
   projections: []
   projected_at: null
-  updated_at: Nov 30, 8:48 PM PST
+  updated_at: Dec 1, 4:59 AM PST
   current: false
   power: []
