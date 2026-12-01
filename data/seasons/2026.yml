@@ -4,7 +4,7 @@
 
 season: 2026
 source: the-league-espn-api
-updated_at: 2026-12-01T03:05:07+00:00
+updated_at: 2026-12-01T03:45:21+00:00
 weeks_in_regular_season: 14
 
 # Lifecycle state (see design/season-state.md) — the site renders off this,
@@ -159,9 +159,9 @@ matchups:
   - { week: 12, home: alexandra, away: purpsworth, home_score: 103.2, away_score: 164.0, playoff: false, final: false, home_proj: 103.49, away_proj: 114.35 }
   - { week: 12, home: schirmerj, away: jackperkins74, home_score: 99.7, away_score: 113.8, playoff: false, final: false, home_proj: 115.97, away_proj: 125.57 }
   - { week: 12, home: sturmanator15, away: lukstein, home_score: 151.2, away_score: 110.2, playoff: false, final: false, home_proj: 116.26, away_proj: 107.43 }
-  - { week: 12, home: theoceanpulse, away: gganoom, home_score: 78.6, away_score: 104.6, playoff: false, final: false, home_proj: 108.4, away_proj: 116.87 }
-  - { week: 12, home: whowonthelastsuperbowl, away: shawne2520997, home_score: 102.5, away_score: 155.5, playoff: false, final: false, home_proj: 119.24, away_proj: 121.67 }
-  - { week: 12, home: zachzoske, away: kevbots22, home_score: 124.4, away_score: 104.0, playoff: false, final: false, home_proj: 132.86, away_proj: 119.44 }
+  - { week: 12, home: theoceanpulse, away: gganoom, home_score: 69.6, away_score: 104.6, playoff: false, final: false, home_proj: 108.4, away_proj: 116.87 }
+  - { week: 12, home: whowonthelastsuperbowl, away: shawne2520997, home_score: 112.3, away_score: 155.5, playoff: false, final: false, home_proj: 119.24, away_proj: 121.67 }
+  - { week: 12, home: zachzoske, away: kevbots22, home_score: 124.4, away_score: 130.8, playoff: false, final: false, home_proj: 132.86, away_proj: 119.44 }
   - { week: 13, home: jackperkins74, away: purpsworth, playoff: false, played: false }
   - { week: 13, home: lukstein, away: shawne2520997, playoff: false, played: false }
   - { week: 13, home: schirmerj, away: alexandra, playoff: false, played: false }
