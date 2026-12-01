@@ -1,9 +1,9 @@
 2026:
-  as_of_week: 11
-  live_week: 12
-  now_week: 12
-  now_projected: true
-  updated_at: Nov 30, 8:18 PM PST
+  as_of_week: 12
+  live_week: null
+  now_week: null
+  now_projected: false
+  updated_at: Nov 30, 8:48 PM PST
   sims: 10000
   rows:
   - fid: jackperkins74
@@ -14,7 +14,7 @@
     pf: '1616.1'
     pf_color: '#ee6b3b'
     rating: 131.0
-    proj_wins: 11.3
+    proj_wins: 11.4
     cells:
       sacko_bye:
         text: ✕
@@ -31,7 +31,7 @@
         trend: null
       bye:
         text: 97%
-        color: '#ef6f3c'
+        color: '#ef703c'
         dim: false
     wc_gap:
       text: 190.6 (+95.3)
@@ -68,7 +68,7 @@
         trend: null
       bye:
         text: 55%
-        color: '#f8ae4b'
+        color: '#f8af4b'
         dim: false
     wc_gap:
       text: 130.6 (+65.3)
@@ -102,8 +102,8 @@
         dim: false
         trend: null
       bye:
-        text: 48%
-        color: '#f9b953'
+        text: 49%
+        color: '#f9b851'
         dim: false
     wc_gap:
       text: 174.5 (+87.2)
@@ -132,7 +132,7 @@
         dim: true
         eliminated: true
       playoffs:
-        text: 97%
+        text: 98%
         color: '#ef6f3c'
         dim: false
         trend: null
@@ -155,9 +155,9 @@
     owner: Nate
     logo: http://orig09.deviantart.net/9f0a/f/2009/034/b/b/michael_vick__pokemon_trainer_by_o12t14a86.jpg
     record: 7-5
-    pf: '1409.2'
+    pf: '1408.0'
     pf_color: '#f6a449'
-    rating: 117.0
+    rating: 116.9
     proj_wins: 7.8
     cells:
       sacko_bye:
@@ -172,20 +172,20 @@
         dim: false
         trend:
           dir: down
-          text: ▼6
+          text: ▼7
       bye:
         text: <1%
         color: '#ffffff'
         dim: true
     wc_gap:
-      text: −16.3 (−8.2)
-      total: −16.3
-      ppg: (−8.2)
-      title: 'Top five by record. If it drops out: 16.3 PF behind the 6th seed with
+      text: −17.5 (−8.8)
+      total: −17.5
+      ppg: (−8.8)
+      title: 'Top five by record. If it drops out: 17.5 PF behind the 6th seed with
         2 games left'
       dim: true
-      gap: 8.2
-      pf_gap: 16.3
+      gap: 8.8
+      pf_gap: 17.5
     seed: 5
   - fid: shawne2520997
     team: Swift kick in the Dak
@@ -202,8 +202,8 @@
         color: '#ffffff'
         dim: true
       playoffs:
-        text: 88%
-        color: '#f17d3f'
+        text: 89%
+        color: '#f17c3f'
         dim: false
         trend:
           dir: up
@@ -226,8 +226,8 @@
     owner: Trevor
     logo: https://i.pinimg.com/564x/0b/e6/03/0be603a7f804d6d4b34b6f09510859ce.jpg
     record: 6-6
-    pf: '1273.3'
-    pf_color: '#fac673'
+    pf: '1272.8'
+    pf_color: '#fac674'
     rating: 107.8
     proj_wins: 6.6
     cells:
@@ -239,7 +239,7 @@
         eliminated: true
       playoffs:
         text: 4%
-        color: '#fdefd5'
+        color: '#fdefd6'
         dim: false
         trend:
           dir: up
@@ -251,22 +251,22 @@
         dim: true
         eliminated: true
     wc_gap:
-      text: −152.2 (−76.1)
-      total: −152.2
-      ppg: (−76.1)
-      title: 152.2 PF behind the 6th seed with 2 games left
+      text: −152.7 (−76.4)
+      total: −152.7
+      ppg: (−76.4)
+      title: 152.7 PF behind the 6th seed with 2 games left
       dim: false
-      gap: 76.1
-      pf_gap: 152.2
+      gap: 76.4
+      pf_gap: 152.7
     seed: 7
   - fid: kevbots22
     team: Remember the Nice Guys, ChatGPT
     owner: Kevin
     logo: http://news.images.itv.com/image/file/662476/stream_img.jpg
     record: 5-6-1
-    pf: '1377.5'
+    pf: '1375.9'
     pf_color: '#f8ad4b'
-    rating: 114.9
+    rating: 114.8
     proj_wins: 6.6
     cells:
       sacko_bye:
@@ -277,7 +277,7 @@
         eliminated: true
       playoffs:
         text: 21%
-        color: '#fbd9a2'
+        color: '#fbdaa4'
         dim: false
         trend: null
       bye:
@@ -287,20 +287,20 @@
         dim: true
         eliminated: true
     wc_gap:
-      text: −48.0 (−24.0)
-      total: −48.0
-      ppg: (−24.0)
-      title: 48.0 PF behind the 6th seed with 2 games left
+      text: −49.6 (−24.8)
+      total: −49.6
+      ppg: (−24.8)
+      title: 49.6 PF behind the 6th seed with 2 games left
       dim: false
-      gap: 24.0
-      pf_gap: 48.0
+      gap: 24.8
+      pf_gap: 49.6
     seed: 8
   - fid: schirmerj
     team: Return of the IDP
     owner: Jono
     logo: http://a.espncdn.com/photo/2012/0907/simmons_iliustration_g_mp_640.jpg
     record: 5-7
-    pf: '1351.4'
+    pf: '1350.9'
     pf_color: '#f9b44d'
     rating: 113.1
     proj_wins: 6.2
@@ -310,8 +310,8 @@
         color: '#fdf1db'
         dim: false
       playoffs:
-        text: 3%
-        color: '#fdefd6'
+        text: 4%
+        color: '#fdeed5'
         dim: false
         trend:
           dir: down
@@ -323,13 +323,13 @@
         dim: true
         eliminated: true
     wc_gap:
-      text: −74.1 (−37.0)
-      total: −74.1
-      ppg: (−37.0)
-      title: 74.1 PF behind the 6th seed with 2 games left
+      text: −74.6 (−37.3)
+      total: −74.6
+      ppg: (−37.3)
+      title: 74.6 PF behind the 6th seed with 2 games left
       dim: false
-      gap: 37.0
-      pf_gap: 74.1
+      gap: 37.3
+      pf_gap: 74.6
     seed: 9
   - fid: alexandra
     team: Cornstar
@@ -370,14 +370,14 @@
     owner: Dillon
     logo: https://mystique-api.fantasy.espn.com/apis/v1/domains/lm/images/7062ab60-dd9b-11f1-8902-81b7ea60f4aa
     record: 3-8-1
-    pf: '1169.4'
+    pf: '1169.0'
     pf_color: '#fcddac'
     rating: 100.8
     proj_wins: 4.1
     cells:
       sacko_bye:
         text: 74%
-        color: '#f49244'
+        color: '#f49344'
         dim: false
       playoffs:
         text: <1%
@@ -391,13 +391,13 @@
         dim: true
         eliminated: true
     wc_gap:
-      text: −256.1 (−128.1)
-      total: −256.1
-      ppg: (−128.1)
-      title: 256.1 PF behind the 6th seed with 2 games left
+      text: −256.5 (−128.2)
+      total: −256.5
+      ppg: (−128.2)
+      title: 256.5 PF behind the 6th seed with 2 games left
       dim: false
-      gap: 128.1
-      pf_gap: 256.1
+      gap: 128.2
+      pf_gap: 256.5
     seed: 11
   - fid: lukstein
     team: 2x Runner Up
@@ -433,434 +433,8 @@
       gap: 176.5
       pf_gap: 352.9
     seed: 12
-  settled_rows:
-  - fid: jackperkins74
-    team: Skatt
-    owner: Jack
-    logo: https://g.espncdn.com/lm-static/logo-packs/ffl/BoneHeads-ToddDetwiler/BoneHeads-07a.svg
-    record: 9-2
-    pf: '1502.3'
-    pf_color: '#ee6b3b'
-    rating: 132.2
-    proj_wins: 11.1
-    cells:
-      sacko_bye:
-        text: ✕
-        title: Can't finish in the bottom two
-        color: '#ffffff'
-        dim: true
-        eliminated: true
-      playoffs:
-        text: ✓
-        title: Clinched
-        color: '#ee6b3b'
-        dim: false
-        clinched: true
-        trend: null
-      bye:
-        text: 96%
-        color: '#ef713c'
-        dim: false
-    wc_gap:
-      text: 232.3 (+77.4)
-      total: '232.3'
-      ppg: (+77.4)
-      title: 'Top five by record. If it drops out: 232.3 PF ahead of the 6th seed
-        with 3 games left'
-      dim: true
-      gap: -77.4
-      pf_gap: -232.3
-    seed: 1
-  - fid: zachzoske
-    team: Tuten Your Mother, Respectfully
-    owner: Zach
-    logo: https://www.thedrawplay.com/wp-content/uploads/2021/08/Dolphins-3.png
-    record: 9-2
-    pf: '1431.7'
-    pf_color: '#f17f40'
-    rating: 127.0
-    proj_wins: 10.7
-    cells:
-      sacko_bye:
-        text: ✕
-        title: Can't finish in the bottom two
-        color: '#ffffff'
-        dim: true
-        eliminated: true
-      playoffs:
-        text: ✓
-        title: Clinched
-        color: '#ee6b3b'
-        dim: false
-        clinched: true
-        trend: null
-      bye:
-        text: 81%
-        color: '#f28742'
-        dim: false
-    wc_gap:
-      text: 161.7 (+53.9)
-      total: '161.7'
-      ppg: (+53.9)
-      title: 'Top five by record. If it drops out: 161.7 PF ahead of the 6th seed
-        with 3 games left'
-      dim: true
-      gap: -53.9
-      pf_gap: -161.7
-    seed: 2
-  - fid: sturmanator15
-    team: The People's Commissioner
-    owner: Wade
-    logo: https://g.espncdn.com/lm-static/logo-packs/core/DIS_Avengers_EndGame/DIS_Avengers_EndGame_Thanos.svg
-    record: 7-4
-    pf: '1448.8'
-    pf_color: '#f07a3f'
-    rating: 128.3
-    proj_wins: 9.3
-    cells:
-      sacko_bye:
-        text: ✕
-        title: Can't finish in the bottom two
-        color: '#ffffff'
-        dim: true
-        eliminated: true
-      playoffs:
-        text: '>99%'
-        color: '#ee6b3b'
-        dim: false
-        trend: null
-      bye:
-        text: 21%
-        color: '#fbd9a2'
-        dim: false
-    wc_gap:
-      text: 178.8 (+59.6)
-      total: '178.8'
-      ppg: (+59.6)
-      title: 'Top five by record. If it drops out: 178.8 PF ahead of the 6th seed
-        with 3 games left'
-      dim: true
-      gap: -59.6
-      pf_gap: -178.8
-    seed: 3
-  - fid: whowonthelastsuperbowl
-    team: Trick or Trick It’s Mike Vick
-    owner: Nate
-    logo: http://orig09.deviantart.net/9f0a/f/2009/034/b/b/michael_vick__pokemon_trainer_by_o12t14a86.jpg
-    record: 7-4
-    pf: '1294.1'
-    pf_color: '#f6a549'
-    rating: 117.1
-    proj_wins: 8.3
-    cells:
-      sacko_bye:
-        text: ✕
-        title: Can't finish in the bottom two
-        color: '#ffffff'
-        dim: true
-        eliminated: true
-      playoffs:
-        text: 93%
-        color: '#f0763e'
-        dim: false
-        trend:
-          dir: up
-          text: ▲6
-      bye:
-        text: 1%
-        color: '#fdf2dd'
-        dim: false
-    wc_gap:
-      text: 24.1 (+8.0)
-      total: '24.1'
-      ppg: (+8.0)
-      title: 'Top five by record. If it drops out: 24.1 PF ahead of the 6th seed with
-        3 games left'
-      dim: true
-      gap: -8.0
-      pf_gap: -24.1
-    seed: 4
-  - fid: gganoom
-    team: One Big Beautiful Dillbot
-    owner: Grant
-    logo: https://g.espncdn.com/lm-static/logo-packs/ffl/SmackTalk-LeoEspinosa/u_mad_bro-09.svg
-    record: 6-5
-    pf: '1341.9'
-    pf_color: '#f59846'
-    rating: 120.5
-    proj_wins: 8.0
-    cells:
-      sacko_bye:
-        text: <1%
-        color: '#ffffff'
-        dim: true
-      playoffs:
-        text: 99%
-        color: '#ee6d3c'
-        dim: false
-        trend: null
-      bye:
-        text: <1%
-        color: '#ffffff'
-        dim: true
-    wc_gap:
-      text: 71.9 (+24.0)
-      total: '71.9'
-      ppg: (+24.0)
-      title: 'Top five by record. If it drops out: 71.9 PF ahead of the 6th seed with
-        3 games left'
-      dim: true
-      gap: -24.0
-      pf_gap: -71.9
-    seed: 5
-  - fid: shawne2520997
-    team: Swift kick in the Dak
-    owner: Shawnee
-    logo: https://g.espncdn.com/lm-static/logo-packs/ffl/Talent-ChipWass/talent-russini_2.svg
-    record: 4-7
-    pf: '1270.0'
-    pf_color: '#f7ac4a'
-    rating: 115.3
-    proj_wins: 5.9
-    cells:
-      sacko_bye:
-        text: 3%
-        color: '#fdf0d8'
-        dim: false
-      playoffs:
-        text: 54%
-        color: '#f8b04b'
-        dim: false
-        trend:
-          dir: up
-          text: ▲18
-      bye:
-        text: ✕
-        title: Can't finish in the top two
-        color: '#ffffff'
-        dim: true
-        eliminated: true
-    wc_gap:
-      text: WC
-      title: Holds the 6th seed (the points wildcard)
-      dim: false
-      gap: null
-      holder: true
-    seed: 6
-  - fid: schirmerj
-    team: Return of the IDP
-    owner: Jono
-    logo: http://a.espncdn.com/photo/2012/0907/simmons_iliustration_g_mp_640.jpg
-    record: 5-6
-    pf: '1251.2'
-    pf_color: '#f8b14c'
-    rating: 113.9
-    proj_wins: 6.5
-    cells:
-      sacko_bye:
-        text: 2%
-        color: '#fdf1da'
-        dim: false
-      playoffs:
-        text: 31%
-        color: '#fbcd85'
-        dim: false
-        trend:
-          dir: down
-          text: ▼10
-      bye:
-        text: ✕
-        title: Can't finish in the top two
-        color: '#ffffff'
-        dim: true
-        eliminated: true
-    wc_gap:
-      text: −18.8 (−6.3)
-      total: −18.8
-      ppg: (−6.3)
-      title: 18.8 PF behind the 6th seed with 3 games left
-      dim: false
-      gap: 6.3
-      pf_gap: 18.8
-    seed: 7
-  - fid: purpsworth
-    team: I am dead inside
-    owner: Trevor
-    logo: https://i.pinimg.com/564x/0b/e6/03/0be603a7f804d6d4b34b6f09510859ce.jpg
-    record: 5-6
-    pf: '1106.3'
-    pf_color: '#fbd292'
-    rating: 103.4
-    proj_wins: 5.9
-    cells:
-      sacko_bye:
-        text: 6%
-        color: '#fdecce'
-        dim: false
-      playoffs:
-        text: 1%
-        color: '#fdf1dc'
-        dim: false
-        trend:
-          dir: down
-          text: ▼5
-      bye:
-        text: ✕
-        title: Can't finish in the top two
-        color: '#ffffff'
-        dim: true
-        eliminated: true
-    wc_gap:
-      text: −163.7 (−54.6)
-      total: −163.7
-      ppg: (−54.6)
-      title: 163.7 PF behind the 6th seed with 3 games left
-      dim: false
-      gap: 54.6
-      pf_gap: 163.7
-    seed: 8
-  - fid: kevbots22
-    team: Remember the Nice Guys, ChatGPT
-    owner: Kevin
-    logo: http://news.images.itv.com/image/file/662476/stream_img.jpg
-    record: 4-6-1
-    pf: '1243.4'
-    pf_color: '#f9b34c'
-    rating: 113.4
-    proj_wins: 5.9
-    cells:
-      sacko_bye:
-        text: 2%
-        color: '#fdf0da'
-        dim: false
-      playoffs:
-        text: 21%
-        color: '#fbdaa3'
-        dim: false
-        trend:
-          dir: up
-          text: ▲11
-      bye:
-        text: ✕
-        title: Can't finish in the top two
-        color: '#ffffff'
-        dim: true
-        eliminated: true
-    wc_gap:
-      text: −26.6 (−8.9)
-      total: −26.6
-      ppg: (−8.9)
-      title: 26.6 PF behind the 6th seed with 3 games left
-      dim: false
-      gap: 8.9
-      pf_gap: 26.6
-    seed: 9
-  - fid: alexandra
-    team: Cornstar
-    owner: Lexi
-    logo: https://g.espncdn.com/lm-static/logo-packs/ffl/MickeyAndDonald-Disney/Disney-03.svg
-    record: 4-7
-    pf: '1193.6'
-    pf_color: '#fabf62'
-    rating: 109.8
-    proj_wins: 5.3
-    cells:
-      sacko_bye:
-        text: 16%
-        color: '#fcdfb1'
-        dim: false
-      playoffs:
-        text: 1%
-        color: '#fdf1dc'
-        dim: false
-        trend:
-          dir: down
-          text: ▼19
-      bye:
-        text: ✕
-        title: Can't finish in the top two
-        color: '#ffffff'
-        dim: true
-        eliminated: true
-    wc_gap:
-      text: −76.4 (−25.5)
-      total: −76.4
-      ppg: (−25.5)
-      title: 76.4 PF behind the 6th seed with 3 games left
-      dim: false
-      gap: 25.5
-      pf_gap: 76.4
-    seed: 10
-  - fid: theoceanpulse
-    team: Im Bleeding Making Me the Shiva
-    owner: Dillon
-    logo: https://mystique-api.fantasy.espn.com/apis/v1/domains/lm/images/7062ab60-dd9b-11f1-8902-81b7ea60f4aa
-    record: 3-7-1
-    pf: '1099.4'
-    pf_color: '#fbd495'
-    rating: 102.9
-    proj_wins: 4.4
-    cells:
-      sacko_bye:
-        text: 71%
-        color: '#f49645'
-        dim: false
-      playoffs:
-        text: <1%
-        color: '#ffffff'
-        dim: true
-        trend: null
-      bye:
-        text: ✕
-        title: Can't finish in the top two
-        color: '#ffffff'
-        dim: true
-        eliminated: true
-    wc_gap:
-      text: −170.6 (−56.9)
-      total: −170.6
-      ppg: (−56.9)
-      title: 170.6 PF behind the 6th seed with 3 games left
-      dim: false
-      gap: 56.9
-      pf_gap: 170.6
-    seed: 11
-  - fid: lukstein
-    team: 2x Runner Up
-    owner: Luke
-    logo: https://g.espncdn.com/s/ffllm/logos/TeamMascots-RobbHarskamp/Team_Mascots-08.svg
-    record: 2-9
-    pf: '962.4'
-    pf_color: '#fdf3e0'
-    rating: 93.0
-    proj_wins: 2.6
-    cells:
-      sacko_bye:
-        text: '>99%'
-        color: '#ee6c3b'
-        dim: false
-      playoffs:
-        text: <1%
-        color: '#ffffff'
-        dim: true
-        trend: null
-      bye:
-        text: ✕
-        title: Can't finish in the top two
-        color: '#ffffff'
-        dim: true
-        eliminated: true
-    wc_gap:
-      text: −307.6 (−102.5)
-      total: −307.6
-      ppg: (−102.5)
-      title: 307.6 PF behind the 6th seed with 3 games left
-      dim: false
-      gap: 102.5
-      pf_gap: 307.6
-    seed: 12
   rooting:
-    week: 12
+    week: 13
     rows:
     - fid: jackperkins74
       owner: Jack
@@ -869,12 +443,14 @@
       goal: bye
       label: A first-round bye
       now: 97%
-      win: 97%
-      lose: null
-      now_p: 0.9711
-      win_p: 0.9711
-      lose_p: null
-      root: []
+      win: '>99%'
+      lose: 85%
+      now_p: 0.9686
+      win_p: 1.0
+      lose_p: 0.8465
+      root:
+      - Kevin over Wade
+      - Nate over Zach
       note: null
       settled: null
     - fid: zachzoske
@@ -884,12 +460,13 @@
       goal: bye
       label: A first-round bye
       now: 55%
-      win: null
-      lose: 55%
-      now_p: 0.5508
-      win_p: null
-      lose_p: 0.5508
-      root: []
+      win: 72%
+      lose: 25%
+      now_p: 0.5464
+      win_p: 0.7182
+      lose_p: 0.2522
+      root:
+      - Kevin over Wade
       note: null
       settled: null
     - fid: sturmanator15
@@ -898,13 +475,15 @@
       logo: https://g.espncdn.com/lm-static/logo-packs/core/DIS_Avengers_EndGame/DIS_Avengers_EndGame_Thanos.svg
       goal: bye
       label: A first-round bye
-      now: 48%
-      win: 48%
-      lose: null
-      now_p: 0.4781
-      win_p: 0.4781
-      lose_p: null
-      root: []
+      now: 49%
+      win: 63%
+      lose: 15%
+      now_p: 0.485
+      win_p: 0.6298
+      lose_p: 0.147
+      root:
+      - Nate over Zach
+      - Trevor over Jack
       note: null
       settled: null
     - fid: gganoom
@@ -913,13 +492,14 @@
       logo: https://g.espncdn.com/lm-static/logo-packs/ffl/SmackTalk-LeoEspinosa/u_mad_bro-09.svg
       goal: playoffs
       label: A playoff spot
-      now: 97%
-      win: 97%
-      lose: null
-      now_p: 0.9739
-      win_p: 0.9739
-      lose_p: null
-      root: []
+      now: 98%
+      win: '>99%'
+      lose: 91%
+      now_p: 0.9761
+      win_p: 1.0
+      lose_p: 0.9086
+      root:
+      - Wade over Kevin
       note: null
       settled: null
     - fid: whowonthelastsuperbowl
@@ -929,13 +509,15 @@
       goal: playoffs
       label: A playoff spot
       now: 86%
-      win: null
-      lose: 86%
-      now_p: 0.8631
-      win_p: null
-      lose_p: 0.8631
-      root: []
-      note: '6th seed: 16.3 behind Shawnee'
+      win: '>99%'
+      lose: 78%
+      now_p: 0.8593
+      win_p: 1.0
+      lose_p: 0.7771
+      root:
+      - Wade over Kevin
+      - Jack over Trevor
+      note: '6th seed: 17.5 behind Shawnee'
       settled: null
     - fid: shawne2520997
       owner: Shawnee
@@ -943,14 +525,16 @@
       logo: https://g.espncdn.com/lm-static/logo-packs/ffl/Talent-ChipWass/talent-russini_2.svg
       goal: playoffs
       label: A playoff spot
-      now: 88%
-      win: 88%
-      lose: null
-      now_p: 0.8812
-      win_p: 0.8812
-      lose_p: null
-      root: []
-      note: '6th seed: 16.3 ahead of Nate'
+      now: 89%
+      win: 91%
+      lose: 77%
+      now_p: 0.8856
+      win_p: 0.9145
+      lose_p: 0.7735
+      root:
+      - Wade over Kevin
+      - Jack over Trevor
+      note: '6th seed: 17.5 ahead of Nate'
       settled: null
     - fid: purpsworth
       owner: Trevor
@@ -959,13 +543,15 @@
       goal: playoffs
       label: A playoff spot
       now: 4%
-      win: 4%
-      lose: null
-      now_p: 0.0366
-      win_p: 0.0366
-      lose_p: null
-      root: []
-      note: '6th seed: 152.2 behind Shawnee'
+      win: 17%
+      lose: <1%
+      now_p: 0.0353
+      win_p: 0.1721
+      lose_p: 0.0001
+      root:
+      - Zach over Nate
+      - Dillon over Grant
+      note: '6th seed: 152.7 behind Shawnee'
       settled: null
     - fid: kevbots22
       owner: Kevin
@@ -974,13 +560,15 @@
       goal: playoffs
       label: A playoff spot
       now: 21%
-      win: 21%
-      lose: null
-      now_p: 0.2108
-      win_p: 0.2108
-      lose_p: null
-      root: []
-      note: '6th seed: 48.0 behind Shawnee'
+      win: 46%
+      lose: 10%
+      now_p: 0.205
+      win_p: 0.4602
+      lose_p: 0.0957
+      root:
+      - Zach over Nate
+      - Dillon over Grant
+      note: '6th seed: 49.6 behind Shawnee'
       settled: null
     - fid: schirmerj
       owner: Jono
@@ -989,12 +577,13 @@
       goal: avoid_sacko_bye
       label: Staying out of the Sacko bye
       now: 98%
-      win: null
-      lose: 98%
-      now_p: 0.9844
-      win_p: null
-      lose_p: 0.9844
-      root: []
+      win: '>99%'
+      lose: 96%
+      now_p: 0.9839
+      win_p: 1.0
+      lose_p: 0.964
+      root:
+      - Grant over Dillon
       note: null
       settled: null
     - fid: alexandra
@@ -1004,12 +593,13 @@
       goal: avoid_sacko_bye
       label: Staying out of the Sacko bye
       now: 75%
-      win: null
-      lose: 75%
-      now_p: 0.7531
-      win_p: null
-      lose_p: 0.7531
-      root: []
+      win: 94%
+      lose: 60%
+      now_p: 0.7524
+      win_p: 0.9432
+      lose_p: 0.5978
+      root:
+      - Grant over Dillon
       note: null
       settled: null
     - fid: theoceanpulse
@@ -1019,12 +609,13 @@
       goal: avoid_sacko_bye
       label: Staying out of the Sacko bye
       now: 26%
-      win: null
-      lose: 26%
-      now_p: 0.2625
-      win_p: null
-      lose_p: 0.2625
-      root: []
+      win: 63%
+      lose: 13%
+      now_p: 0.2637
+      win_p: 0.6335
+      lose_p: 0.1328
+      root:
+      - Jono over Lexi
       note: null
       settled: null
     - fid: lukstein
@@ -1040,5 +631,5 @@
       win_p: null
       lose_p: null
       root: []
-      note: Play spoiler against Wade
+      note: Play spoiler against Shawnee
       settled: The Sacko bye is all but locked

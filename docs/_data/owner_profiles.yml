@@ -19,12 +19,12 @@ jackperkins74:
     text: 9× Playoffs
     strong: false
   resume:
-    all_time: 97-75
-    win_pct: '.564'
+    all_time: 98-75
+    win_pct: '.566'
     titles: '2'
     sackos: 1
     playoff_apps: 9
-    trades: 17
+    trades: 18
     trades_known: true
     tx_per_year: 123.4
     tx_known: false
@@ -49,11 +49,11 @@ jackperkins74:
     tag: null
     logo: https://g.espncdn.com/lm-static/logo-packs/ffl/BoneHeads-ToddDetwiler/BoneHeads-07a.svg
     finish: 1st
-    record: 9-2
+    record: 10-2
     tx: 106
     in_progress: true
-    pf: 1502.3
-    pa: 1215.3
+    pf: 1616.1
+    pa: 1315.0
   - year: 2025
     team: Pukkake
     tag: shiva
@@ -231,10 +231,10 @@ jackperkins74:
     avg_pa: 93.6
   - opp_id: schirmerj
     opp_short: Jono
-    record: 14-9
-    win_pct: '.609'
-    win_color: '#f7a649'
-    avg_pf: 115.3
+    record: 15-9
+    win_pct: '.625'
+    win_color: '#f6a348'
+    avg_pf: 115.2
     avg_pa: 101.6
   - opp_id: kevbots22
     opp_short: Kevin
@@ -300,6 +300,16 @@ jackperkins74:
     avg_pf: 98.4
     avg_pa: 108.0
   trades:
+  - year: 2026
+    week: 12
+    got:
+    - Jeremiyah Love
+    gave:
+    - Travis Etienne Jr.
+    with:
+    - id: alexandra
+      name: Lexi
+      team: Cornstar
   - year: 2026
     week: 12
     got:
@@ -774,6 +784,9 @@ jackperkins74:
       via: add
       week: 11
       waiver: true
+    - player: Jeremiyah Love
+      via: trade
+      week: 12
     - player: CJ Daniels
       via: add
       week: 12
@@ -3266,8 +3279,8 @@ zachzoske:
     text: 5× Playoffs
     strong: false
   resume:
-    all_time: 89-82-1
-    win_pct: '.520'
+    all_time: 89-83-1
+    win_pct: '.517'
     titles: '1'
     sackos: 2
     playoff_apps: 5
@@ -3295,11 +3308,11 @@ zachzoske:
     tag: null
     logo: https://www.thedrawplay.com/wp-content/uploads/2021/08/Dolphins-3.png
     finish: 2nd
-    record: 9-2
+    record: 9-3
     tx: 77
     in_progress: true
-    pf: 1431.7
-    pa: 1153.1
+    pf: 1556.1
+    pa: 1285.6
   - year: 2025
     team: Big Brown Dak Makes em Waddle
     tag: null
@@ -3491,11 +3504,11 @@ zachzoske:
     avg_pa: 106.6
   - opp_id: kevbots22
     opp_short: Kevin
-    record: 9-7
-    win_pct: '.562'
-    win_color: '#f8ad4b'
-    avg_pf: 108.0
-    avg_pa: 98.5
+    record: 9-8
+    win_pct: '.529'
+    win_color: '#f8b24c'
+    avg_pf: 109.0
+    avg_pa: 100.5
   - opp_id: alexandra
     opp_short: Lexi
     record: 1-0
@@ -6311,8 +6324,8 @@ sturmanator15:
     text: 8× Playoffs
     strong: false
   resume:
-    all_time: 101-70-1
-    win_pct: '.590'
+    all_time: 102-70-1
+    win_pct: '.592'
     titles: ½
     sackos: 0
     playoff_apps: 8
@@ -6340,11 +6353,11 @@ sturmanator15:
     tag: null
     logo: https://g.espncdn.com/lm-static/logo-packs/core/DIS_Avengers_EndGame/DIS_Avengers_EndGame_Thanos.svg
     finish: 3rd
-    record: 7-4
+    record: 8-4
     tx: 80
     in_progress: true
-    pf: 1448.8
-    pa: 1345.7
+    pf: 1600.0
+    pa: 1455.9
   - year: 2025
     team: Dont spit just swallow
     tag: null
@@ -6543,11 +6556,11 @@ sturmanator15:
     avg_pa: 87.4
   - opp_id: lukstein
     opp_short: Luke
-    record: 6-11
-    win_pct: '.353'
-    win_color: '#fac878'
-    avg_pf: 98.4
-    avg_pa: 104.4
+    record: 7-11
+    win_pct: '.389'
+    win_color: '#fac46e'
+    avg_pf: 101.4
+    avg_pa: 104.7
   - opp_id: whowonthelastsuperbowl
     opp_short: Nate
     record: 14-10
@@ -8973,13 +8986,13 @@ whowonthelastsuperbowl:
     text: 4× Playoffs
     strong: false
   resume:
-    all_time: 69-103
-    win_pct: '.401'
+    all_time: 69-104
+    win_pct: '.399'
     titles: '0'
     sackos: 2
     playoff_apps: 4
     trades: 4
-    trades_known: false
+    trades_known: true
     tx_per_year: 36.6
     tx_known: false
     seasons: 13
@@ -9004,11 +9017,11 @@ whowonthelastsuperbowl:
     tag: null
     logo: http://orig09.deviantart.net/9f0a/f/2009/034/b/b/michael_vick__pokemon_trainer_by_o12t14a86.jpg
     finish: 4th
-    record: 7-4
+    record: 7-5
     tx: 33
     in_progress: true
-    pf: 1294.1
-    pa: 1217.2
+    pf: 1408.0
+    pa: 1372.7
   - year: 2025
     team: Trick or Trick It’s Mike Vick
     tag: null
@@ -9228,11 +9241,11 @@ whowonthelastsuperbowl:
     avg_pa: 97.2
   - opp_id: shawne2520997
     opp_short: Shawnee
-    record: 6-12
-    win_pct: '.333'
-    win_color: '#faca7e'
-    avg_pf: 95.9
-    avg_pa: 102.9
+    record: 6-13
+    win_pct: '.316'
+    win_color: '#facc83'
+    avg_pf: 96.8
+    avg_pa: 105.7
   - opp_id: purpsworth
     opp_short: Trevor
     record: 2-8
@@ -9300,7 +9313,7 @@ whowonthelastsuperbowl:
     - id: lukstein
       name: Luke
       team: Autodraft Monster
-  trades_known: false
+  trades_known: true
   keepers:
   - year: 2026
     round: 11
@@ -10809,13 +10822,13 @@ gganoom:
     text: 1× Playoffs
     strong: false
   resume:
-    all_time: 22-17
-    win_pct: '.564'
+    all_time: 23-17
+    win_pct: '.575'
     titles: '0'
     sackos: 0
     playoff_apps: 1
     trades: 1
-    trades_known: false
+    trades_known: true
     tx_per_year: 27.7
     tx_known: true
     seasons: 3
@@ -10839,11 +10852,11 @@ gganoom:
     tag: null
     logo: https://g.espncdn.com/lm-static/logo-packs/ffl/SmackTalk-LeoEspinosa/u_mad_bro-09.svg
     finish: 5th
-    record: 6-5
+    record: 7-5
     tx: 22
     in_progress: true
-    pf: 1341.9
-    pa: 1129.4
+    pf: 1446.5
+    pa: 1199.0
   - year: 2025
     team: One Big Beautiful Dill
     tag: null
@@ -10869,11 +10882,11 @@ gganoom:
   h2h:
   - opp_id: theoceanpulse
     opp_short: Dillon
-    record: 2-1
-    win_pct: '.667'
-    win_color: '#f59d47'
-    avg_pf: 115.6
-    avg_pa: 102.2
+    record: 3-1
+    win_pct: '.750'
+    win_color: '#f49044'
+    avg_pf: 112.9
+    avg_pa: 94.1
   - opp_id: henpen28
     opp_short: Henry
     record: 1-1
@@ -10964,7 +10977,7 @@ gganoom:
     - id: zachzoske
       name: Zach
       team: Tuten Your Mother, Respectfully
-  trades_known: false
+  trades_known: true
   keepers:
   - year: 2026
     round: 5
@@ -11409,13 +11422,13 @@ schirmerj:
     text: 9× Playoffs
     strong: false
   resume:
-    all_time: 85-86-1
-    win_pct: '.497'
+    all_time: 85-87-1
+    win_pct: '.494'
     titles: ½
     sackos: 0
     playoff_apps: 9
     trades: 2
-    trades_known: false
+    trades_known: true
     tx_per_year: 54.9
     tx_known: false
     seasons: 13
@@ -11438,11 +11451,11 @@ schirmerj:
     tag: null
     logo: http://a.espncdn.com/photo/2012/0907/simmons_iliustration_g_mp_640.jpg
     finish: 6th
-    record: 5-6
+    record: 5-7
     tx: 38
     in_progress: true
-    pf: 1251.2
-    pa: 1350.3
+    pf: 1350.9
+    pa: 1464.1
   - year: 2025
     team: IDPs Forever
     tag: null
@@ -11620,11 +11633,11 @@ schirmerj:
     avg_pa: 105.8
   - opp_id: jackperkins74
     opp_short: Jack
-    record: 9-14
-    win_pct: '.391'
-    win_color: '#fac36d'
+    record: 9-15
+    win_pct: '.375'
+    win_color: '#fac572'
     avg_pf: 101.6
-    avg_pa: 115.3
+    avg_pa: 115.2
   - opp_id: kevbots22
     opp_short: Kevin
     record: 5-13
@@ -11711,7 +11724,7 @@ schirmerj:
     - id: sturmanator15
       name: Wade
       team: Lamar's Donger
-  trades_known: false
+  trades_known: true
   keepers:
   - year: 2026
     round: 8
@@ -13278,13 +13291,13 @@ purpsworth:
     text: 4× Playoffs
     strong: false
   resume:
-    all_time: 49-58
-    win_pct: '.458'
+    all_time: 50-58
+    win_pct: '.463'
     titles: '0'
     sackos: 0
     playoff_apps: 4
     trades: 6
-    trades_known: false
+    trades_known: true
     tx_per_year: 42.4
     tx_known: true
     seasons: 8
@@ -13308,11 +13321,11 @@ purpsworth:
     tag: null
     logo: https://i.pinimg.com/564x/0b/e6/03/0be603a7f804d6d4b34b6f09510859ce.jpg
     finish: 7th
-    record: 5-6
+    record: 6-6
     tx: 25
     in_progress: true
-    pf: 1106.3
-    pa: 1191.0
+    pf: 1272.8
+    pa: 1294.2
   - year: 2025
     team: I am dead inside
     tag: null
@@ -13442,11 +13455,11 @@ purpsworth:
     avg_pa: 97.0
   - opp_id: alexandra
     opp_short: Lexi
-    record: 1-0
+    record: 2-0
     win_pct: '1.000'
     win_color: '#ee6b3b'
-    avg_pf: 108.8
-    avg_pa: 87.5
+    avg_pf: 137.7
+    avg_pa: 95.3
   - opp_id: lukstein
     opp_short: Luke
     record: 2-6
@@ -13556,7 +13569,7 @@ purpsworth:
     - id: zachzoske
       name: Zach
       team: Eleven In Crocks
-  trades_known: false
+  trades_known: true
   keepers:
   - year: 2026
     round: 8
@@ -14899,13 +14912,13 @@ shawne2520997:
     text: 8× Playoffs
     strong: false
   resume:
-    all_time: 85-60-1
-    win_pct: '.586'
+    all_time: 86-60-1
+    win_pct: '.588'
     titles: '2'
     sackos: 2
     playoff_apps: 8
     trades: 5
-    trades_known: false
+    trades_known: true
     tx_per_year: 52.0
     tx_known: false
     seasons: 11
@@ -14929,11 +14942,11 @@ shawne2520997:
     tag: null
     logo: https://g.espncdn.com/lm-static/logo-packs/ffl/Talent-ChipWass/talent-russini_2.svg
     finish: 8th
-    record: 4-7
+    record: 5-7
     tx: 53
     in_progress: true
-    pf: 1270.0
-    pa: 1312.6
+    pf: 1425.5
+    pa: 1426.5
   - year: 2025
     team: D***er my Sufficient Tight End
     tag: sacko
@@ -15117,11 +15130,11 @@ shawne2520997:
     avg_pa: 110.9
   - opp_id: whowonthelastsuperbowl
     opp_short: Nate
-    record: 12-6
-    win_pct: '.667'
-    win_color: '#f59d47'
-    avg_pf: 102.9
-    avg_pa: 95.9
+    record: 13-6
+    win_pct: '.684'
+    win_color: '#f59a46'
+    avg_pf: 105.7
+    avg_pa: 96.8
   - opp_id: master-otis
     opp_short: Odie
     record: 1-0
@@ -15214,7 +15227,7 @@ shawne2520997:
     - id: jackperkins74
       name: Jack
       team: Vladimir Putin
-  trades_known: false
+  trades_known: true
   keepers:
   - year: 2026
     round: 5
@@ -16751,13 +16764,13 @@ kevbots22:
     text: 5× Playoffs
     strong: false
   resume:
-    all_time: 68-102-2
-    win_pct: '.401'
+    all_time: 69-102-2
+    win_pct: '.405'
     titles: '0'
     sackos: 0
     playoff_apps: 5
     trades: 0
-    trades_known: false
+    trades_known: true
     tx_per_year: 31.4
     tx_known: false
     seasons: 13
@@ -16781,11 +16794,11 @@ kevbots22:
     tag: null
     logo: http://news.images.itv.com/image/file/662476/stream_img.jpg
     finish: 9th
-    record: 4-6-1
+    record: 5-6-1
     tx: 18
     in_progress: true
-    pf: 1243.4
-    pa: 1359.9
+    pf: 1375.9
+    pa: 1484.3
   - year: 2025
     team: Keeping up with the McCalferies
     tag: null
@@ -17026,13 +17039,13 @@ kevbots22:
     avg_pa: 99.7
   - opp_id: zachzoske
     opp_short: Zach
-    record: 7-9
-    win_pct: '.438'
-    win_color: '#fabe5f'
-    avg_pf: 98.5
-    avg_pa: 108.0
+    record: 8-9
+    win_pct: '.471'
+    win_color: '#f9ba56'
+    avg_pf: 100.5
+    avg_pa: 109.0
   trades: []
-  trades_known: false
+  trades_known: true
   keepers:
   - year: 2026
     round: 5
@@ -18306,13 +18319,13 @@ alexandra:
   logo: https://g.espncdn.com/lm-static/logo-packs/ffl/MickeyAndDonald-Disney/Disney-03.svg
   honors: []
   resume:
-    all_time: 4-7
-    win_pct: '.364'
+    all_time: 4-8
+    win_pct: '.333'
     titles: '0'
     sackos: 0
     playoff_apps: 0
     trades: 2
-    trades_known: false
+    trades_known: true
     tx_per_year: 31.0
     tx_known: true
     seasons: 1
@@ -18335,11 +18348,11 @@ alexandra:
     tag: null
     logo: https://g.espncdn.com/lm-static/logo-packs/ffl/MickeyAndDonald-Disney/Disney-03.svg
     finish: 10th
-    record: 4-7
+    record: 4-8
     tx: 31
     in_progress: true
-    pf: 1193.6
-    pa: 1255.7
+    pf: 1296.8
+    pa: 1422.2
   h2h:
   - opp_id: theoceanpulse
     opp_short: Dillon
@@ -18399,11 +18412,11 @@ alexandra:
     avg_pa: 113.0
   - opp_id: purpsworth
     opp_short: Trevor
-    record: 0-1
+    record: 0-2
     win_pct: '.000'
     win_color: '#fdf3e0'
-    avg_pf: 87.5
-    avg_pa: 108.8
+    avg_pf: 95.3
+    avg_pa: 137.7
   - opp_id: zachzoske
     opp_short: Zach
     record: 0-1
@@ -18414,10 +18427,14 @@ alexandra:
   trades:
   - year: 2026
     week: 12
-    accepted: true
-    got: []
-    gave: []
-    with: []
+    got:
+    - Travis Etienne Jr.
+    gave:
+    - Jeremiyah Love
+    with:
+    - id: jackperkins74
+      name: Jack
+      team: Skatt
   - year: 2026
     week: 7
     got:
@@ -18428,7 +18445,7 @@ alexandra:
     - id: zachzoske
       name: Zach
       team: Tuten Your Mother, Respectfully
-  trades_known: false
+  trades_known: true
   keepers:
   - year: 2026
     round: 7
@@ -18540,6 +18557,9 @@ alexandra:
       via: add
       week: 11
       waiver: false
+    - player: Travis Etienne Jr.
+      via: trade
+      week: 12
     - player: Deshaun Watson
       via: add
       week: 12
@@ -18647,8 +18667,8 @@ theoceanpulse:
     text: 8× Playoffs
     strong: false
   resume:
-    all_time: 86-58-2
-    win_pct: '.596'
+    all_time: 86-59-2
+    win_pct: '.592'
     titles: '1'
     sackos: 0
     playoff_apps: 8
@@ -18676,11 +18696,11 @@ theoceanpulse:
     tag: null
     logo: https://mystique-api.fantasy.espn.com/apis/v1/domains/lm/images/7062ab60-dd9b-11f1-8902-81b7ea60f4aa
     finish: 11th
-    record: 3-7-1
+    record: 3-8-1
     tx: 75
     in_progress: true
-    pf: 1099.4
-    pa: 1297.3
+    pf: 1169.0
+    pa: 1401.9
   - year: 2025
     team: Thoughts and Players
     tag: null
@@ -18808,11 +18828,11 @@ theoceanpulse:
     avg_pa: 80.2
   - opp_id: gganoom
     opp_short: Grant
-    record: 1-2
-    win_pct: '.333'
-    win_color: '#faca7e'
-    avg_pf: 102.2
-    avg_pa: 115.6
+    record: 1-3
+    win_pct: '.250'
+    win_color: '#fbd496'
+    avg_pf: 94.1
+    avg_pa: 112.9
   - opp_id: henpen28
     opp_short: Henry
     record: 10-6
@@ -20813,8 +20833,8 @@ lukstein:
     text: 7× Playoffs
     strong: false
   resume:
-    all_time: 77-95
-    win_pct: '.448'
+    all_time: 77-96
+    win_pct: '.445'
     titles: '1'
     sackos: 1
     playoff_apps: 7
@@ -20842,11 +20862,11 @@ lukstein:
     tag: null
     logo: https://g.espncdn.com/s/ffllm/logos/TeamMascots-RobbHarskamp/Team_Mascots-08.svg
     finish: 12th
-    record: 2-9
+    record: 2-10
     tx: 44
     in_progress: true
-    pf: 962.4
-    pa: 1317.6
+    pf: 1072.6
+    pa: 1468.8
   - year: 2025
     team: 2x Runner Up
     tag: null
@@ -21080,11 +21100,11 @@ lukstein:
     avg_pa: 106.1
   - opp_id: sturmanator15
     opp_short: Wade
-    record: 11-6
-    win_pct: '.647'
-    win_color: '#f6a048'
-    avg_pf: 104.4
-    avg_pa: 98.4
+    record: 11-7
+    win_pct: '.611'
+    win_color: '#f7a549'
+    avg_pf: 104.7
+    avg_pa: 101.4
   - opp_id: zachzoske
     opp_short: Zach
     record: 8-13
