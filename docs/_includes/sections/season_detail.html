@@ -8,7 +8,7 @@ stay thin and never need touching.
 State (d.state) is internal: it only gates WHICH sections appear, never any
 wording — no state is narrated to the reader. Section order below: weekly recaps,
 standings, season notes, playoffs, trades, forecast (live regular season only),
-run-to-the-playoffs checklists (regular season, from data/playoff_paths.yml), draft.
+run to the playoffs (a tab per team; regular season, from data/playoff_paths.yml), draft.
 Param: d (a site.data.seasons.detail record). Masthead is the `season` layout.
 {%- endcomment -%}
 {%- assign d = include.d -%}
@@ -53,7 +53,7 @@ Param: d (a site.data.seasons.detail record). Masthead is the `season` layout.
   {%- if show_notes %}<a href="#notes">Notes</a>{% endif -%}
   {%- if has_weeks %}<a href="#weekly">Weeks</a>{% endif -%}
   {%- if show_forecast %}<a href="#forecast">Forecast</a>{% endif -%}
-  {%- if show_paths %}{% for p in d.paths %}<a href="#run-{{ p.fid }}">{{ p.nav }}</a>{% endfor %}{% endif -%}
+  {%- if show_paths %}<a href="#runs">Run to the Playoffs</a>{% endif -%}
   {%- if show_bracket %}<a href="#playoffs">Playoffs</a>{% endif -%}
   {%- if show_draft %}<a href="#draft">Draft</a>{% endif -%}
   {%- if show_trades %}<a href="#trades">Trades</a>{% endif -%}

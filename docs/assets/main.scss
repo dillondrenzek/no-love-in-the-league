@@ -1051,7 +1051,22 @@ a.hero__subtitle--link:hover { text-decoration: underline; }
 .season-section { margin: 0 0 2.4em; scroll-margin-top: 1.5em; }
 .season-section > h2 { margin-top: 0; }
 
-// "Run to the Playoffs" checklist (sections/season/paths.html).
+// Tabbed switcher (assets/tabs.js): a row of pill tabs over one visible panel.
+.tabs__list { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 1.1em; }
+.tabs__tab {
+  font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase;
+  letter-spacing: 0.04em; color: var(--muted); background: var(--bg);
+  padding: 4px 13px; border: 1px solid var(--rule); border-radius: 999px; cursor: pointer;
+}
+.tabs__tab:hover { color: var(--brand); border-color: var(--brand); }
+.tabs__tab[aria-selected="true"] { color: var(--bg); background: var(--ink); border-color: var(--ink); }
+.tabs__tab:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+// Without JS the panels stack; give them room.
+.tabs:not(.tabs--ready) > .tabs__panel + .tabs__panel { margin-top: 2em; }
+
+// "Run to the Playoffs" checklists (sections/season/paths.html).
+.run__title { margin: 0 0 0.3em; }
+.run__intro { font-size: 0.9rem; color: var(--muted); margin: 0 0 0.6em; }
 .run__status { font-family: var(--mono); font-size: 0.78rem; text-transform: uppercase;
   letter-spacing: 0.04em; color: var(--muted); margin: 0 0 0.8em; }
 .run__status--dead { color: var(--danger-ink); }

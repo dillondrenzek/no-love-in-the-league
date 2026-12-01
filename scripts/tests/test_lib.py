@@ -2190,6 +2190,58 @@ def test_playoff_path_checks_each_box():
     assert playoff_path(season, {"fid": "me", "conditions": path["conditions"][:3]})["status"] == "alive"
 
 
+def test_playoff_path_any_of():
+    from lib.paths import check_condition
+    g = lambda w, h, a, hs=None, as_=None, final=True: dict(
+        week=w, home=h, away=a, home_score=hs, away_score=as_,
+        **({} if final else {"final": False}))
+    season = {"season": 2026, "weeks_in_regular_season": 14, "matchups": [
+        g(12, "n", "x", 90, 100),                   # n lost
+        g(13, "n", "y", 80, 100, final=False),      # n losing live
+        g(12, "r", "x", 120, 100),                  # r won
+        g(13, "r", "y", 120, 100, final=False),     # r winning live
+    ]}
+    n0 = {"team": "n", "weeks": [12, 13], "max_wins": 0}
+    r0 = {"team": "r", "weeks": [12, 13], "max_wins": 0}
+    r_won = {"win": "r", "week": 12}
+    chk = lambda *parts: (lambda c: (c["status"], c["lean"]))(
+        check_condition(season, {"label": "x", "any": list(parts)}))
+    assert chk(n0, r0) == ("open", "ahead")      # n's live loss would settle it
+    assert chk(r0, r_won) == ("done", None)      # one part already done
+    assert chk(r0) == ("dead", None)             # every part dead
+    assert chk(r0, {"win": "r", "week": 13}) == ("open", "ahead")
+    assert chk(r0, {"win": "n", "week": 13}) == ("open", "behind")
+
+
+def test_playoff_path_points_races_top_five_and_season_end():
+    from lib.paths import check_condition, playoff_path
+    season = _odds_season(13)          # tNN scores 100 + 5*NN; one week to go
+    chk = lambda c: (lambda r: (r["status"], r["lean"], r["detail"]))(
+        check_condition(season, dict(c, label="x")))
+    # 13 weeks in: t06 has 65 more points than t05, t11 the most of all.
+    assert chk({"pf_ahead": "t06", "of": ["t05", "t04"]}) == ("open", "ahead", "Ahead by 65.0")
+    assert chk({"pf_ahead": "t06", "of": ["t11"]}) == ("open", "behind", "Behind by 325.0")
+    # t11 (13-0) has clinched a top-five finish; t00 (0-13) is out of reach.
+    assert chk({"top_five": "t11"})[0] == "done"
+    assert chk({"top_five": ["t11", "t00"]})[0] == "dead"
+    assert chk({"team": "t11", "weeks": [12, 13, 14], "min_wins": 2})[0] == "done"
+    assert chk({"team": "t00", "weeks": [12, 13], "min_wins": 1})[0] == "dead"
+    assert chk({"team": "t00", "weeks": [12, 13, 14], "min_wins": 1})[0] == "open"
+    # A points race can't be decided until the season's over.
+    assert chk({"any": [{"top_five": "t00"}, {"pf_ahead": "t00", "of": ["t11"]}]})[:2] == (
+        "open", "behind")
+    # Season over: points races settle, and the seeding decides each tab.
+    done = _odds_season(14)
+    chk = lambda c: check_condition(done, dict(c, label="x"))["status"]
+    assert chk({"pf_ahead": "t06", "of": ["t05"]}) == "done"
+    assert chk({"pf_ahead": "t05", "of": ["t06"]}) == "dead"
+    # t06 is the 6th seed (top scorer outside the top five) even with a dead box.
+    p = playoff_path(done, {"fid": "t06", "conditions": [{"win": "t06", "week": 14}]})
+    assert (p["status"], p["final"]) == ("in", True)
+    p = playoff_path(done, {"fid": "t05", "conditions": []})
+    assert (p["status"], p["final"]) == ("dead", True)
+
+
 def test_odds_rooting_goal_picks_the_open_question():
     from lib.odds import rooting_goal
     assert rooting_goal(1.0, 0.96, 0.0) == "bye"             # in, bye still open
