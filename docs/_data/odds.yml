@@ -3,7 +3,7 @@
   live_week: 12
   now_week: 12
   now_projected: true
-  updated_at: Nov 30, 7:45 PM PST
+  updated_at: Nov 30, 7:46 PM PST
   sims: 10000
   rows:
   - fid: jackperkins74
@@ -155,7 +155,7 @@
     owner: Nate
     logo: http://orig09.deviantart.net/9f0a/f/2009/034/b/b/michael_vick__pokemon_trainer_by_o12t14a86.jpg
     record: 7-5
-    pf: '1410.9'
+    pf: '1410.7'
     pf_color: '#f6a449'
     rating: 117.1
     proj_wins: 7.8
@@ -178,14 +178,14 @@
         color: '#ffffff'
         dim: true
     wc_gap:
-      text: −14.6 (−7.3)
-      total: −14.6
-      ppg: (−7.3)
-      title: 'Top five by record. If it drops out: 14.6 PF behind the 6th seed with
+      text: −14.8 (−7.4)
+      total: −14.8
+      ppg: (−7.4)
+      title: 'Top five by record. If it drops out: 14.8 PF behind the 6th seed with
         2 games left'
       dim: true
-      gap: 7.3
-      pf_gap: 14.6
+      gap: 7.4
+      pf_gap: 14.8
     seed: 5
   - fid: shawne2520997
     team: Swift kick in the Dak
@@ -203,7 +203,7 @@
         dim: true
       playoffs:
         text: 87%
-        color: '#f17f40'
+        color: '#f17e40'
         dim: false
         trend:
           dir: up
@@ -226,7 +226,7 @@
     owner: Trevor
     logo: https://i.pinimg.com/564x/0b/e6/03/0be603a7f804d6d4b34b6f09510859ce.jpg
     record: 6-6
-    pf: '1272.3'
+    pf: '1272.2'
     pf_color: '#fac674'
     rating: 107.7
     proj_wins: 6.6
@@ -251,20 +251,20 @@
         dim: true
         eliminated: true
     wc_gap:
-      text: −153.2 (−76.6)
-      total: −153.2
+      text: −153.3 (−76.6)
+      total: −153.3
       ppg: (−76.6)
-      title: 153.2 PF behind the 6th seed with 2 games left
+      title: 153.3 PF behind the 6th seed with 2 games left
       dim: false
       gap: 76.6
-      pf_gap: 153.2
+      pf_gap: 153.3
     seed: 7
   - fid: kevbots22
     team: Remember the Nice Guys, ChatGPT
     owner: Kevin
     logo: http://news.images.itv.com/image/file/662476/stream_img.jpg
     record: 5-6-1
-    pf: '1380.4'
+    pf: '1380.2'
     pf_color: '#f8ac4b'
     rating: 115.0
     proj_wins: 6.6
@@ -287,20 +287,20 @@
         dim: true
         eliminated: true
     wc_gap:
-      text: −45.1 (−22.6)
-      total: −45.1
-      ppg: (−22.6)
-      title: 45.1 PF behind the 6th seed with 2 games left
+      text: −45.3 (−22.7)
+      total: −45.3
+      ppg: (−22.7)
+      title: 45.3 PF behind the 6th seed with 2 games left
       dim: false
-      gap: 22.6
-      pf_gap: 45.1
+      gap: 22.7
+      pf_gap: 45.3
     seed: 8
   - fid: schirmerj
     team: Return of the IDP
     owner: Jono
     logo: http://a.espncdn.com/photo/2012/0907/simmons_iliustration_g_mp_640.jpg
     record: 5-7
-    pf: '1353.0'
+    pf: '1352.9'
     pf_color: '#f9b44c'
     rating: 113.2
     proj_wins: 6.2
@@ -323,13 +323,13 @@
         dim: true
         eliminated: true
     wc_gap:
-      text: −72.5 (−36.3)
-      total: −72.5
+      text: −72.6 (−36.3)
+      total: −72.6
       ppg: (−36.3)
-      title: 72.5 PF behind the 6th seed with 2 games left
+      title: 72.6 PF behind the 6th seed with 2 games left
       dim: false
       gap: 36.3
-      pf_gap: 72.5
+      pf_gap: 72.6
     seed: 9
   - fid: alexandra
     team: Cornstar
@@ -377,7 +377,7 @@
     cells:
       sacko_bye:
         text: 74%
-        color: '#f49344'
+        color: '#f49244'
         dim: false
       playoffs:
         text: <1%
@@ -917,8 +917,8 @@
       now: 97%
       win: 97%
       lose: null
-      now_p: 0.9732
-      win_p: 0.9732
+      now_p: 0.9733
+      win_p: 0.9733
       lose_p: null
       root: []
       note: null
@@ -932,11 +932,11 @@
       now: 86%
       win: null
       lose: 86%
-      now_p: 0.864
+      now_p: 0.8639
       win_p: null
-      lose_p: 0.864
+      lose_p: 0.8639
       root: []
-      note: '6th seed: 14.6 behind Shawnee'
+      note: '6th seed: 14.8 behind Shawnee'
       settled: null
     - fid: shawne2520997
       owner: Shawnee
@@ -947,11 +947,11 @@
       now: 87%
       win: 87%
       lose: null
-      now_p: 0.8699
-      win_p: 0.8699
+      now_p: 0.8711
+      win_p: 0.8711
       lose_p: null
       root: []
-      note: '6th seed: 14.6 ahead of Nate'
+      note: '6th seed: 14.8 ahead of Nate'
       settled: null
     - fid: purpsworth
       owner: Trevor
@@ -966,7 +966,7 @@
       win_p: 0.0365
       lose_p: null
       root: []
-      note: '6th seed: 153.2 behind Shawnee'
+      note: '6th seed: 153.3 behind Shawnee'
       settled: null
     - fid: kevbots22
       owner: Kevin
@@ -977,11 +977,11 @@
       now: 22%
       win: 22%
       lose: 21%
-      now_p: 0.2217
-      win_p: 0.2218
+      now_p: 0.2205
+      win_p: 0.2205
       lose_p: 0.2059
       root: []
-      note: '6th seed: 45.1 behind Shawnee'
+      note: '6th seed: 45.3 behind Shawnee'
       settled: null
     - fid: schirmerj
       owner: Jono
@@ -1007,9 +1007,9 @@
       now: 75%
       win: null
       lose: 75%
-      now_p: 0.7518
+      now_p: 0.752
       win_p: null
-      lose_p: 0.7518
+      lose_p: 0.752
       root:
       - Kevin over Zach
       note: null
@@ -1023,9 +1023,9 @@
       now: 26%
       win: null
       lose: 26%
-      now_p: 0.2634
+      now_p: 0.2632
       win_p: null
-      lose_p: 0.2634
+      lose_p: 0.2632
       root:
       - Zach over Kevin
       note: null
