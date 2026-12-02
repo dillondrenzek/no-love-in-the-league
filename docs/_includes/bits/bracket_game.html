@@ -1,6 +1,7 @@
 {%- comment -%}
 One bracket game (or a bye). Param: g (a game dict from lib/playoffs). Two team
 rows — seed, logo, name, score — with the winner emphasized and the loser dimmed.
+A side that isn't known yet (a projected bracket) is {tbd: "Lowest seed left"}.
 A placement/round label (Shiva, Sacko, 3rd Place, …) sits above when present.
 {%- endcomment -%}
 {%- assign g = include.g -%}
@@ -14,7 +15,8 @@ games. Sinking games flag the loser in red; the rest use normal winner highlight
   {%- if g.label %}<div class="bgame__label">{{ g.label }}</div>{% endif -%}
   {%- assign h = g.home -%}
   <div class="bteam{% if h and g.winner_fid == h.fid %} bteam--win{% elsif g.decided %} bteam--lose{% endif %}">
-    {%- if h -%}
+    {%- if h.tbd -%}<span class="bteam__seed"></span><span class="bteam__name bteam__name--tbd">{{ h.tbd }}</span>
+    {%- elsif h -%}
     <span class="bteam__seed">{{ h.seed }}</span>
     {%- include bits/team_logo.html src=h.logo px=20 -%}
     <a class="bteam__name" href="{{ '/teams/' | append: h.fid | append: '/' | relative_url }}">{{ h.name }}</a>
@@ -26,7 +28,8 @@ games. Sinking games flag the loser in red; the rest use normal winner highlight
   {%- else -%}
   {%- assign a = g.away -%}
   <div class="bteam{% if a and g.winner_fid == a.fid %} bteam--win{% elsif g.decided %} bteam--lose{% endif %}">
-    {%- if a -%}
+    {%- if a.tbd -%}<span class="bteam__seed"></span><span class="bteam__name bteam__name--tbd">{{ a.tbd }}</span>
+    {%- elsif a -%}
     <span class="bteam__seed">{{ a.seed }}</span>
     {%- include bits/team_logo.html src=a.logo px=20 -%}
     <a class="bteam__name" href="{{ '/teams/' | append: a.fid | append: '/' | relative_url }}">{{ a.name }}</a>

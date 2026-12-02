@@ -1,6 +1,8 @@
-"""Playoff-path checklists: a team's list of results it needs (or that would lock
-up its spot), hand-written in data/playoff_paths.yml and checked against the
-scores.
+"""Run to the Playoffs checklists: for each team, one or more routes to a goal
+(a playoff spot, a first-round bye, or staying out of the Sacko bye), each a
+list of results that gets it there. Hand-written in data/playoff_paths.yml,
+checked against the scores, and scored against the forecast's own simulated
+seasons, so a tab's chance is the forecast's number for that goal.
 
 Each condition is one of:
 
@@ -17,6 +19,9 @@ Each condition is one of:
                                                       finishes in the top five by
                                                       record (points-for breaking
                                                       level records)
+    {"label", "sixth_seed": fid}                      that team is the 6th seed: the
+                                                      most points of any team
+                                                      outside the top five
     {"label", "ahead": fid, "of": fid}                that team finishes ahead of
                                                       the other in the standings
                                                       (wins, then points-for)
@@ -28,21 +33,19 @@ Each condition is one of:
 and comes back with a `status`: "done" (decided in our favor), "dead" (decided
 against), or "open" (still to be decided). An open condition also gets a
 `lean`: "ahead" if the current scores would check the box, "behind" if they'd
-kill it, None otherwise. Points races carry a `detail` ("Ahead by 45.3").
+kill it, None otherwise, and a `chance` (see Finishes). Points races carry a
+`detail` ("Ahead by 45.3").
 
 An "any" or "all" condition whose parts carry their own `label` also lists
-them as `options` ({label, status, chance}) with its `kind`, so the page can
-show each part on its own line. Given a Ratings model, an open part gets a
-`chance` from the forecast's team ratings (see condition_chance).
+them as `options` ({label, status, detail, chance}) with its `kind`, so the
+page can show each part on its own line.
 """
 
-import math
-import random
 from itertools import product
 
 from .data import game_final
 from .odds import (Params, clinched_top, eliminated_top, complete_through,
-                   played_games, strengths, team_scores)
+                   played_games, simulate, strengths, team_scores)
 from .playoff_order import _league_seeds
 
 TOP_FIVE = 5
@@ -212,105 +215,108 @@ def _all_status(parts):
     return "open", None
 
 
-class Ratings:
-    """Chances for the checklists from the forecast's model (lib.odds.strengths,
-    the same one its simulation plays out: each simulated season draws a team's
-    level ~ N(mean, sd), then each remaining game's score ~ N(level, sigma)).
-    The rest of the regular season is simulated once, `draws` times, and every
-    box is scored against the same simulated finishes, so a box, its parts and a
-    whole tab always agree with each other. Seeded, so a rebuild on the same
-    data gives the same numbers."""
 
-    DRAWS = 4000
+def _sixth_seed(season, fid):
+    """Status + detail for "fid is the 6th seed": decided only once the regular
+    season is over (points can always move); until then the detail says how the
+    race for it stands today."""
+    if _season_over(season):
+        seeds = _league_seeds(season) or {}
+        return ("done" if seeds.get(fid) == N_PLAYOFF else "dead"), None
+    wins, _ = _totals(season, final_only=True)
+    _, pf = _totals(season, final_only=False)
+    order = sorted(wins, key=lambda f: (wins[f], pf[f]), reverse=True)
+    if fid in order[:TOP_FIVE]:
+        return "open", "In the top five today"
+    rest = sorted(order[TOP_FIVE:], key=lambda f: pf[f], reverse=True)
+    if rest[0] == fid:
+        return "open", f"Holds it by {pf[fid] - pf[rest[1]]:.1f}"
+    return "open", f"Behind by {pf[rest[0]] - pf[fid]:.1f}"
 
-    def __init__(self, season, params=None, seed=None, draws=None):
+
+class Finishes:
+    """The forecast's simulated seasons (lib.odds.simulate, observed one by
+    one), for scoring the checklists: each box's chance is the share of
+    simulated seasons in which it holds, and a tab's chance is the share in
+    which the team reached its goal under the league's own seeding. Built from
+    the same strength, seed and run count as the forecast table, the tab
+    numbers are the table's numbers."""
+
+    def __init__(self, season, strength, params=None, n=10000, seed=0, live=None):
         self.season = season
-        self.p = params or Params()
-        self.st = strengths(sorted(season.get("teams") or {}),
-                            team_scores(played_games(season)), self.p)
-        self.seed = (season.get("season") or 0) * 100 + complete_through(season) \
-            if seed is None else seed
-        self.draws = draws or self.DRAWS
-        self._sims = None
-
-    def win_prob(self, a, b):
-        """The chance team `a` outscores team `b` in one game."""
-        (ma, sa), (mb, sb) = self.st[a], self.st[b]
-        sd = math.sqrt(sa * sa + sb * sb + 2 * self.p.sigma ** 2)
-        return 0.5 * (1 + math.erf((ma - mb) / (sd * math.sqrt(2))))
-
-    def sims(self):
-        """The simulated finishes: [{res: {(week, fid): 1 / 0.5 / 0},
-        wins: {fid: total}, pf: {fid: total}, top5: {fid, ...}}]."""
-        if self._sims is None:
-            rng = random.Random(self.seed)
-            games = _reg_games(self.season)
-            done = [m for m in games if _final(m)]
-            left = [m for m in games if not _final(m)]
-            base_res, base_w, base_pf = {}, {}, {}
-            for f in self.season.get("teams") or {}:
-                base_w[f], base_pf[f] = 0.0, 0.0
-            for m in done:
+        base_res = {}
+        for m in _reg_games(season):
+            if _final(m):
                 for f, a, b in ((m["home"], m["home_score"], m["away_score"]),
                                 (m["away"], m["away_score"], m["home_score"])):
-                    r = 1.0 if a > b else 0.5 if a == b else 0.0
-                    base_res[(m["week"], f)] = r
-                    base_w[f] = base_w.get(f, 0.0) + r
-                    base_pf[f] = base_pf.get(f, 0.0) + a
-            teams = list(base_w)
-            sigma = self.p.sigma
-            out = []
-            for _ in range(self.draws):
-                level = {f: rng.gauss(*self.st[f]) for f in teams}
-                res, wins, pf = dict(base_res), dict(base_w), dict(base_pf)
-                for m in left:
-                    h, a = m["home"], m["away"]
-                    hs, as_ = rng.gauss(level[h], sigma), rng.gauss(level[a], sigma)
-                    win = h if hs > as_ else a
-                    lose = a if win == h else h
-                    res[(m["week"], win)], res[(m["week"], lose)] = 1.0, 0.0
-                    wins[win] += 1
-                    pf[h] += hs
-                    pf[a] += as_
-                top5 = set(sorted(teams, key=lambda f: (wins[f], pf[f]),
-                                  reverse=True)[:TOP_FIVE])
-                out.append({"res": res, "wins": wins, "pf": pf, "top5": top5})
-            self._sims = out
-        return self._sims
+                    base_res[(m["week"], f)] = 1.0 if a > b else 0.5 if a == b else 0.0
+        self.base_res = base_res
+        self.reg = season.get("weeks_in_regular_season") or 14
+        self.sims = []
+        simulate(season, strength, params or Params(), n=n, seed=seed, live=live,
+                 observe=self._observe)
+
+    @classmethod
+    def from_season(cls, season, params=None, n=4000, seed=0):
+        """Simulate from the season's completed weeks, as lib.odds.forecast does."""
+        p = params or Params()
+        st = strengths(sorted(season.get("teams") or {}), team_scores(played_games(season)), p)
+        return cls(season, st, p, n=n, seed=seed)
+
+    def _observe(self, sim, res):
+        own, wins, pf = {}, {}, {}
+        for m in sim:
+            if m["week"] > self.reg:
+                continue
+            h, a, hs, as_ = m["home"], m["away"], m["home_score"], m["away_score"]
+            rh = 1.0 if hs > as_ else 0.5 if hs == as_ else 0.0
+            for f, r, pts in ((h, rh, hs), (a, 1.0 - rh, as_)):
+                wins[f] = wins.get(f, 0.0) + r
+                pf[f] = pf.get(f, 0.0) + pts
+                if (m["week"], f) not in self.base_res:
+                    own[(m["week"], f)] = r
+        self.sims.append({"res": own, "wins": wins, "pf": pf, "seeds": res["seeds"]})
+
+    def result(self, sim, week, fid):
+        return sim["res"].get((week, fid), self.base_res.get((week, fid)))
+
+    def share(self, test):
+        return sum(1 for sim in self.sims if test(sim)) / len(self.sims)
 
     def chance(self, c):
-        """The share of simulated finishes in which condition `c` holds."""
-        sims = self.sims()
-        return sum(1 for sim in sims if _holds(self.season, c, sim)) / len(sims)
+        """The share of simulated seasons in which condition `c` holds."""
+        return self.share(lambda sim: _holds(self, c, sim))
 
 
-def _holds(season, c, sim):
-    """Whether condition `c` holds in one simulated finish (Ratings.sims)."""
+def _holds(fin, c, sim):
+    """Whether condition `c` holds in one simulated season (Finishes)."""
     if c.get("any"):
-        return any(_holds(season, p, sim) for p in c["any"])
+        return any(_holds(fin, p, sim) for p in c["any"])
     if c.get("all"):
-        return all(_holds(season, p, sim) for p in c["all"])
+        return all(_holds(fin, p, sim) for p in c["all"])
     if c.get("win"):
-        return sim["res"].get((c["week"], c["win"])) == 1.0
+        return fin.result(sim, c["week"], c["win"]) == 1.0
     if c.get("pf_ahead"):
         pf = sim["pf"]
         return all(pf[c["pf_ahead"]] > pf[o] for o in c.get("of") or [])
     if c.get("top_five"):
         fids = c["top_five"] if isinstance(c["top_five"], list) else [c["top_five"]]
-        return all(f in sim["top5"] for f in fids)
+        return all(sim["seeds"][f] <= TOP_FIVE for f in fids)
+    if c.get("sixth_seed"):
+        return sim["seeds"][c["sixth_seed"]] == N_PLAYOFF
     if c.get("ahead"):
         w, pf = sim["wins"], sim["pf"]
         return (w[c["ahead"]], pf[c["ahead"]]) > (w[c["of"]], pf[c["of"]])
     weeks = list(c.get("weeks") or [])
-    n = len(_games(season, c["team"], weeks))
-    total = sum(sim["res"].get((w, c["team"]), 0.0) for w in weeks)
+    n = len(_games(fin.season, c["team"], weeks))
+    total = sum(fin.result(sim, w, c["team"]) or 0.0 for w in weeks)
     return c.get("min_wins", 0) <= total <= c.get("max_wins", n)
 
 
 def _game_keys(season, c):
     """The (week, home) keys of every game a condition depends on, or None if it
     depends on anything else (points, standings)."""
-    if c.get("pf_ahead") or c.get("top_five") or c.get("ahead"):
+    if c.get("pf_ahead") or c.get("top_five") or c.get("ahead") or c.get("sixth_seed"):
         return None
     if c.get("any") or c.get("all"):
         keys = set()
@@ -328,14 +334,14 @@ def _game_keys(season, c):
 MAX_CHANCE_GAMES = 10
 
 
-def condition_chance(season, c, win_prob=None, ratings=None):
+def condition_chance(season, c, win_prob=None, finishes=None):
     """The chance a condition ends up checked, or None when it can't be worked
-    out. With a Ratings model: the share of its simulated finishes where the
-    condition holds (any condition). With just a win_prob function: game
-    results only, every combination of the condition's undecided games weighted
-    by win_prob and treated as independent."""
-    if ratings is not None:
-        return ratings.chance(c)
+    out. With Finishes: the share of the forecast's simulated seasons in which
+    it holds (any condition). With just a win_prob function: game results only,
+    every combination of the condition's undecided games weighted by win_prob
+    and treated as independent."""
+    if finishes is not None:
+        return finishes.chance(c)
     if win_prob is None:
         return None
     keys = _game_keys(season, c)
@@ -361,19 +367,19 @@ def condition_chance(season, c, win_prob=None, ratings=None):
     return total
 
 
-def check_condition(season, c, win_prob=None, ratings=None):
+def check_condition(season, c, win_prob=None, finishes=None):
     """The condition with its status, lean, detail and (while it's open, given
-    win_prob / ratings) `chance` filled in. An "any" or "all" whose parts are
+    win_prob / finishes) `chance` filled in. An "any" or "all" whose parts are
     labeled also gets `kind` and `options`, each part with its own status,
     detail and chance."""
-    out = _check(season, c, win_prob, ratings)
-    chance = (condition_chance(season, c, win_prob, ratings)
-              if out["status"] == "open" and (win_prob or ratings) else None)
+    out = _check(season, c, win_prob, finishes)
+    chance = (condition_chance(season, c, win_prob, finishes)
+              if out["status"] == "open" and (win_prob or finishes) else None)
     out["chance"] = None if chance is None else round(chance, 3)
     return out
 
 
-def _check(season, c, win_prob, ratings):
+def _check(season, c, win_prob, finishes):
     out = {"label": c.get("label") or "", "status": "open", "lean": None, "detail": None}
     for kind, combine in (("all", _all_status), ("any", _any_status)):
         if not c.get(kind):
@@ -386,8 +392,8 @@ def _check(season, c, win_prob, ratings):
         if all(p.get("label") for p in c[kind]):
             out["kind"], out["options"] = kind, []
             for p, r in zip(c[kind], parts):
-                chance = (condition_chance(season, p, win_prob, ratings)
-                          if (win_prob or ratings) and r["status"] == "open" else None)
+                chance = (condition_chance(season, p, win_prob, finishes)
+                          if (win_prob or finishes) and r["status"] == "open" else None)
                 out["options"].append({"label": p["label"], "status": r["status"],
                                        "detail": r["detail"],
                                        "chance": None if chance is None else round(chance, 3)})
@@ -411,6 +417,9 @@ def _check(season, c, win_prob, ratings):
         out["status"] = ("dead" if "dead" in each else
                          "done" if all(x == "done" for x in each) else "open")
         return out
+    if c.get("sixth_seed"):
+        out["status"], out["detail"] = _sixth_seed(season, c["sixth_seed"])
+        return out
     if c.get("ahead"):
         out["status"], out["detail"] = _ahead(season, c["ahead"], c["of"])
         return out
@@ -422,65 +431,122 @@ def _check(season, c, win_prob, ratings):
     return out
 
 
-# What a checklist is for, how the final seeding settles it once the regular
-# season is over, and what the tab says then.
+# What a tab is for: whether a final seed reaches it, how the page phrases the
+# chance, what the season-end line says either way, and the label for the
+# chance left over after the routes ("any other way").
 GOALS = {
-    "playoffs": (lambda seed: seed <= N_PLAYOFF,
-                 "Made the playoffs.", "Missed the playoffs."),
-    "bye": (lambda seed: seed <= 2,
-            "Got a first-round bye.", "No first-round bye."),
-    "avoid_sacko_bye": (lambda seed: seed not in SACKO_BYE_SEEDS,
-                        "Stayed out of the Sacko bye.", "Landed the Sacko bye."),
+    "playoffs": {
+        "reached": lambda seed: seed <= N_PLAYOFF,
+        "label": "to make the playoffs",
+        "yes": "Made the playoffs.", "no": "Missed the playoffs.",
+        "other": "Any other way: another combination of results, or a tiebreaker on points",
+    },
+    "bye": {
+        "reached": lambda seed: seed <= 2,
+        "label": "for a first-round bye",
+        "yes": "Got a first-round bye.", "no": "No first-round bye.",
+        "other": "On a tiebreaker: level on wins with a rival, ahead on points",
+    },
+    "avoid_sacko_bye": {
+        "reached": lambda seed: seed not in SACKO_BYE_SEEDS,
+        "label": "to stay out of the Sacko bye",
+        "yes": "Stayed out of the Sacko bye.", "no": "Landed the Sacko bye.",
+        "other": "Any other way: the 6th seed, or a tiebreaker on points",
+    },
 }
 
+# Below this share, the "any other way" line isn't worth showing.
+OTHER_MIN = 0.005
 
-def playoff_path(season, path, win_prob=None, ratings=None):
-    """One checklist, checked: {fid, title, nav, goal, intro, footnote, in_text,
-    out_text, final_text, status, final, chance, done, total, conditions}.
-    `chance` is the chance of checking every box (Ratings), while it's open.
 
-    Overall `status` is "in" when every box is checked, "dead" as soon as any box
-    is dead, otherwise "alive"; `in_text` / `out_text` say so on the page (a
-    favorite's checklist can phrase a dead box as "not locked yet"). Once the
-    regular season is over, the actual seeding decides instead (`final`: True)
-    by the path's `goal` ("playoffs", "bye" or "avoid_sacko_bye"), whatever the
-    boxes say, and `final_text` reports it."""
-    conds = [check_condition(season, c, win_prob, ratings)
-             for c in path.get("conditions") or []]
+def _route_status(conds):
     done = sum(1 for c in conds if c["status"] == "done")
+    if any(c["status"] == "dead" for c in conds):
+        return "dead", done
+    if conds and done == len(conds):
+        return "in", done
+    return "alive", done
+
+
+def playoff_path(season, path, win_prob=None, finishes=None):
+    """One team's tab, checked:
+
+        {fid, title, nav, goal, goal_label, intro, footnote, in_text, out_text,
+         final_text, status, final, chance, other, leak,
+         routes: [{title, intro, status, done, total, chance, conditions}]}
+
+    A path lists `routes` (or, as shorthand, one route's `conditions`). A route
+    is "in" when every box is checked, "dead" once any box is dead. The tab is
+    "in" once any route is in and "dead" once every route is dead and nothing
+    else is left (`other`); otherwise "alive". Once the regular season is over,
+    the actual seeding decides instead (`final`: True), by the path's `goal`.
+
+    With Finishes: `chance` is the team's chance of its goal (the forecast's own
+    number), each route's `chance` its share of that, counting each simulated
+    season once, for the first route that gets the team there, and `other` the
+    rest ({label, chance}), shown when it's at least OTHER_MIN. `leak` is the
+    share where a route came through but the goal didn't (should be ~0: a route
+    that leaks isn't a real route)."""
     goal = path.get("goal") or "playoffs"
-    reached, yes_text, no_text = GOALS[goal]
+    g = GOALS[goal]
+    raw_routes = path.get("routes") or [{"conditions": path.get("conditions") or []}]
+    routes = []
+    for r in raw_routes:
+        conds = [check_condition(season, c, win_prob, finishes) for c in r.get("conditions") or []]
+        status, done = _route_status(conds)
+        routes.append({"title": r.get("title") or "", "intro": r.get("intro") or "",
+                       "status": status, "done": done, "total": len(conds),
+                       "chance": None, "conditions": conds})
+    chance = other = leak = None
+    fid = path.get("fid")
+    if finishes is not None and fid:
+        reached = lambda sim: g["reached"](sim["seeds"][fid])
+        claimed = [0] * len(routes)
+        n_goal = n_other = n_leak = 0
+        for sim in finishes.sims:
+            hit = reached(sim)
+            n_goal += hit
+            first = next((i for i, r in enumerate(raw_routes)
+                          if all(_holds(finishes, c, sim) for c in r.get("conditions") or [])),
+                         None)
+            if first is None:
+                n_other += hit
+            elif hit:
+                claimed[first] += 1
+            else:
+                n_leak += 1
+        n = len(finishes.sims)
+        chance = round(n_goal / n, 3)
+        for r, k in zip(routes, claimed):
+            r["chance"] = round(k / n, 3)
+        if n_other / n >= OTHER_MIN:
+            other = {"label": path.get("other_label") or g["other"],
+                     "chance": round(n_other / n, 3)}
+        leak = round(n_leak / n, 3)
     final, final_text = False, None
     seeds = _league_seeds(season) if _season_over(season) else None
-    if seeds and path.get("fid") in seeds:
+    if seeds and fid in seeds:
         final = True
-        status = "in" if reached(seeds[path["fid"]]) else "dead"
-        final_text = yes_text if status == "in" else no_text
-    elif any(c["status"] == "dead" for c in conds):
-        status = "dead"
-    elif conds and done == len(conds):
+        status = "in" if g["reached"](seeds[fid]) else "dead"
+        final_text = g["yes"] if status == "in" else g["no"]
+    elif any(r["status"] == "in" for r in routes):
         status = "in"
+    elif all(r["status"] == "dead" for r in routes) and not other:
+        status = "dead"
     else:
         status = "alive"
-    chance = None
-    if status == "alive" and ratings is not None:
-        chance = round(ratings.chance({"all": path.get("conditions") or []}), 3)
-    return {"fid": path.get("fid"), "title": path.get("title") or "",
+    return {"fid": fid, "title": path.get("title") or "",
             "nav": path.get("nav") or path.get("title") or "", "goal": goal,
+            "goal_label": g["label"],
             "intro": path.get("intro") or "", "footnote": path.get("footnote") or "",
-            "in_text": path.get("in_text") or "Every box checked. He's in.",
+            "in_text": path.get("in_text") or "A route came through. He's in.",
             "out_text": path.get("out_text") or "The run is over.",
-            "final_text": final_text, "status": status, "final": final, "chance": chance,
-            "done": done, "total": len(conds), "conditions": conds}
+            "final_text": final_text, "status": status, "final": final,
+            "chance": chance, "other": other, "leak": leak, "routes": routes}
 
 
-def season_paths(season, paths_by_year):
-    """The season's checklists (data/playoff_paths.yml), checked, with chances on
-    each labeled part of an "any" / "all" box from the forecast's ratings.
-    [] when none."""
+def season_paths(season, paths_by_year, finishes=None):
+    """The season's tabs (data/playoff_paths.yml), checked, and scored against
+    `finishes` (the forecast's simulated seasons) when given. [] when none."""
     paths = (paths_by_year or {}).get(season["season"]) or []
-    if not paths:
-        return []
-    ratings = Ratings(season) if len(season.get("teams") or {}) > 1 else None
-    win_prob = ratings.win_prob if ratings else None
-    return [playoff_path(season, p, win_prob, ratings) for p in paths]
+    return [playoff_path(season, p, None, finishes) for p in paths]

@@ -1,0 +1,15 @@
+{%- comment -%}
+Projected playoff bracket, below the forecast in the last weeks of the regular
+season: both brackets seeded from the forecast table's seeds (the standings
+today, or as the live week is projected to finish), round one filled in and the
+later rounds described. Param: f (a site.data.odds record; reads f.bracket,
+from lib.playoffs.projected_bracket).
+{%- endcomment -%}
+{%- assign f = include.f -%}
+{%- if f.bracket -%}
+<section id="projected-bracket" class="season-section">
+  <h2>Projected Bracket</h2>
+  <p class="forecast__note">{% if f.now_projected %}If Week {{ f.now_week }} finishes as projected and{% else %}If{% endif %} the season ended today, using the seeds in the forecast above: seeds 1-5 by record, the 6th to the most points outside the top five, then 7-12 by record. The top two seeds get byes, and in the Sacko so do the bottom two. It will move as the last weeks play out.</p>
+  {% include bits/brackets.html b=f.bracket %}
+</section>
+{%- endif -%}

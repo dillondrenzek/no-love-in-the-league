@@ -11,7 +11,9 @@ final standings — the authoritative placement — so the bracket always agrees
 how the season actually finished.
 
 `playoff_bracket(season, franchises)` returns the two brackets as nested game
-dicts, or None when the season has no usable playoff data. Pure — no network.
+dicts, or None when the season has no usable playoff data. `projected_bracket`
+lays out the same shape from a set of seeds before the playoffs start (the
+forecast's "if the season ended today"). Pure — no network.
 """
 
 from .data import regular_season_matchups, short_name_of
@@ -275,3 +277,74 @@ def playoff_bracket(season, franchises):
     if not shiva_b or not sacko_b:
         return None
     return {"shiva": shiva_b, "sacko": sacko_b, "seeds": seeds}
+
+
+def projected_bracket(season, franchises, seeds):
+    """The six-team bracket as it would be seeded from `seeds` ({fid: 1..12},
+    e.g. the forecast table's seeds for the standings today), in the same display
+    shape as playoff_bracket. Round one has every team in place; later rounds
+    follow the league's rules (from 2025 the second round reseeds: the 1 seed
+    draws the weakest survivor, the 2 seed the strongest; in the Sacko, 12 meets
+    the higher-seeded first-round loser and 11 the other) with each open slot
+    described ("Lowest seed left"). None unless all twelve seeds are given."""
+    if sorted(seeds.values()) != list(range(1, 13)):
+        return None
+    S = {n: f for f, n in seeds.items()}
+    reg = season.get("weeks_in_regular_season") or 14
+    w1, w2, w3 = reg + 1, reg + 2, reg + 3
+    logos = season.get("team_logos") or {}
+    teams = season.get("teams", {})
+    reseed = (season.get("season") or 0) >= 2025
+
+    def side(n):
+        f = S[n]
+        return {"seed": n, "fid": f, "name": teams.get(f) or short_name_of(f, franchises),
+                "logo": logos.get(f, ""), "score": None}
+
+    def tbd(text):
+        return {"tbd": text}
+
+    def game(week, home, away, label=None):
+        return {"label": label, "week": week, "decided": False, "bye": False,
+                "home": home, "away": away, "winner_fid": None, "loser_fid": None}
+
+    def bye(week, n):
+        return {"label": None, "week": week, "decided": False, "bye": True,
+                "home": side(n), "away": None, "winner_fid": None, "loser_fid": None}
+
+    if reseed:
+        semis = [game(w2, side(1), tbd("Lowest seed left")),
+                 game(w2, side(2), tbd("Highest seed left"))]
+        sinks = [game(w2, side(12), tbd("Higher-seeded loser")),
+                 game(w2, side(11), tbd("Lower-seeded loser"))]
+    else:
+        semis = [game(w2, side(1), tbd("Winner of 4 vs 5")),
+                 game(w2, side(2), tbd("Winner of 3 vs 6"))]
+        sinks = [game(w2, side(12), tbd("Loser of 7 vs 10")),
+                 game(w2, side(11), tbd("Loser of 8 vs 9"))]
+    shiva = [
+        {"label": "Round 1", "week": w1, "consolation": [],
+         "games": [bye(w1, 1), game(w1, side(4), side(5)), game(w1, side(3), side(6)),
+                   bye(w1, 2)]},
+        {"label": "Round 2", "week": w2, "consolation": [],
+         "games": semis + [game(w2, tbd("Loser of 4 vs 5"), tbd("Loser of 3 vs 6"),
+                                "5th Place")]},
+        {"label": "Round 3", "week": w3, "consolation": [],
+         "games": [game(w3, tbd("Semifinal winner"), tbd("Semifinal winner"), "Shiva"),
+                   game(w3, tbd("Semifinal loser"), tbd("Semifinal loser"), "3rd Place")]},
+    ]
+    sacko = [
+        {"label": "Round 1", "week": w1, "consolation": [],
+         "games": [bye(w1, 11), game(w1, side(7), side(10)), game(w1, side(8), side(9)),
+                   bye(w1, 12)]},
+        {"label": "Round 2", "week": w2, "consolation": [],
+         "games": [game(w2, tbd("Winner of 7 vs 10"), tbd("Winner of 8 vs 9"), "7th Place")]
+                  + sinks},
+        {"label": "Round 3", "week": w3, "consolation": [],
+         "games": [game(w3, tbd("Loser of 12's game"), tbd("Loser of 11's game"), "Sacko"),
+                   game(w3, tbd("Winner of 12's game"), tbd("Winner of 11's game"),
+                        "9th Place")]},
+    ]
+    return {"shiva": {"title": "Shiva Bracket", "rounds": shiva},
+            "sacko": {"title": "Sacko Bracket", "rounds": sacko},
+            "seeds": dict(seeds)}

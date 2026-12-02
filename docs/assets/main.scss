@@ -1089,6 +1089,22 @@ a.hero__subtitle--link:hover { text-decoration: underline; }
 .run__tag--ahead { color: var(--tag-added-ink); }
 .run__tag--behind { color: var(--danger-ink); }
 .run__foot { margin-top: 0.8em; }
+.run__status { display: flex; align-items: baseline; gap: 0.5em; }
+.run__status .run__chance { font-size: 0.85rem; padding: 2px 10px; }
+.run__status-goal { color: var(--ink); }
+// Routes: each a head row (number, title, progress, share of the chance) over its boxes.
+.run__route { margin: 0 0 1.3em; }
+.run__route-head { display: flex; align-items: baseline; gap: 0.7em; padding: 0.35em 0;
+  border-top: 1px solid var(--rule-strong); }
+.run__route-num { flex: 0 0 auto; font-family: var(--mono); font-size: 0.7rem;
+  text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.run__route-title { flex: 1 1 auto; font-weight: 600; }
+.run__route-meta { flex: 0 0 auto; display: flex; align-items: baseline; gap: 0.6em; }
+.run__route-intro { font-size: 0.85rem; color: var(--muted); margin: 0.1em 0 0.4em; }
+.run__route .run__list { border-top: 1px solid var(--rule); }
+.season-section .run__route ul.run__list { border-top: 1px solid var(--rule); }
+.run__route--dead .run__route-title { color: var(--muted); text-decoration: line-through; }
+.run__route--other .run__route-title { font-weight: 400; color: var(--muted); }
 // An "any" box: each way to check it on its own line, with its chance.
 .run__options { list-style: none; margin: 0.45em 0 0.1em; padding: 0; }
 .season-section ul.run__options { padding: 0; }

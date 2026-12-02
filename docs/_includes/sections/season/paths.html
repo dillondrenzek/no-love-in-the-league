@@ -1,15 +1,18 @@
 {%- comment -%}
-"Run to the Playoffs" section for a season page: one checklist per team in
-d.paths (lib.paths, from the hand-written data/playoff_paths.yml), each box's
-status and live lean precomputed. assets/tabs.js turns the panels into a tab
-per team (label: the path's `nav`); without JavaScript they simply stack.
-Param: d (a seasons.detail record).
+"Run to the Playoffs" section for a season page: one tab per team in `paths`
+(lib.paths, from the hand-written data/playoff_paths.yml, built with the
+forecast in odds.yml). Each tab is a goal (a playoff spot, a bye, or staying out
+of the Sacko bye) with its chance, which is the forecast table's own number,
+then the routes to it, each with its share of that chance and its boxes, then
+"any other way" for whatever's left. Every status, lean and chance is
+precomputed. assets/tabs.js turns the panels into a tab per team (label: the
+path's `nav`); without JavaScript they simply stack. Param: paths.
 {%- endcomment -%}
 <section class="season-section runs" id="runs">
 <h2>Run to the Playoffs</h2>
-<p class="forecast__note">What each team needs, box by box: for the top three, what locks up a first-round bye; for the favorites, what locks up a playoff spot; for the long shots, what it takes to sneak in; and for the bottom three, what it takes to stay out of the Sacko bye. The boxes check themselves as the results come in.</p>
+<p class="forecast__note">Every route each team has to its goal: a first-round bye for the top three, a playoff spot for the middle of the pack, and staying out of the Sacko bye for the bottom three. A tab's chance is the forecast's; each route shows its share of it. The boxes check themselves as the results come in.</p>
 <div class="tabs" data-tabs>
-{%- for p in include.d.paths %}
+{%- for p in include.paths %}
 <div class="run tabs__panel" id="run-{{ p.fid }}" data-tab-panel data-tab-label="{{ p.nav }}">
   <h3 class="run__title">{{ p.title }}</h3>
   {%- if p.intro %}<p class="run__intro">{{ p.intro }}</p>{% endif %}
@@ -17,43 +20,68 @@ Param: d (a seasons.detail record).
     {%- if p.final -%}{{ p.final_text }}
     {%- elsif p.status == "in" -%}{{ p.in_text }}
     {%- elsif p.status == "dead" -%}{{ p.out_text }}
-    {%- else -%}{{ p.done }} of {{ p.total }} checked{% if p.chance != nil %} · <span class="run__status-chance">{% assign tp = p.chance | times: 100 | round %}{% if tp < 1 %}&lt;1%{% elsif tp > 99 %}&gt;99%{% else %}{{ tp }}%{% endif %} to check every box</span>{% endif %}.{%- endif -%}
+    {%- elsif p.chance != nil -%}{% include bits/run_chance.html chance=p.chance %} <span class="run__status-goal">{{ p.goal_label }}</span>
+    {%- endif -%}
   </p>
-  <ul class="run__list">
-    {%- for c in p.conditions %}
-    <li class="run__item run__item--{{ c.status }}{% if c.options %} run__item--options{% endif %}">
-      <span class="run__box" aria-hidden="true">{% if c.status == "done" %}✓{% elsif c.status == "dead" %}✕{% endif %}</span>
-      <span class="run__label">{{ c.label }}
-        {%- if c.options %}
-        <ul class="run__options run__options--{{ c.kind }}" aria-label="{% if c.kind == 'all' %}Every one of these is needed{% else %}Any one of these checks the box{% endif %}">
-          {%- for o in c.options %}
-          <li class="run__option run__option--{{ o.status }}{% if o.chance != nil %}{% if o.chance >= 0.5 %} run__option--likely{% elsif o.chance >= 0.15 %} run__option--possible{% else %} run__option--longshot{% endif %}{% endif %}">
-            <span class="run__or">{% if c.kind == "all" %}{% if forloop.first %}{% if c.options.size == 2 %}both{% else %}all of{% endif %}{% else %}and{% endif %}{% else %}{% if forloop.first %}either{% else %}or{% endif %}{% endif %}</span>
-            <span class="run__option-label">{{ o.label }}</span>
-            {%- if o.status == "done" %}<span class="run__chance">Happened</span>
-            {%- elsif o.status == "dead" %}<span class="run__chance">Can’t happen</span>
-            {%- else %}{% if o.detail %}<span class="run__detail">{{ o.detail }}</span>{% endif %}{% if o.chance != nil %}{% include bits/run_chance.html chance=o.chance %}{% endif %}{% endif -%}
-          </li>
-          {%- endfor %}
-        </ul>
-        {%- endif %}
+  {%- for r in p.routes %}
+  <div class="run__route run__route--{{ r.status }}">
+    <div class="run__route-head">
+      <span class="run__route-num">{% if p.routes.size > 1 %}Route {{ forloop.index }}{% else %}The route{% endif %}</span>
+      <span class="run__route-title">{{ r.title }}</span>
+      <span class="run__route-meta">
+        {%- if r.status == "in" %}<span class="run__tag run__tag--ahead">Came through</span>
+        {%- elsif r.status == "dead" %}<span class="run__tag">Closed</span>
+        {%- else %}<span class="run__tag">{{ r.done }} of {{ r.total }} checked</span>{% if r.chance != nil %}{% include bits/run_chance.html chance=r.chance %}{% endif %}
+        {%- endif -%}
       </span>
-      <span class="run__meta">
-      {%- if c.status == "done" %}<span class="run__tag">Done</span>
-      {%- elsif c.status == "dead" %}<span class="run__tag">Didn’t happen</span>
-      {%- else %}
-        {%- unless c.options %}{% comment %}an any / all box: its parts carry their own detail{% endcomment %}
-        {%- if c.lean == "ahead" %}<span class="run__tag run__tag--ahead">{{ c.detail | default: "On track right now" }}</span>
-        {%- elsif c.lean == "behind" %}<span class="run__tag run__tag--behind">{{ c.detail | default: "In trouble right now" }}</span>
-        {%- elsif c.detail %}<span class="run__tag">{{ c.detail }}</span>
-        {%- endif %}
-        {%- endunless %}
-        {%- if c.chance != nil %}{% include bits/run_chance.html chance=c.chance %}{% endif %}
-      {%- endif -%}
-      </span>
-    </li>
-    {%- endfor %}
-  </ul>
+    </div>
+    {%- if r.intro %}<p class="run__route-intro">{{ r.intro }}</p>{% endif %}
+    <ul class="run__list">
+      {%- for c in r.conditions %}
+      <li class="run__item run__item--{{ c.status }}{% if c.options %} run__item--options{% endif %}">
+        <span class="run__box" aria-hidden="true">{% if c.status == "done" %}✓{% elsif c.status == "dead" %}✕{% endif %}</span>
+        <span class="run__label">{{ c.label }}
+          {%- if c.options %}
+          <ul class="run__options run__options--{{ c.kind }}" aria-label="{% if c.kind == 'all' %}Every one of these is needed{% else %}Any one of these checks the box{% endif %}">
+            {%- for o in c.options %}
+            <li class="run__option run__option--{{ o.status }}{% if o.chance != nil %}{% if o.chance >= 0.5 %} run__option--likely{% elsif o.chance >= 0.15 %} run__option--possible{% else %} run__option--longshot{% endif %}{% endif %}">
+              <span class="run__or">{% if c.kind == "all" %}{% if forloop.first %}{% if c.options.size == 2 %}both{% else %}all of{% endif %}{% else %}and{% endif %}{% else %}{% if forloop.first %}either{% else %}or{% endif %}{% endif %}</span>
+              <span class="run__option-label">{{ o.label }}</span>
+              {%- if o.status == "done" %}<span class="run__chance">Happened</span>
+              {%- elsif o.status == "dead" %}<span class="run__chance">Can’t happen</span>
+              {%- else %}{% if o.detail %}<span class="run__detail">{{ o.detail }}</span>{% endif %}{% if o.chance != nil %}{% include bits/run_chance.html chance=o.chance %}{% endif %}{% endif -%}
+            </li>
+            {%- endfor %}
+          </ul>
+          {%- endif %}
+        </span>
+        <span class="run__meta">
+        {%- if c.status == "done" %}<span class="run__tag">Done</span>
+        {%- elsif c.status == "dead" %}<span class="run__tag">Didn’t happen</span>
+        {%- else %}
+          {%- unless c.options %}{% comment %}an any / all box: its parts carry their own detail{% endcomment %}
+          {%- if c.lean == "ahead" %}<span class="run__tag run__tag--ahead">{{ c.detail | default: "On track right now" }}</span>
+          {%- elsif c.lean == "behind" %}<span class="run__tag run__tag--behind">{{ c.detail | default: "In trouble right now" }}</span>
+          {%- elsif c.detail %}<span class="run__tag">{{ c.detail }}</span>
+          {%- endif %}
+          {%- endunless %}
+          {%- if c.chance != nil %}{% include bits/run_chance.html chance=c.chance %}{% endif %}
+        {%- endif -%}
+        </span>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+  {%- endfor %}
+  {%- if p.other and p.status == "alive" %}
+  <div class="run__route run__route--other">
+    <div class="run__route-head">
+      <span class="run__route-num">Otherwise</span>
+      <span class="run__route-title">{{ p.other.label }}</span>
+      <span class="run__route-meta">{% include bits/run_chance.html chance=p.other.chance %}</span>
+    </div>
+  </div>
+  {%- endif %}
   {%- if p.footnote %}<p class="forecast__note run__foot">{{ p.footnote }}</p>{% endif %}
 </div>
 {%- endfor %}

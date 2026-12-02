@@ -578,669 +578,6 @@ detail:
     champ: null
     sacko: null
     bracket: null
-    paths:
-    - fid: jackperkins74
-      title: Jack's Run to a Bye
-      nav: Jack
-      goal: bye
-      intro: 'Jack clinched a playoff spot weeks ago, so his run is for a first-round
-        bye: a top-two seed by record. One box locks it up, whatever anyone scores.'
-      footnote: ''
-      in_text: Box checked. He's locked in for a bye.
-      out_text: 'Not locked: the bye comes down to tiebreakers on points.'
-      final_text: null
-      status: alive
-      final: false
-      chance: 0.947
-      done: 0
-      total: 1
-      conditions:
-      - label: Jack wins one more, or Wade drops one
-        status: open
-        lean: null
-        detail: null
-        kind: any
-        options:
-        - label: 'Jack wins one of his last two: Trevor, then Zach'
-          status: open
-          detail: null
-          chance: 0.903
-        - label: 'Wade drops one of his last two: Kevin, then Lexi'
-          status: open
-          detail: null
-          chance: 0.459
-        chance: 0.947
-    - fid: zachzoske
-      title: Zach's Run to a Bye
-      nav: Zach
-      goal: bye
-      intro: 'Zach has clinched a playoff spot, so his run is for a first-round bye:
-        a top-two seed by record. Check the box and the bye is locked, whatever anyone
-        scores; miss it and it can still happen, but on tiebreakers.'
-      footnote: ''
-      in_text: Box checked. He's locked in for a bye.
-      out_text: 'Not locked: the bye comes down to tiebreakers on points.'
-      final_text: null
-      status: alive
-      final: false
-      chance: 0.533
-      done: 0
-      total: 1
-      conditions:
-      - label: Any one of these three
-        status: open
-        lean: null
-        detail: null
-        kind: any
-        options:
-        - label: 'Zach wins out: Nate, then Jack'
-          status: open
-          detail: null
-          chance: 0.29
-        - label: Zach wins one, and Wade drops one
-          status: open
-          detail: null
-          chance: 0.367
-        - label: Wade loses out, Dillon beats Grant, and Grant beats Nate
-          status: open
-          detail: null
-          chance: 0.015
-        chance: 0.533
-    - fid: sturmanator15
-      title: Wade's Run to a Bye
-      nav: Wade
-      goal: bye
-      intro: Wade clinches a playoff spot with one more win, or a single Trevor loss.
-        The bigger prize is a first-round bye, and the only way to lock one up is
-        to win out while Zach loses out. Anything less and a bye comes down to tiebreakers
-        on points.
-      footnote: ''
-      in_text: Every box checked. He's locked in for a bye.
-      out_text: 'Not locked: a bye would come down to tiebreakers on points.'
-      final_text: null
-      status: alive
-      final: false
-      chance: 0.121
-      done: 0
-      total: 4
-      conditions:
-      - label: Wade beats Kevin in Week 13
-        status: open
-        lean: null
-        detail: null
-        chance: 0.707
-      - label: Wade beats Lexi in Week 14
-        status: open
-        lean: null
-        detail: null
-        chance: 0.757
-      - label: Zach loses to Nate in Week 13
-        status: open
-        lean: null
-        detail: null
-        chance: 0.371
-      - label: Zach loses to Jack in Week 14
-        status: open
-        lean: null
-        detail: null
-        chance: 0.551
-    - fid: gganoom
-      title: Grant's Lock
-      nav: Grant
-      goal: playoffs
-      intro: Grant is a near-lock. Check both boxes and he's in no matter what anyone
-        scores. Miss one and he's still very likely in, but it would come down to
-        points and tiebreakers.
-      footnote: ''
-      in_text: Both boxes checked. He's locked in.
-      out_text: 'Not locked: it comes down to points and tiebreakers now. He''s still
-        a big favorite.'
-      final_text: null
-      status: alive
-      final: false
-      chance: 0.8
-      done: 0
-      total: 2
-      conditions:
-      - label: Grant wins one of his last two
-        status: open
-        lean: null
-        detail: null
-        kind: any
-        options:
-        - label: Grant beats Dillon in Week 13
-          status: open
-          detail: null
-          chance: 0.735
-        - label: Grant beats Nate in Week 14
-          status: open
-          detail: null
-          chance: 0.528
-        chance: 0.872
-      - label: Trevor drops one of his last two
-        status: open
-        lean: null
-        detail: null
-        kind: any
-        options:
-        - label: Jack beats Trevor in Week 13
-          status: open
-          detail: null
-          chance: 0.782
-        - label: Shawnee beats Trevor in Week 14
-          status: open
-          detail: null
-          chance: 0.636
-        chance: 0.917
-    - fid: whowonthelastsuperbowl
-      title: Nate's Lock
-      nav: Nate
-      goal: playoffs
-      intro: Nate is a near-lock. Check both boxes and he's in no matter what anyone
-        scores. Miss one and he's still likely in, but it would come down to points
-        and tiebreakers.
-      footnote: ''
-      in_text: Both boxes checked. He's locked in.
-      out_text: 'Not locked: it comes down to points and tiebreakers now. He''s still
-        a favorite.'
-      final_text: null
-      status: alive
-      final: false
-      chance: 0.614
-      done: 0
-      total: 2
-      conditions:
-      - label: Nate wins one of his last two
-        status: open
-        lean: null
-        detail: null
-        kind: any
-        options:
-        - label: Nate beats Zach in Week 13
-          status: open
-          detail: null
-          chance: 0.371
-        - label: Nate beats Grant in Week 14
-          status: open
-          detail: null
-          chance: 0.472
-        chance: 0.667
-      - label: Trevor drops one of his last two
-        status: open
-        lean: null
-        detail: null
-        kind: any
-        options:
-        - label: Jack beats Trevor in Week 13
-          status: open
-          detail: null
-          chance: 0.782
-        - label: Shawnee beats Trevor in Week 14
-          status: open
-          detail: null
-          chance: 0.636
-        chance: 0.917
-    - fid: purpsworth
-      title: Trevor's Run to the Playoffs
-      nav: Trevor
-      goal: playoffs
-      intro: 'The only way in is the 5th seed at 8-6: Trevor wins out, and only four
-        teams finish ahead of him. A tie at 8-6 goes to the other team on points,
-        so Trevor needs everyone else at 7 wins or fewer. Every box has to get checked.'
-      footnote: Trevor is too far back on points to chase the 6th seed, so this is
-        the realistic route.
-      in_text: Every box checked. He's in.
-      out_text: The run is over.
-      final_text: null
-      status: alive
-      final: false
-      chance: 0.041
-      done: 2
-      total: 5
-      conditions:
-      - label: Trevor beats Lexi in Week 12
-        status: done
-        lean: null
-        detail: null
-        chance: null
-      - label: Trevor beats Jack in Week 13
-        status: open
-        lean: null
-        detail: null
-        chance: 0.217
-      - label: Trevor beats Shawnee in Week 14
-        status: open
-        lean: null
-        detail: null
-        chance: 0.364
-      - label: Nate or Grant finishes 7-7
-        status: open
-        lean: null
-        detail: null
-        kind: any
-        options:
-        - label: 'Nate loses his last two: Zach, then Grant'
-          status: open
-          detail: null
-          chance: 0.333
-        - label: 'Grant loses his last two: Dillon, then Nate'
-          status: open
-          detail: null
-          chance: 0.129
-        chance: 0.461
-      - label: 'Jono drops at least one of three: Jack, Lexi, Dillon'
-        status: done
-        lean: null
-        detail: null
-        chance: null
-    - fid: kevbots22
-      title: Kevin's Run to the Playoffs
-      nav: Kevin
-      goal: playoffs
-      intro: 'The record route is the 5th seed at 7-6-1: Kevin wins out, and only
-        four teams finish ahead of him. Every box has to get checked.'
-      footnote: 'The other route is the points wildcard: finish with more points than
-        every team outside the top five. That one''s a race, not a checklist; the
-        forecast''s PF Back column tracks it.'
-      in_text: Every box checked. He's in.
-      out_text: The record route is closed. Only the points route is left.
-      final_text: null
-      status: alive
-      final: false
-      chance: 0.103
-      done: 2
-      total: 6
-      conditions:
-      - label: Kevin beats Zach in Week 12
-        status: done
-        lean: null
-        detail: null
-        chance: null
-      - label: Kevin beats Wade in Week 13
-        status: open
-        lean: null
-        detail: null
-        chance: 0.293
-      - label: Kevin beats Luke in Week 14
-        status: open
-        lean: null
-        detail: null
-        chance: 0.776
-      - label: Nate or Grant finishes 7-7
-        status: open
-        lean: null
-        detail: null
-        kind: any
-        options:
-        - label: 'Nate loses his last two: Zach, then Grant'
-          status: open
-          detail: null
-          chance: 0.333
-        - label: 'Grant loses his last two: Dillon, then Nate'
-          status: open
-          detail: null
-          chance: 0.129
-        chance: 0.461
-      - label: Trevor drops one of his last two
-        status: open
-        lean: null
-        detail: null
-        kind: any
-        options:
-        - label: Jack beats Trevor in Week 13
-          status: open
-          detail: null
-          chance: 0.782
-        - label: Shawnee beats Trevor in Week 14
-          status: open
-          detail: null
-          chance: 0.636
-        chance: 0.917
-      - label: 'Jono drops at least one of three: Jack, Lexi, Dillon'
-        status: done
-        lean: null
-        detail: null
-        chance: null
-    - fid: shawne2520997
-      title: Shawnee's Run to the Playoffs
-      nav: Shawnee
-      goal: playoffs
-      intro: Shawnee holds the 6th seed, which goes to the team with the most points
-        outside the top five by record. To keep it, she has to finish with more points
-        than every team that doesn't make the top five. No result on the field locks
-        it up; it's a points race to the end.
-      footnote: 'A narrow record route also exists: win out, and finish 7-7 level
-        with Nate or Grant but with more points than him, while Kevin doesn''t win
-        out. If that comes through, the points boxes stop mattering.'
-      in_text: Every box checked. She's in.
-      out_text: She's out on points.
-      final_text: null
-      status: alive
-      final: false
-      chance: 0.885
-      done: 0
-      total: 7
-      conditions:
-      - label: More points than Kevin, unless Kevin makes the top five
-        status: open
-        lean: ahead
-        detail: Ahead by 49.6
-        kind: any
-        options:
-        - label: Shawnee outscores Kevin on the season
-          status: open
-          detail: Ahead by 49.6
-          chance: 0.905
-        - label: Kevin makes the top five
-          status: open
-          detail: null
-          chance: 0.103
-        chance: 0.928
-      - label: More points than Jono, unless Jono makes the top five
-        status: open
-        lean: ahead
-        detail: Ahead by 74.6
-        kind: any
-        options:
-        - label: Shawnee outscores Jono on the season
-          status: open
-          detail: Ahead by 74.6
-          chance: 0.979
-        - label: Jono makes the top five
-          status: open
-          detail: null
-          chance: 0.009
-        chance: 0.981
-      - label: More points than Trevor, unless Trevor makes the top five
-        status: open
-        lean: ahead
-        detail: Ahead by 152.7
-        kind: any
-        options:
-        - label: Shawnee outscores Trevor on the season
-          status: open
-          detail: Ahead by 152.7
-          chance: 1.0
-        - label: Trevor makes the top five
-          status: open
-          detail: null
-          chance: 0.041
-        chance: 1.0
-      - label: Grant makes the top five, or she finishes with more points than him
-        status: open
-        lean: null
-        detail: Behind by 21.0
-        kind: any
-        options:
-        - label: Grant makes the top five
-          status: open
-          detail: null
-          chance: 0.921
-        - label: Shawnee outscores Grant on the season
-          status: open
-          detail: Behind by 21.0
-          chance: 0.296
-        chance: 0.984
-      - label: Nate makes the top five, or she finishes with more points than him
-        status: open
-        lean: ahead
-        detail: Ahead by 17.5
-        kind: any
-        options:
-        - label: Nate makes the top five
-          status: open
-          detail: null
-          chance: 0.765
-        - label: Shawnee outscores Nate on the season
-          status: open
-          detail: Ahead by 17.5
-          chance: 0.681
-        chance: 0.979
-      - label: Jack, Zach and Wade all finish in the top five
-        status: open
-        lean: null
-        detail: null
-        chance: 1.0
-      - label: More points than Lexi, Dillon and Luke
-        status: open
-        lean: ahead
-        detail: Ahead by 128.7
-        chance: 1.0
-    - fid: schirmerj
-      title: Jono's Run to the Playoffs
-      nav: Jono
-      goal: playoffs
-      intro: 'Jono can''t climb into the top five on wins alone, so the realistic
-        way in is the 6th seed: the most points of any team outside the top five.
-        That means finishing with more points than every team that doesn''t make the
-        top five, starting with Shawnee, who holds the seed now. It''s a points race
-        to the end.'
-      footnote: 'A narrow record route also exists: win out to 7-7 and finish with
-        more points than every other 7-win team, with Nate or Grant among them, while
-        Kevin doesn''t win out and Trevor drops a game. If that comes through, the
-        points boxes stop mattering.'
-      in_text: Every box checked. He's in.
-      out_text: He's out on points.
-      final_text: null
-      status: alive
-      final: false
-      chance: 0.026
-      done: 0
-      total: 7
-      conditions:
-      - label: More points than Shawnee, unless Shawnee makes the top five
-        status: open
-        lean: null
-        detail: Behind by 74.6
-        kind: any
-        options:
-        - label: Jono outscores Shawnee on the season
-          status: open
-          detail: Behind by 74.6
-          chance: 0.021
-        - label: Shawnee makes the top five
-          status: open
-          detail: null
-          chance: 0.161
-        chance: 0.182
-      - label: More points than Kevin, unless Kevin makes the top five
-        status: open
-        lean: null
-        detail: Behind by 25.0
-        kind: any
-        options:
-        - label: Jono outscores Kevin on the season
-          status: open
-          detail: Behind by 25.0
-          chance: 0.246
-        - label: Kevin makes the top five
-          status: open
-          detail: null
-          chance: 0.103
-        chance: 0.337
-      - label: More points than Trevor, unless Trevor makes the top five
-        status: open
-        lean: ahead
-        detail: Ahead by 78.1
-        kind: any
-        options:
-        - label: Jono outscores Trevor on the season
-          status: open
-          detail: Ahead by 78.1
-          chance: 0.981
-        - label: Trevor makes the top five
-          status: open
-          detail: null
-          chance: 0.041
-        chance: 0.985
-      - label: Grant makes the top five, or Jono finishes with more points than him
-        status: open
-        lean: null
-        detail: Behind by 95.6
-        kind: any
-        options:
-        - label: Grant makes the top five
-          status: open
-          detail: null
-          chance: 0.921
-        - label: Jono outscores Grant on the season
-          status: open
-          detail: Behind by 95.6
-          chance: 0.006
-        chance: 0.924
-      - label: Nate makes the top five, or Jono finishes with more points than him
-        status: open
-        lean: null
-        detail: Behind by 57.1
-        kind: any
-        options:
-        - label: Nate makes the top five
-          status: open
-          detail: null
-          chance: 0.765
-        - label: Jono outscores Nate on the season
-          status: open
-          detail: Behind by 57.1
-          chance: 0.064
-        chance: 0.805
-      - label: Jack, Zach and Wade all finish in the top five
-        status: open
-        lean: null
-        detail: null
-        chance: 1.0
-      - label: More points than Lexi, Dillon and Luke
-        status: open
-        lean: ahead
-        detail: Ahead by 54.1
-        chance: 0.919
-    - fid: alexandra
-      title: Lexi's Escape from the Sacko Bye
-      nav: Lexi
-      goal: avoid_sacko_bye
-      intro: The bottom two by record get the Sacko bye, which skips the Sacko bracket's
-        first round and lands one loss from the Sacko final. To stay out of it, Lexi
-        has to finish ahead of at least two teams, by wins and then by points. Luke
-        is the first; she needs one more.
-      footnote: Winning the 6th seed would get her out of it too, but that's a points
-        race she's a long way back in.
-      in_text: Both boxes checked. She's out of the Sacko bye.
-      out_text: The Sacko bye is hers.
-      final_text: null
-      status: alive
-      final: false
-      chance: 0.754
-      done: 0
-      total: 2
-      conditions:
-      - label: Finish ahead of Luke
-        status: open
-        lean: null
-        detail: 2 games ahead
-        chance: 1.0
-      - label: Finish ahead of one more team
-        status: open
-        lean: null
-        detail: 0.5 games ahead
-        kind: any
-        options:
-        - label: Ahead of Dillon
-          status: open
-          detail: 0.5 games ahead
-          chance: 0.746
-        - label: Ahead of Jono
-          status: open
-          detail: 1 game back
-          chance: 0.08
-        - label: Ahead of Shawnee
-          status: open
-          detail: 1 game back
-          chance: 0.007
-        - label: Ahead of Kevin
-          status: open
-          detail: 1.5 games back
-          chance: 0.017
-        - label: Ahead of Trevor
-          status: open
-          detail: 2 games back
-          chance: 0.056
-        chance: 0.754
-    - fid: theoceanpulse
-      title: Dillon's Escape from the Sacko Bye
-      nav: Dillon
-      goal: avoid_sacko_bye
-      intro: 'The bottom two by record get the Sacko bye, which skips the Sacko bracket''s
-        first round and lands one loss from the Sacko final. To stay out of it, Dillon
-        has to finish ahead of at least two teams, by wins and then by points: Luke,
-        and one more.'
-      footnote: 'His run to the playoffs ended in Week 12, so this is the race that''s
-        left. Trevor is out of reach: he already has more wins than Dillon can get
-        to.'
-      in_text: Both boxes checked. He's out of the Sacko bye.
-      out_text: The Sacko bye is his.
-      final_text: null
-      status: alive
-      final: false
-      chance: 0.265
-      done: 0
-      total: 2
-      conditions:
-      - label: Finish ahead of Luke
-        status: open
-        lean: null
-        detail: 1.5 games ahead
-        chance: 0.977
-      - label: Finish ahead of one more team
-        status: open
-        lean: null
-        detail: 0.5 games back
-        kind: any
-        options:
-        - label: Ahead of Lexi
-          status: open
-          detail: 0.5 games back
-          chance: 0.254
-        - label: Ahead of Jono
-          status: open
-          detail: 1.5 games back
-          chance: 0.041
-        - label: Ahead of Shawnee
-          status: open
-          detail: 1.5 games back
-          chance: 0.006
-        - label: Ahead of Kevin
-          status: open
-          detail: 2 games back
-          chance: 0.0
-        chance: 0.265
-    - fid: lukstein
-      title: Luke's Escape from the Sacko Bye
-      nav: Luke
-      goal: avoid_sacko_bye
-      intro: The bottom two by record get the Sacko bye, which skips the Sacko bracket's
-        first round and lands one loss from the Sacko final. To stay out of it, Luke
-        has to finish ahead of both Dillon and Lexi, the only teams he can still catch.
-        That takes winning out while both of them lose out, and then outscoring Lexi
-        on the season.
-      footnote: Everyone else already has more wins than Luke can reach.
-      in_text: Both boxes checked. He's out of the Sacko bye. Somehow.
-      out_text: The Sacko bye is his.
-      final_text: null
-      status: alive
-      final: false
-      chance: 0.0
-      done: 0
-      total: 2
-      conditions:
-      - label: Finish ahead of Dillon
-        status: open
-        lean: null
-        detail: 1.5 games back
-        chance: 0.023
-      - label: Finish ahead of Lexi
-        status: open
-        lean: null
-        detail: 2 games back
-        chance: 0.0
   2025:
     year: 2025
     season_no: 12
@@ -1966,7 +1303,6 @@ detail:
         shawne2520997: 10
         henpen28: 11
         whowonthelastsuperbowl: 12
-    paths: []
   2024:
     year: 2024
     season_no: 11
@@ -2679,7 +2015,6 @@ detail:
         whowonthelastsuperbowl: 10
         purpsworth: 11
         kevbots22: 12
-    paths: []
   2023:
     year: 2023
     season_no: 10
@@ -3448,7 +2783,6 @@ detail:
         kevbots22: 10
         unclebadtouch38: 11
         lukstein: 12
-    paths: []
   2022:
     year: 2022
     season_no: 9
@@ -4087,7 +3421,6 @@ detail:
         sturmanator15: 10
         schirmerj: 11
         kevbots22: 12
-    paths: []
   2021:
     year: 2021
     season_no: 8
@@ -4721,7 +4054,6 @@ detail:
         zachzoske: 10
         lukstein: 11
         unclebadtouch38: 12
-    paths: []
   2020:
     year: 2020
     season_no: 7
@@ -5369,7 +4701,6 @@ detail:
         jackperkins74: 10
         sturmanator15: 11
         henpen28: 12
-    paths: []
   2019:
     year: 2019
     season_no: 6
@@ -6053,7 +5384,6 @@ detail:
         henpen28: 10
         purpsworth: 11
         kevbots22: 12
-    paths: []
   2018:
     year: 2018
     season_no: 5
@@ -6622,7 +5952,6 @@ detail:
         ajstewart04: 10
         kevbots22: 11
         lukstein: 12
-    paths: []
   2017:
     year: 2017
     season_no: 4
@@ -7195,7 +6524,6 @@ detail:
         whowonthelastsuperbowl: 10
         ajstewart04: 11
         zachzoske: 12
-    paths: []
   2016:
     year: 2016
     season_no: 3
@@ -7777,7 +7105,6 @@ detail:
         henpen28: 10
         kevbots22: 11
         master-otis: 12
-    paths: []
   2015:
     year: 2015
     season_no: 2
@@ -8232,7 +7559,6 @@ detail:
         kevbots22: 8
         henpen28: 9
         lukstein: 10
-    paths: []
   2014:
     year: 2014
     season_no: 1
@@ -8701,4 +8027,3 @@ detail:
         zachzoske: 8
         schirmerj: 9
         whowonthelastsuperbowl: 10
-    paths: []
