@@ -1,6 +1,6 @@
 season: 2026
 week: 13
-captured_at: '2026-12-02T05:59:18+00:00'
+captured_at: '2026-12-02T13:22:19+00:00'
 rosters:
 - manager_id: '{1C08B299-B471-49F1-88B2-99B47149F176}'
   team_id: 1
@@ -110,14 +110,6 @@ rosters:
     injury: ''
     pro_team: LAR
     bye_week: 11
-  - player: Giants D/ST
-    pos: D/ST
-    starter: true
-    proj: 3.27
-    actual: null
-    injury: ''
-    pro_team: NYG
-    bye_week: 8
   - player: Dylan Sampson
     pos: RB
     starter: false
@@ -126,6 +118,14 @@ rosters:
     injury: ''
     pro_team: CLE
     bye_week: 11
+  - player: Eagles D/ST
+    pos: D/ST
+    starter: true
+    proj: 7.5
+    actual: null
+    injury: ''
+    pro_team: PHI
+    bye_week: 10
 - manager_id: '{CE078498-3784-4866-8784-983784A866C4}'
   team_id: 2
   team_name: Tuten Your Mother, Respectfully
@@ -170,14 +170,6 @@ rosters:
     injury: ''
     pro_team: NYJ
     bye_week: 13
-  - player: Jaguars D/ST
-    pos: D/ST
-    starter: false
-    proj: 5.33
-    actual: null
-    injury: ''
-    pro_team: JAX
-    bye_week: 7
   - player: Luther Burden III
     pos: WR
     starter: true
@@ -210,17 +202,9 @@ rosters:
     injury: ''
     pro_team: CLE
     bye_week: 11
-  - player: Ted Hurst III
-    pos: WR
-    starter: false
-    proj: 6.72
-    actual: null
-    injury: ''
-    pro_team: TB
-    bye_week: 10
   - player: Mike Gesicki
     pos: TE
-    starter: false
+    starter: true
     proj: 5.63
     actual: null
     injury: ''
@@ -250,6 +234,30 @@ rosters:
     injury: ''
     pro_team: ATL
     bye_week: 11
+  - player: Sam Darnold
+    pos: QB
+    starter: false
+    proj: 19.87
+    actual: null
+    injury: ''
+    pro_team: SEA
+    bye_week: 11
+  - player: Bengals D/ST
+    pos: D/ST
+    starter: true
+    proj: 7.07
+    actual: null
+    injury: ''
+    pro_team: CIN
+    bye_week: 6
+  - player: Joe Milton III
+    pos: QB
+    starter: false
+    proj: 17.04
+    actual: null
+    injury: ''
+    pro_team: PHI
+    bye_week: 10
 - manager_id: '{D92FE464-BE9C-482A-AFE4-64BE9C882A83}'
   team_id: 3
   team_name: Return of the IDP
@@ -442,14 +450,6 @@ rosters:
     injury: INJURY_RESERVE
     pro_team: PHI
     bye_week: 10
-  - player: Malik Washington
-    pos: WR
-    starter: true
-    proj: 0.0
-    actual: null
-    injury: INJURY_RESERVE
-    pro_team: MIA
-    bye_week: 6
   - player: Matt Gay
     pos: K
     starter: true
@@ -482,14 +482,6 @@ rosters:
     injury: DOUBTFUL
     pro_team: LAC
     bye_week: 7
-  - player: Elijah Mitchell
-    pos: RB
-    starter: false
-    proj: 0.0
-    actual: null
-    injury: ''
-    pro_team: ''
-    bye_week: null
   - player: 49ers D/ST
     pos: D/ST
     starter: true
@@ -506,6 +498,22 @@ rosters:
     injury: ''
     pro_team: CAR
     bye_week: 5
+  - player: Austin Ekeler
+    pos: RB
+    starter: true
+    proj: 8.09
+    actual: null
+    injury: ''
+    pro_team: WSH
+    bye_week: 7
+  - player: Tank Bigsby
+    pos: RB
+    starter: false
+    proj: 0.0
+    actual: null
+    injury: INJURY_RESERVE
+    pro_team: PHI
+    bye_week: 10
 - manager_id: '{B957C133-CFCE-4DBC-88D7-D8F2CBC0D89F}'
   team_id: 6
   team_name: I Love Skatt
@@ -526,14 +534,6 @@ rosters:
     injury: INJURY_RESERVE
     pro_team: LAR
     bye_week: 11
-  - player: Mike Washington Jr.
-    pos: RB
-    starter: false
-    proj: 0.0
-    actual: null
-    injury: ''
-    pro_team: LV
-    bye_week: 13
   - player: Vikings D/ST
     pos: D/ST
     starter: true
@@ -606,14 +606,6 @@ rosters:
     injury: ''
     pro_team: BUF
     bye_week: 7
-  - player: CJ Daniels
-    pos: WR
-    starter: false
-    proj: 5.33
-    actual: null
-    injury: ''
-    pro_team: LAR
-    bye_week: 11
   - player: Parker Washington
     pos: WR
     starter: false
@@ -638,6 +630,22 @@ rosters:
     injury: INJURY_RESERVE
     pro_team: ARI
     bye_week: 14
+  - player: Devin Singletary
+    pos: RB
+    starter: true
+    proj: 5.29
+    actual: null
+    injury: ''
+    pro_team: NYG
+    bye_week: 8
+  - player: Treylon Burks
+    pos: WR
+    starter: false
+    proj: 7.45
+    actual: null
+    injury: QUESTIONABLE
+    pro_team: WSH
+    bye_week: 7
 - manager_id: '{F2121BF6-458B-47A2-921B-F6458BC7A227}'
   team_id: 7
   team_name: Remember the Nice Guys, ChatGPT
@@ -1018,14 +1026,6 @@ rosters:
     injury: ''
     pro_team: HOU
     bye_week: 8
-  - player: Jason Sanders
-    pos: K
-    starter: true
-    proj: 0.0
-    actual: null
-    injury: ''
-    pro_team: NYJ
-    bye_week: 13
   - player: Devaughn Vele
     pos: WR
     starter: false
@@ -1034,6 +1034,14 @@ rosters:
     injury: ''
     pro_team: 'NO'
     bye_week: 8
+  - player: Drew Stevens
+    pos: K
+    starter: true
+    proj: 10.21
+    actual: null
+    injury: ''
+    pro_team: WSH
+    bye_week: 7
 - manager_id: '{08EEAEBF-D2BB-4748-9BEA-E8C1B109FA5F}'
   team_id: 11
   team_name: Trick or Trick It’s Mike Vick
@@ -1134,6 +1142,14 @@ rosters:
     injury: QUESTIONABLE
     pro_team: TB
     bye_week: 10
+  - player: Marvin Harrison Jr.
+    pos: WR
+    starter: true
+    proj: 6.03
+    actual: null
+    injury: ''
+    pro_team: HOU
+    bye_week: 8
 - manager_id: '{A07D41FF-2713-4306-883E-959C2C6F8F1E}'
   team_id: 12
   team_name: Im Bleeding Making Me the Shiva
@@ -1250,6 +1266,22 @@ rosters:
     injury: ''
     pro_team: LAC
     bye_week: 7
+  - player: Denzel Boston
+    pos: WR
+    starter: false
+    proj: 9.2
+    actual: null
+    injury: QUESTIONABLE
+    pro_team: CLE
+    bye_week: 11
+  - player: Will Shipley
+    pos: RB
+    starter: false
+    proj: 4.79
+    actual: null
+    injury: ''
+    pro_team: PHI
+    bye_week: 10
 - manager_id: '{B3BF20F1-A5BA-40D2-BF20-F1A5BA00D2BF}'
   team_id: 13
   team_name: One Big Beautiful Dillbot
@@ -1342,14 +1374,6 @@ rosters:
     injury: ''
     pro_team: BAL
     bye_week: 13
-  - player: Michael Mayer
-    pos: TE
-    starter: true
-    proj: 0.0
-    actual: null
-    injury: ''
-    pro_team: LV
-    bye_week: 13
   - player: Malachi Fields
     pos: WR
     starter: false
@@ -1382,6 +1406,14 @@ rosters:
     injury: ''
     pro_team: CIN
     bye_week: 6
+  - player: Dalton Kincaid
+    pos: TE
+    starter: true
+    proj: 6.45
+    actual: null
+    injury: ''
+    pro_team: BUF
+    bye_week: 7
 - manager_id: '{E5B17EFA-E8A4-46EE-A59C-C19B62FC4F68}'
   team_id: 14
   team_name: Swift kick in the Dak
@@ -1474,14 +1506,6 @@ rosters:
     injury: QUESTIONABLE
     pro_team: MIN
     bye_week: 6
-  - player: Ryan Flournoy
-    pos: WR
-    starter: false
-    proj: 5.11
-    actual: null
-    injury: ''
-    pro_team: DAL
-    bye_week: 14
   - player: Jahmyr Gibbs
     pos: RB
     starter: true
@@ -1506,3 +1530,19 @@ rosters:
     injury: ''
     pro_team: NYG
     bye_week: 8
+  - player: Cooper Kupp
+    pos: WR
+    starter: false
+    proj: 6.85
+    actual: null
+    injury: ''
+    pro_team: SEA
+    bye_week: 11
+  - player: Sam Roush
+    pos: TE
+    starter: false
+    proj: 4.92
+    actual: null
+    injury: ''
+    pro_team: CHI
+    bye_week: 10

@@ -255,7 +255,7 @@
     result: miss
     winner_id: zachzoske
   projected_at: Sep 9, 2026 · 12:14 AM PDT
-  updated_at: Dec 1, 9:59 PM PST
+  updated_at: Dec 2, 5:22 AM PST
   current: false
   power:
   - rank: 1
@@ -654,7 +654,7 @@
     result: hit
     winner_id: schirmerj
   projected_at: Sep 17, 2026 · 1:57 PM PDT
-  updated_at: Dec 1, 9:59 PM PST
+  updated_at: Dec 2, 5:22 AM PST
   current: false
   power:
   - rank: 1
@@ -1046,7 +1046,7 @@
     result: hit
     winner_id: zachzoske
   projected_at: Sep 24, 2026 · 9:10 AM PDT
-  updated_at: Dec 1, 9:59 PM PST
+  updated_at: Dec 2, 5:22 AM PST
   current: false
   power:
   - rank: 1
@@ -1445,7 +1445,7 @@
     result: hit
     winner_id: zachzoske
   projected_at: Oct 1, 2026 · 3:13 PM PDT
-  updated_at: Dec 1, 9:59 PM PST
+  updated_at: Dec 2, 5:22 AM PST
   current: false
   power:
   - rank: 1
@@ -1825,7 +1825,7 @@
     result: miss
     winner_id: theoceanpulse
   projected_at: Oct 8, 2026 · 11:06 AM PDT
-  updated_at: Dec 1, 9:59 PM PST
+  updated_at: Dec 2, 5:22 AM PST
   current: false
   power:
   - rank: 1
@@ -2205,7 +2205,7 @@
     result: miss
     winner_id: zachzoske
   projected_at: Oct 15, 2026 · 3:56 PM PDT
-  updated_at: Dec 1, 9:59 PM PST
+  updated_at: Dec 2, 5:22 AM PST
   current: false
   power:
   - rank: 1
@@ -2585,7 +2585,7 @@
     result: hit
     winner_id: zachzoske
   projected_at: Oct 22, 2026 · 11:48 AM PDT
-  updated_at: Dec 1, 9:59 PM PST
+  updated_at: Dec 2, 5:22 AM PST
   current: false
   power:
   - rank: 1
@@ -2965,7 +2965,7 @@
     result: hit
     winner_id: zachzoske
   projected_at: Oct 29, 2026 · 12:13 PM PDT
-  updated_at: Dec 1, 9:59 PM PST
+  updated_at: Dec 2, 5:22 AM PST
   current: false
   power:
   - rank: 1
@@ -3345,7 +3345,7 @@
     result: hit
     winner_id: zachzoske
   projected_at: Nov 5, 2026 · 1:24 PM PST
-  updated_at: Dec 1, 9:59 PM PST
+  updated_at: Dec 2, 5:22 AM PST
   current: false
   power:
   - rank: 1
@@ -3725,7 +3725,7 @@
     result: hit
     winner_id: zachzoske
   projected_at: Nov 12, 2026 · 1:08 PM PST
-  updated_at: Dec 1, 9:59 PM PST
+  updated_at: Dec 2, 5:22 AM PST
   current: false
   power:
   - rank: 1
@@ -4105,7 +4105,7 @@
     result: hit
     winner_id: zachzoske
   projected_at: Nov 19, 2026 · 2:01 PM PST
-  updated_at: Dec 1, 9:59 PM PST
+  updated_at: Dec 2, 5:22 AM PST
   current: false
   power:
   - rank: 1
@@ -4485,7 +4485,7 @@
     result: miss
     winner_id: kevbots22
   projected_at: Nov 26, 2026 · 6:41 PM PST
-  updated_at: Dec 1, 9:59 PM PST
+  updated_at: Dec 2, 5:22 AM PST
   current: false
   power:
   - rank: 1
@@ -4623,13 +4623,13 @@
     home_record: 10-2
     away_record: 6-6
     scored: false
-    home_yet: 9
+    home_yet: 10
     away_yet: 10
     final: false
     live: false
     playoff: false
-    home_proj: 103.8
-    away_proj: 101.0
+    home_proj: 109.0
+    away_proj: 111.2
   - home_id: lukstein
     home_team: 2x Runner Up
     home_owner: Luke
@@ -4646,7 +4646,7 @@
     final: false
     live: false
     playoff: false
-    home_proj: 92.2
+    home_proj: 100.3
     away_proj: 106.0
   - home_id: schirmerj
     home_team: Return of the IDP
@@ -4682,7 +4682,7 @@
     final: false
     live: false
     playoff: false
-    home_proj: 127.1
+    home_proj: 131.3
     away_proj: 116.5
   - home_id: theoceanpulse
     home_team: Im Bleeding Making Me the Shiva
@@ -4701,7 +4701,7 @@
     live: false
     playoff: false
     home_proj: 108.4
-    away_proj: 113.8
+    away_proj: 120.2
   - home_id: zachzoske
     home_team: Tuten Your Mother, Respectfully
     home_owner: Zach
@@ -4713,17 +4713,17 @@
     home_record: 9-3
     away_record: 7-5
     scored: false
-    home_yet: 8
-    away_yet: 7
+    home_yet: 10
+    away_yet: 8
     final: false
     live: false
     playoff: false
-    home_proj: 99.4
-    away_proj: 83.9
+    home_proj: 112.1
+    away_proj: 90.0
   highlights: []
   projections: []
   projected_at: null
-  updated_at: Dec 1, 9:59 PM PST
+  updated_at: Dec 2, 5:22 AM PST
   current: true
   power:
   - rank: 1
@@ -4949,6 +4949,6 @@
   highlights: []
   projections: []
   projected_at: null
-  updated_at: Dec 1, 9:59 PM PST
+  updated_at: Dec 2, 5:22 AM PST
   current: false
   power: []
