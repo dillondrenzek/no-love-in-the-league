@@ -2172,7 +2172,8 @@ def test_playoff_path_checks_each_box():
         {"label": "g", "team": "t", "weeks": [12], "max_wins": 0.5},
     ]}
     p = playoff_path(season, path)
-    got = {c["label"]: (c["status"], c["lean"]) for c in p["conditions"]}
+    route = p["routes"][0]               # a bare `conditions` list is one route
+    got = {c["label"]: (c["status"], c["lean"]) for c in route["conditions"]}
     assert got["a"] == ("done", None)
     assert got["b"] == ("open", "behind")
     assert got["c"] == ("open", None)
@@ -2183,7 +2184,7 @@ def test_playoff_path_checks_each_box():
     assert got["e"] == ("open", "ahead")
     assert got["f"] == ("dead", None)             # k already won in Week 12
     assert got["g"] == ("done", None)             # a tie is half a win
-    assert p["status"] == "dead" and p["done"] == 2 and p["total"] == 7
+    assert p["status"] == "dead" and route["done"] == 2 and route["total"] == 7
     # Every box checked: in.
     won = {"fid": "me", "conditions": [{"label": "a", "win": "me", "week": 12}]}
     assert playoff_path(season, won)["status"] == "in"
@@ -2278,8 +2279,9 @@ def test_playoff_path_option_chances():
     assert "options" not in check_condition(season, {"label": "x", "any": [one, both]}, coin)
 
 
-def test_playoff_path_ahead_goals_and_ratings():
-    from lib.paths import Ratings, check_condition, condition_chance, playoff_path
+def test_playoff_path_ahead_goals_and_finishes():
+    from lib.odds import Params, forecast
+    from lib.paths import Finishes, check_condition, condition_chance, playoff_path
     season = _odds_season(12)          # tNN scores 100 + 5*NN; two weeks to go
     chk = lambda c: (lambda r: (r["status"], r["detail"]))(
         check_condition(season, dict(c, label="x")))
@@ -2288,32 +2290,49 @@ def test_playoff_path_ahead_goals_and_ratings():
     # t11 (12-0) can't be caught by t00 (0-12).
     assert chk({"ahead": "t11", "of": "t00"})[0] == "done"
     assert chk({"ahead": "t00", "of": "t11"})[0] == "dead"
-    r = Ratings(season)
-    # The better team is favored, and the chances are complementary.
-    assert r.win_prob("t11", "t00") > 0.5
-    assert abs(r.win_prob("t11", "t00") + r.win_prob("t00", "t11") - 1) < 1e-9
-    a = condition_chance(season, {"ahead": "t05", "of": "t04"}, r.win_prob, r)
-    b = condition_chance(season, {"ahead": "t04", "of": "t05"}, r.win_prob, r)
+    # The 6th seed today: top five by record are t07-t11; t06 has the most points
+    # of the rest, 60 more than t05 (5 a week over 12 weeks).
+    assert chk({"sixth_seed": "t06"}) == ("open", "Holds it by 60.0")
+    assert chk({"sixth_seed": "t05"}) == ("open", "Behind by 60.0")
+    assert chk({"sixth_seed": "t11"}) == ("open", "In the top five today")
+
+    # Scored against the forecast's own simulated seasons: same strength, seed
+    # and run count give exactly the forecast's numbers.
+    st, res = forecast(season, Params(), n=2000, seed=7)
+    fin = Finishes(season, st, Params(), n=2000, seed=7)
+    for f in ("t05", "t06", "t11"):
+        tab = playoff_path(season, {"fid": f, "conditions": []}, None, fin)
+        assert tab["chance"] == round(res[f]["playoffs"], 3)
+    ch = lambda c: condition_chance(season, c, None, fin)
+    a, b = ch({"ahead": "t05", "of": "t04"}), ch({"ahead": "t04", "of": "t05"})
     assert 0.5 < a < 1 and abs(a + b - 1) < 1e-9
-    assert abs(condition_chance(season, {"top_five": "t11"}, r.win_prob, r) - 1) < 1e-9
-    p11 = condition_chance(season, {"pf_ahead": "t11", "of": ["t00"]}, r.win_prob, r)
-    assert p11 == 1.0                  # 660 points up with two weeks left
-    # Every open box gets a chance from the same simulated finishes, so a box
-    # agrees with its parts and a whole tab with its boxes.
+    assert ch({"top_five": "t11"}) == 1.0
+    assert ch({"pf_ahead": "t11", "of": ["t00"]}) == 1.0     # 660 up, two to play
+    assert ch({"sixth_seed": "t06"}) + ch({"sixth_seed": "t05"}) <= 1.0
+    # A box agrees with its parts.
     one = {"label": "a", "win": "t05", "week": 13}
     two = {"label": "b", "win": "t05", "week": 14}
-    box = check_condition(season, {"label": "x", "any": [one, two]}, r.win_prob, r)
+    box = check_condition(season, {"label": "x", "any": [one, two]}, None, fin)
     assert box["chance"] >= max(o["chance"] for o in box["options"])
-    assert check_condition(season, one, r.win_prob, r)["chance"] == box["options"][0]["chance"]
+    assert check_condition(season, one, None, fin)["chance"] == box["options"][0]["chance"]
     assert check_condition(season, {"label": "x", "ahead": "t11", "of": "t00"},
-                           r.win_prob, r)["chance"] is None          # already decided
-    tab = playoff_path(season, {"fid": "t05", "conditions": [one, two]}, r.win_prob, r)
-    assert tab["chance"] <= min(c["chance"] for c in tab["conditions"])
-    assert Ratings(season).chance(one) == r.chance(one)             # seeded: repeatable
+                           None, fin)["chance"] is None          # already decided
+    # Routes: each simulated season counts once, for the first route that got
+    # the team there, so the routes plus "any other way" add up to the tab.
+    tab = playoff_path(season, {"fid": "t06", "routes": [
+        {"title": "Top five", "conditions": [{"label": "x", "top_five": "t06"}]},
+        {"title": "6th seed", "conditions": [{"label": "y", "sixth_seed": "t06"}]}]},
+        None, fin)
+    total = sum(r["chance"] for r in tab["routes"]) + ((tab["other"] or {}).get("chance") or 0)
+    assert abs(total - tab["chance"]) < 0.002 and tab["leak"] == 0.0
+    assert tab["other"] is None          # those two routes are every way in
+    # A route that leaks (comes through without the goal) is caught.
+    leaky = playoff_path(season, {"fid": "t05", "conditions": [one]}, None, fin)
+    assert leaky["leak"] > 0
     # Labeled parts of an "all" come back as options too.
     c = check_condition(season, {"label": "x", "all": [
         {"label": "a", "ahead": "t11", "of": "t00"},
-        {"label": "b", "ahead": "t05", "of": "t04"}]}, r.win_prob, r)
+        {"label": "b", "ahead": "t05", "of": "t04"}]}, None, fin)
     assert c["kind"] == "all" and [o["status"] for o in c["options"]] == ["done", "open"]
     # Season over: each goal is settled by the seeding.
     done = _odds_season(14)
@@ -2324,6 +2343,33 @@ def test_playoff_path_ahead_goals_and_ratings():
     assert path("t00", "avoid_sacko_bye")["final_text"] == "Landed the Sacko bye."
     assert path("t02", "avoid_sacko_bye")["status"] == "in"  # 10th of 12
     assert path("t01", "avoid_sacko_bye")["status"] == "dead"
+
+
+def test_projected_bracket_from_seeds():
+    from lib.playoffs import projected_bracket
+    season = _odds_season(12)
+    seeds = {f"t{i:02d}": 12 - i for i in range(12)}      # t11 = 1 seed ... t00 = 12
+    b = projected_bracket(season, {}, seeds)
+    r1 = b["shiva"]["rounds"][0]
+    assert r1["week"] == 15 and b["shiva"]["rounds"][2]["week"] == 17
+    # Byes for 1 and 2 on the outside, 4 v 5 and 3 v 6 in the middle.
+    assert [g["bye"] for g in r1["games"]] == [True, False, False, True]
+    pair = lambda g: (g["home"]["seed"], g["away"]["seed"] if g["away"] else None)
+    assert [pair(g) for g in r1["games"]] == [(1, None), (4, 5), (3, 6), (2, None)]
+    assert r1["games"][0]["home"]["fid"] == "t11"
+    # Round 2 reseeds (2025+): the 1 seed draws the lowest seed left.
+    semi = b["shiva"]["rounds"][1]["games"][0]
+    assert semi["home"]["seed"] == 1 and semi["away"] == {"tbd": "Lowest seed left"}
+    labels = [g["label"] for r in b["shiva"]["rounds"] for g in r["games"]]
+    assert "Shiva" in labels and "3rd Place" in labels and "5th Place" in labels
+    s1 = b["sacko"]["rounds"][0]
+    assert [pair(g) for g in s1["games"]] == [(11, None), (7, 10), (8, 9), (12, None)]
+    assert [g["label"] for g in b["sacko"]["rounds"][2]["games"]] == ["Sacko", "9th Place"]
+    # Before reseeding (2024) the second round follows the first-round games.
+    old = projected_bracket(dict(season, season=2024), {}, seeds)
+    assert old["shiva"]["rounds"][1]["games"][0]["away"] == {"tbd": "Winner of 4 vs 5"}
+    # Needs all twelve seeds.
+    assert projected_bracket(season, {}, {"t00": 1}) is None
 
 
 def test_odds_rooting_goal_picks_the_open_question():

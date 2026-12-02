@@ -12,12 +12,18 @@
 #               seeding is checked against
 #   intro:      a line above the checklist (optional)
 #   footnote:   a line below it (optional)
-#   in_text:    what it says once every box is checked (default "Every box
-#               checked. He's in.")
-#   out_text:   what it says once a box is dead (default "The run is over.")
+#   in_text:    what it says once a route comes through (default "A route
+#               came through. He's in.")
+#   out_text:   what it says once every route is dead (default "The run is over.")
 #   (Once the regular season is over, the tab just says whether the team made
 #   the playoffs, from the actual seeding.)
-#   conditions: in order. Each has a `label` plus one of:
+#   routes:     the ways to the goal, in order; each has a `title`, an
+#               optional `intro`, and `conditions` (its boxes). A route is
+#               complete when every box is checked. The tab's chance is the
+#               forecast's chance of the goal; each route shows its share of it,
+#               and anything left over shows as "any other way".
+#   other_label: overrides the "any other way" line's wording (optional)
+#   conditions: (inside a route) in order. Each has a `label` plus one of:
 #     win: <fid>, week: <n>            that team wins its game that week
 #     team: <fid>, weeks: [..],        that team wins no more than max_wins of its
 #       max_wins: <n>                  games in those weeks (a tie is half a win)
@@ -29,6 +35,8 @@
 #                                      top five by record
 #     ahead: <fid>, of: <fid>          that team finishes ahead of the other in
 #                                      the standings (wins, then points)
+#     sixth_seed: <fid>                that team is the 6th seed (the most points
+#                                      outside the top five)
 #     any: [<condition>, ...]          at least one of these holds (no labels)
 #     all: [<condition>, ...]          every one of these holds (nests in any)
 #   Give the parts of an any / all their own `label` and the page shows each on
@@ -36,422 +44,467 @@
 # Then run `python scripts/build.py`.
 
 2026:
-  - fid: jackperkins74
-    title: "Jack's Run to a Bye"
-    nav: "Jack"
-    goal: bye
-    intro: >-
-      Jack clinched a playoff spot weeks ago, so his run is for a first-round
-      bye: a top-two seed by record. One box locks it up, whatever anyone scores.
-    in_text: "Box checked. He's locked in for a bye."
-    out_text: "Not locked: the bye comes down to tiebreakers on points."
+- fid: jackperkins74
+  title: Jack's Run to a Bye
+  nav: Jack
+  goal: bye
+  intro: 'Jack clinched a playoff spot weeks ago, so his run is for a first-round bye: a top-two
+    seed by record. One box locks it up, whatever anyone scores.'
+  routes:
+  - title: Lock it up
     conditions:
-      - label: "Jack wins one more, or Wade drops one"
-        any:
-          - label: "Jack wins one of his last two: Trevor, then Zach"
-            team: jackperkins74
-            weeks: [13, 14]
-            min_wins: 1
-          - label: "Wade drops one of his last two: Kevin, then Lexi"
-            team: sturmanator15
-            weeks: [13, 14]
-            max_wins: 1
-
-  - fid: zachzoske
-    title: "Zach's Run to a Bye"
-    nav: "Zach"
-    goal: bye
-    intro: >-
-      Zach has clinched a playoff spot, so his run is for a first-round bye: a
-      top-two seed by record. Check the box and the bye is locked, whatever
-      anyone scores; miss it and it can still happen, but on tiebreakers.
-    in_text: "Box checked. He's locked in for a bye."
-    out_text: "Not locked: the bye comes down to tiebreakers on points."
+    - label: Jack wins one more, or Wade drops one
+      any:
+      - label: 'Jack wins one of his last two: Trevor, then Zach'
+        team: jackperkins74
+        weeks:
+        - 13
+        - 14
+        min_wins: 1
+      - label: 'Wade drops one of his last two: Kevin, then Lexi'
+        team: sturmanator15
+        weeks:
+        - 13
+        - 14
+        max_wins: 1
+- fid: zachzoske
+  title: Zach's Run to a Bye
+  nav: Zach
+  goal: bye
+  intro: 'Zach has clinched a playoff spot, so his run is for a first-round bye: a top-two
+    seed by record. One box locks it up, whatever anyone scores; without it, the bye comes
+    down to a tiebreaker on points.'
+  routes:
+  - title: Lock it up
     conditions:
-      - label: "Any one of these three"
-        any:
-          - label: "Zach wins out: Nate, then Jack"
-            team: zachzoske
-            weeks: [13, 14]
-            min_wins: 2
-          - label: "Zach wins one, and Wade drops one"
-            all:
-              - team: zachzoske
-                weeks: [13, 14]
-                min_wins: 1
-              - team: sturmanator15
-                weeks: [13, 14]
-                max_wins: 1
-          - label: "Wade loses out, Dillon beats Grant, and Grant beats Nate"
-            all:
-              - team: sturmanator15
-                weeks: [13, 14]
-                max_wins: 0
-              - win: theoceanpulse
-                week: 13
-              - win: gganoom
-                week: 14
-
-  - fid: sturmanator15
-    title: "Wade's Run to a Bye"
-    nav: "Wade"
-    goal: bye
-    intro: >-
-      Wade clinches a playoff spot with one more win, or a single Trevor loss.
-      The bigger prize is a first-round bye, and the only way to lock one up is
-      to win out while Zach loses out. Anything less and a bye comes down to
-      tiebreakers on points.
-    in_text: "Every box checked. He's locked in for a bye."
-    out_text: "Not locked: a bye would come down to tiebreakers on points."
+    - label: Any one of these three
+      any:
+      - label: 'Zach wins out: Nate, then Jack'
+        team: zachzoske
+        weeks:
+        - 13
+        - 14
+        min_wins: 2
+      - label: Zach wins one, and Wade drops one
+        all:
+        - team: zachzoske
+          weeks:
+          - 13
+          - 14
+          min_wins: 1
+        - team: sturmanator15
+          weeks:
+          - 13
+          - 14
+          max_wins: 1
+      - label: Wade loses out, Dillon beats Grant, and Grant beats Nate
+        all:
+        - team: sturmanator15
+          weeks:
+          - 13
+          - 14
+          max_wins: 0
+        - win: theoceanpulse
+          week: 13
+        - win: gganoom
+          week: 14
+- fid: sturmanator15
+  title: Wade's Run to a Bye
+  nav: Wade
+  goal: bye
+  intro: Wade clinches a playoff spot with one more win, or a single Trevor loss. The bigger
+    prize is a first-round bye, and the only way to lock one up is to win out while Zach loses
+    out. Anything less and a bye comes down to tiebreakers on points.
+  routes:
+  - title: Lock it up
     conditions:
-      - label: "Wade beats Kevin in Week 13"
-        win: sturmanator15
+    - label: Wade beats Kevin in Week 13
+      win: sturmanator15
+      week: 13
+    - label: Wade beats Lexi in Week 14
+      win: sturmanator15
+      week: 14
+    - label: Zach loses to Nate in Week 13
+      win: whowonthelastsuperbowl
+      week: 13
+    - label: Zach loses to Jack in Week 14
+      win: jackperkins74
+      week: 14
+- fid: gganoom
+  title: Grant's Run to the Playoffs
+  nav: Grant
+  intro: Grant is a near-lock. Check both boxes and he's in no matter what anyone scores;
+    without them, he can still get there on points or other results.
+  routes:
+  - title: Lock it up
+    conditions:
+    - label: Grant wins one of his last two
+      any:
+      - label: Grant beats Dillon in Week 13
+        win: gganoom
         week: 13
-      - label: "Wade beats Lexi in Week 14"
-        win: sturmanator15
+      - label: Grant beats Nate in Week 14
+        win: gganoom
         week: 14
-      - label: "Zach loses to Nate in Week 13"
+    - label: Trevor drops one of his last two
+      any:
+      - label: Jack beats Trevor in Week 13
+        win: jackperkins74
+        week: 13
+      - label: Shawnee beats Trevor in Week 14
+        win: shawne2520997
+        week: 14
+  - title: 'The points route: the 6th seed'
+    intro: The 6th seed goes to the team with the most points outside the top five by record.
+    conditions:
+    - label: Grant finishes with the most points of any team outside the top five
+      sixth_seed: gganoom
+- fid: whowonthelastsuperbowl
+  title: Nate's Run to the Playoffs
+  nav: Nate
+  intro: Nate is a near-lock. Check both boxes and he's in no matter what anyone scores; without
+    them, he can still get there on points or other results.
+  routes:
+  - title: Lock it up
+    conditions:
+    - label: Nate wins one of his last two
+      any:
+      - label: Nate beats Zach in Week 13
         win: whowonthelastsuperbowl
         week: 13
-      - label: "Zach loses to Jack in Week 14"
+      - label: Nate beats Grant in Week 14
+        win: whowonthelastsuperbowl
+        week: 14
+    - label: Trevor drops one of his last two
+      any:
+      - label: Jack beats Trevor in Week 13
         win: jackperkins74
-        week: 14
-
-  - fid: gganoom
-    title: "Grant's Lock"
-    nav: "Grant"
-    intro: >-
-      Grant is a near-lock. Check both boxes and he's in no matter what anyone
-      scores. Miss one and he's still very likely in, but it would come down to
-      points and tiebreakers.
-    in_text: "Both boxes checked. He's locked in."
-    out_text: "Not locked: it comes down to points and tiebreakers now. He's still a big favorite."
-    conditions:
-      - label: "Grant wins one of his last two"
-        any:
-          - label: "Grant beats Dillon in Week 13"
-            win: gganoom
-            week: 13
-          - label: "Grant beats Nate in Week 14"
-            win: gganoom
-            week: 14
-      - label: "Trevor drops one of his last two"
-        any:
-          - label: "Jack beats Trevor in Week 13"
-            win: jackperkins74
-            week: 13
-          - label: "Shawnee beats Trevor in Week 14"
-            win: shawne2520997
-            week: 14
-
-  - fid: whowonthelastsuperbowl
-    title: "Nate's Lock"
-    nav: "Nate"
-    intro: >-
-      Nate is a near-lock. Check both boxes and he's in no matter what anyone
-      scores. Miss one and he's still likely in, but it would come down to
-      points and tiebreakers.
-    in_text: "Both boxes checked. He's locked in."
-    out_text: "Not locked: it comes down to points and tiebreakers now. He's still a favorite."
-    conditions:
-      - label: "Nate wins one of his last two"
-        any:
-          - label: "Nate beats Zach in Week 13"
-            win: whowonthelastsuperbowl
-            week: 13
-          - label: "Nate beats Grant in Week 14"
-            win: whowonthelastsuperbowl
-            week: 14
-      - label: "Trevor drops one of his last two"
-        any:
-          - label: "Jack beats Trevor in Week 13"
-            win: jackperkins74
-            week: 13
-          - label: "Shawnee beats Trevor in Week 14"
-            win: shawne2520997
-            week: 14
-
-  - fid: purpsworth
-    title: "Trevor's Run to the Playoffs"
-    nav: "Trevor"
-    intro: >-
-      The only way in is the 5th seed at 8-6: Trevor wins out, and only four
-      teams finish ahead of him. A tie at 8-6 goes to the other team on points,
-      so Trevor needs everyone else at 7 wins or fewer. Every box has to get
-      checked.
-    conditions:
-      - label: "Trevor beats Lexi in Week 12"
-        win: purpsworth
-        week: 12
-      - label: "Trevor beats Jack in Week 13"
-        win: purpsworth
         week: 13
-      - label: "Trevor beats Shawnee in Week 14"
-        win: purpsworth
+      - label: Shawnee beats Trevor in Week 14
+        win: shawne2520997
         week: 14
-      - label: "Nate or Grant finishes 7-7"
-        any:
-          - label: "Nate loses his last two: Zach, then Grant"
-            team: whowonthelastsuperbowl
-            weeks: [12, 13, 14]
-            max_wins: 0
-          - label: "Grant loses his last two: Dillon, then Nate"
-            team: gganoom
-            weeks: [12, 13, 14]
-            max_wins: 1
-      - label: "Jono drops at least one of three: Jack, Lexi, Dillon"
-        team: schirmerj
-        weeks: [12, 13, 14]
-        max_wins: 2
-    footnote: >-
-      Trevor is too far back on points to chase the 6th seed, so this is the
-      realistic route.
-
-  - fid: kevbots22
-    title: "Kevin's Run to the Playoffs"
-    nav: "Kevin"
-    intro: >-
-      The record route is the 5th seed at 7-6-1: Kevin wins out, and only four
-      teams finish ahead of him. Every box has to get checked.
-    out_text: "The record route is closed. Only the points route is left."
+  - title: 'The points route: the 6th seed'
+    intro: The 6th seed goes to the team with the most points outside the top five by record.
     conditions:
-      - label: "Kevin beats Zach in Week 12"
-        win: kevbots22
-        week: 12
-      - label: "Kevin beats Wade in Week 13"
-        win: kevbots22
+    - label: Nate finishes with the most points of any team outside the top five
+      sixth_seed: whowonthelastsuperbowl
+- fid: purpsworth
+  title: Trevor's Run to the Playoffs
+  nav: Trevor
+  intro: 'Trevor has two ways in: win out and sneak into the 5th seed on record, or take the
+    6th seed on points.'
+  routes:
+  - title: 'The record route: the 5th seed at 8-6'
+    intro: Trevor wins out, and only four teams finish ahead of him. A tie at 8-6 goes to
+      the other team on points, so everyone else has to stay at 7 wins or fewer.
+    conditions:
+    - label: Trevor beats Lexi in Week 12
+      win: purpsworth
+      week: 12
+    - label: Trevor beats Jack in Week 13
+      win: purpsworth
+      week: 13
+    - label: Trevor beats Shawnee in Week 14
+      win: purpsworth
+      week: 14
+    - label: Nate or Grant finishes 7-7
+      any:
+      - label: 'Nate loses his last two: Zach, then Grant'
+        team: whowonthelastsuperbowl
+        weeks:
+        - 12
+        - 13
+        - 14
+        max_wins: 0
+      - label: 'Grant loses his last two: Dillon, then Nate'
+        team: gganoom
+        weeks:
+        - 12
+        - 13
+        - 14
+        max_wins: 1
+    - label: 'Jono drops at least one of three: Jack, Lexi, Dillon'
+      team: schirmerj
+      weeks:
+      - 12
+      - 13
+      - 14
+      max_wins: 2
+  - title: 'The points route: the 6th seed'
+    intro: The 6th seed goes to the team with the most points outside the top five by record.
+    conditions:
+    - label: Trevor finishes with the most points of any team outside the top five
+      sixth_seed: purpsworth
+- fid: kevbots22
+  title: Kevin's Run to the Playoffs
+  nav: Kevin
+  intro: 'Kevin has two ways in: win out and take the 5th seed on record, or take the 6th
+    seed on points.'
+  routes:
+  - title: 'The record route: the 5th seed at 7-6-1'
+    intro: Kevin wins out, and only four teams finish ahead of him.
+    conditions:
+    - label: Kevin beats Zach in Week 12
+      win: kevbots22
+      week: 12
+    - label: Kevin beats Wade in Week 13
+      win: kevbots22
+      week: 13
+    - label: Kevin beats Luke in Week 14
+      win: kevbots22
+      week: 14
+    - label: Nate or Grant finishes 7-7
+      any:
+      - label: 'Nate loses his last two: Zach, then Grant'
+        team: whowonthelastsuperbowl
+        weeks:
+        - 12
+        - 13
+        - 14
+        max_wins: 0
+      - label: 'Grant loses his last two: Dillon, then Nate'
+        team: gganoom
+        weeks:
+        - 12
+        - 13
+        - 14
+        max_wins: 1
+    - label: Trevor drops one of his last two
+      any:
+      - label: Jack beats Trevor in Week 13
+        win: jackperkins74
         week: 13
-      - label: "Kevin beats Luke in Week 14"
-        win: kevbots22
+      - label: Shawnee beats Trevor in Week 14
+        win: shawne2520997
         week: 14
-      - label: "Nate or Grant finishes 7-7"
-        any:
-          - label: "Nate loses his last two: Zach, then Grant"
-            team: whowonthelastsuperbowl
-            weeks: [12, 13, 14]
-            max_wins: 0
-          - label: "Grant loses his last two: Dillon, then Nate"
-            team: gganoom
-            weeks: [12, 13, 14]
-            max_wins: 1
-      - label: "Trevor drops one of his last two"
-        any:
-          - label: "Jack beats Trevor in Week 13"
-            win: jackperkins74
-            week: 13
-          - label: "Shawnee beats Trevor in Week 14"
-            win: shawne2520997
-            week: 14
-      - label: "Jono drops at least one of three: Jack, Lexi, Dillon"
-        team: schirmerj
-        weeks: [12, 13, 14]
-        max_wins: 2
-    footnote: >-
-      The other route is the points wildcard: finish with more points than
-      every team outside the top five. That one's a race, not a checklist; the
-      forecast's PF Back column tracks it.
-
-  - fid: shawne2520997
-    title: "Shawnee's Run to the Playoffs"
-    nav: "Shawnee"
-    intro: >-
-      Shawnee holds the 6th seed, which goes to the team with the most points
-      outside the top five by record. To keep it, she has to finish with more
-      points than every team that doesn't make the top five. No result on the
-      field locks it up; it's a points race to the end.
-    in_text: "Every box checked. She's in."
-    out_text: "She's out on points."
+    - label: 'Jono drops at least one of three: Jack, Lexi, Dillon'
+      team: schirmerj
+      weeks:
+      - 12
+      - 13
+      - 14
+      max_wins: 2
+  - title: 'The points route: the 6th seed'
+    intro: The 6th seed goes to the team with the most points outside the top five by record.
     conditions:
-      - label: "More points than Kevin, unless Kevin makes the top five"
-        any:
-          - label: "Shawnee outscores Kevin on the season"
-            pf_ahead: shawne2520997
-            of: [kevbots22]
-          - label: "Kevin makes the top five"
-            top_five: kevbots22
-      - label: "More points than Jono, unless Jono makes the top five"
-        any:
-          - label: "Shawnee outscores Jono on the season"
-            pf_ahead: shawne2520997
-            of: [schirmerj]
-          - label: "Jono makes the top five"
-            top_five: schirmerj
-      - label: "More points than Trevor, unless Trevor makes the top five"
-        any:
-          - label: "Shawnee outscores Trevor on the season"
-            pf_ahead: shawne2520997
-            of: [purpsworth]
-          - label: "Trevor makes the top five"
-            top_five: purpsworth
-      - label: "Grant makes the top five, or she finishes with more points than him"
-        any:
-          - label: "Grant makes the top five"
-            top_five: gganoom
-          - label: "Shawnee outscores Grant on the season"
-            pf_ahead: shawne2520997
-            of: [gganoom]
-      - label: "Nate makes the top five, or she finishes with more points than him"
-        any:
-          - label: "Nate makes the top five"
-            top_five: whowonthelastsuperbowl
-          - label: "Shawnee outscores Nate on the season"
-            pf_ahead: shawne2520997
-            of: [whowonthelastsuperbowl]
-      - label: "Jack, Zach and Wade all finish in the top five"
-        top_five: [jackperkins74, zachzoske, sturmanator15]
-      - label: "More points than Lexi, Dillon and Luke"
+    - label: Kevin finishes with the most points of any team outside the top five
+      sixth_seed: kevbots22
+- fid: shawne2520997
+  title: Shawnee's Run to the Playoffs
+  nav: Shawnee
+  intro: Shawnee holds the 6th seed, which goes to the team with the most points outside the
+    top five by record. Keeping it is a points race to the end; the top five is a narrow second
+    route.
+  in_text: Every box checked. She's in.
+  out_text: She's out on points.
+  routes:
+  - title: 'The points route: the 6th seed'
+    intro: Finish with more points than every team that doesn't make the top five.
+    conditions:
+    - label: More points than Kevin, unless Kevin makes the top five
+      any:
+      - label: Shawnee outscores Kevin on the season
         pf_ahead: shawne2520997
-        of: [alexandra, theoceanpulse, lukstein]
-    footnote: >-
-      A narrow record route also exists: win out, and finish 7-7 level with
-      Nate or Grant but with more points than him, while Kevin doesn't win out.
-      If that comes through, the points boxes stop mattering.
-
-  - fid: schirmerj
-    title: "Jono's Run to the Playoffs"
-    nav: "Jono"
-    intro: >-
-      Jono can't climb into the top five on wins alone, so the realistic way in
-      is the 6th seed: the most points of any team outside the top five. That
-      means finishing with more points than every team that doesn't make the
-      top five, starting with Shawnee, who holds the seed now. It's a points race
-      to the end.
-    in_text: "Every box checked. He's in."
-    out_text: "He's out on points."
+        of:
+        - kevbots22
+      - label: Kevin makes the top five
+        top_five: kevbots22
+    - label: More points than Jono, unless Jono makes the top five
+      any:
+      - label: Shawnee outscores Jono on the season
+        pf_ahead: shawne2520997
+        of:
+        - schirmerj
+      - label: Jono makes the top five
+        top_five: schirmerj
+    - label: More points than Trevor, unless Trevor makes the top five
+      any:
+      - label: Shawnee outscores Trevor on the season
+        pf_ahead: shawne2520997
+        of:
+        - purpsworth
+      - label: Trevor makes the top five
+        top_five: purpsworth
+    - label: Grant makes the top five, or she finishes with more points than him
+      any:
+      - label: Grant makes the top five
+        top_five: gganoom
+      - label: Shawnee outscores Grant on the season
+        pf_ahead: shawne2520997
+        of:
+        - gganoom
+    - label: Nate makes the top five, or she finishes with more points than him
+      any:
+      - label: Nate makes the top five
+        top_five: whowonthelastsuperbowl
+      - label: Shawnee outscores Nate on the season
+        pf_ahead: shawne2520997
+        of:
+        - whowonthelastsuperbowl
+    - label: Jack, Zach and Wade all finish in the top five
+      top_five:
+      - jackperkins74
+      - zachzoske
+      - sturmanator15
+    - label: More points than Lexi, Dillon and Luke
+      pf_ahead: shawne2520997
+      of:
+      - alexandra
+      - theoceanpulse
+      - lukstein
+  - title: 'The record route: the top five'
     conditions:
-      - label: "More points than Shawnee, unless Shawnee makes the top five"
-        any:
-          - label: "Jono outscores Shawnee on the season"
-            pf_ahead: schirmerj
-            of: [shawne2520997]
-          - label: "Shawnee makes the top five"
-            top_five: shawne2520997
-      - label: "More points than Kevin, unless Kevin makes the top five"
-        any:
-          - label: "Jono outscores Kevin on the season"
-            pf_ahead: schirmerj
-            of: [kevbots22]
-          - label: "Kevin makes the top five"
-            top_five: kevbots22
-      - label: "More points than Trevor, unless Trevor makes the top five"
-        any:
-          - label: "Jono outscores Trevor on the season"
-            pf_ahead: schirmerj
-            of: [purpsworth]
-          - label: "Trevor makes the top five"
-            top_five: purpsworth
-      - label: "Grant makes the top five, or Jono finishes with more points than him"
-        any:
-          - label: "Grant makes the top five"
-            top_five: gganoom
-          - label: "Jono outscores Grant on the season"
-            pf_ahead: schirmerj
-            of: [gganoom]
-      - label: "Nate makes the top five, or Jono finishes with more points than him"
-        any:
-          - label: "Nate makes the top five"
-            top_five: whowonthelastsuperbowl
-          - label: "Jono outscores Nate on the season"
-            pf_ahead: schirmerj
-            of: [whowonthelastsuperbowl]
-      - label: "Jack, Zach and Wade all finish in the top five"
-        top_five: [jackperkins74, zachzoske, sturmanator15]
-      - label: "More points than Lexi, Dillon and Luke"
+    - label: Shawnee finishes in the top five by record
+      top_five: shawne2520997
+- fid: schirmerj
+  title: Jono's Run to the Playoffs
+  nav: Jono
+  intro: 'Jono''s realistic way in is the 6th seed: the most points of any team outside the
+    top five, starting with Shawnee, who holds it now. The top five on record is a narrow
+    second route.'
+  in_text: Every box checked. He's in.
+  out_text: He's out on points.
+  routes:
+  - title: 'The points route: the 6th seed'
+    intro: Finish with more points than every team that doesn't make the top five.
+    conditions:
+    - label: More points than Shawnee, unless Shawnee makes the top five
+      any:
+      - label: Jono outscores Shawnee on the season
         pf_ahead: schirmerj
-        of: [alexandra, theoceanpulse, lukstein]
-    footnote: >-
-      A narrow record route also exists: win out to 7-7 and finish with more
-      points than every other 7-win team, with Nate or Grant among them, while
-      Kevin doesn't win out and Trevor drops a game. If that comes through, the
-      points boxes stop mattering.
-
-  - fid: alexandra
-    title: "Lexi's Escape from the Sacko Bye"
-    nav: "Lexi"
-    goal: avoid_sacko_bye
-    intro: >-
-      The bottom two by record get the Sacko bye, which skips the Sacko
-      bracket's first round and lands one loss from the Sacko final. To stay out
-      of it, Lexi has to finish ahead of at least two teams, by wins and then by
-      points. Luke is the first; she needs one more.
-    in_text: "Both boxes checked. She's out of the Sacko bye."
-    out_text: "The Sacko bye is hers."
+        of:
+        - shawne2520997
+      - label: Shawnee makes the top five
+        top_five: shawne2520997
+    - label: More points than Kevin, unless Kevin makes the top five
+      any:
+      - label: Jono outscores Kevin on the season
+        pf_ahead: schirmerj
+        of:
+        - kevbots22
+      - label: Kevin makes the top five
+        top_five: kevbots22
+    - label: More points than Trevor, unless Trevor makes the top five
+      any:
+      - label: Jono outscores Trevor on the season
+        pf_ahead: schirmerj
+        of:
+        - purpsworth
+      - label: Trevor makes the top five
+        top_five: purpsworth
+    - label: Grant makes the top five, or Jono finishes with more points than him
+      any:
+      - label: Grant makes the top five
+        top_five: gganoom
+      - label: Jono outscores Grant on the season
+        pf_ahead: schirmerj
+        of:
+        - gganoom
+    - label: Nate makes the top five, or Jono finishes with more points than him
+      any:
+      - label: Nate makes the top five
+        top_five: whowonthelastsuperbowl
+      - label: Jono outscores Nate on the season
+        pf_ahead: schirmerj
+        of:
+        - whowonthelastsuperbowl
+    - label: Jack, Zach and Wade all finish in the top five
+      top_five:
+      - jackperkins74
+      - zachzoske
+      - sturmanator15
+    - label: More points than Lexi, Dillon and Luke
+      pf_ahead: schirmerj
+      of:
+      - alexandra
+      - theoceanpulse
+      - lukstein
+  - title: 'The record route: the top five'
     conditions:
-      - label: "Finish ahead of Luke"
+    - label: Jono finishes in the top five by record
+      top_five: schirmerj
+- fid: alexandra
+  title: Lexi's Escape from the Sacko Bye
+  nav: Lexi
+  goal: avoid_sacko_bye
+  intro: The bottom two by record get the Sacko bye, which skips the Sacko bracket's first
+    round and lands one loss from the Sacko final. To stay out of it, Lexi has to finish ahead
+    of at least two teams, by wins and then by points. Luke is the first; she needs one more.
+  in_text: Both boxes checked. She's out of the Sacko bye.
+  out_text: The Sacko bye is hers.
+  routes:
+  - title: Finish ahead of two teams
+    conditions:
+    - label: Finish ahead of Luke
+      ahead: alexandra
+      of: lukstein
+    - label: Finish ahead of one more team
+      any:
+      - label: Ahead of Dillon
         ahead: alexandra
-        of: lukstein
-      - label: "Finish ahead of one more team"
-        any:
-          - label: "Ahead of Dillon"
-            ahead: alexandra
-            of: theoceanpulse
-          - label: "Ahead of Jono"
-            ahead: alexandra
-            of: schirmerj
-          - label: "Ahead of Shawnee"
-            ahead: alexandra
-            of: shawne2520997
-          - label: "Ahead of Kevin"
-            ahead: alexandra
-            of: kevbots22
-          - label: "Ahead of Trevor"
-            ahead: alexandra
-            of: purpsworth
-    footnote: >-
-      Winning the 6th seed would get her out of it too, but that's a points race
-      she's a long way back in.
-
-  - fid: theoceanpulse
-    title: "Dillon's Escape from the Sacko Bye"
-    nav: "Dillon"
-    goal: avoid_sacko_bye
-    intro: >-
-      The bottom two by record get the Sacko bye, which skips the Sacko
-      bracket's first round and lands one loss from the Sacko final. To stay out
-      of it, Dillon has to finish ahead of at least two teams, by wins and then
-      by points: Luke, and one more.
-    in_text: "Both boxes checked. He's out of the Sacko bye."
-    out_text: "The Sacko bye is his."
-    conditions:
-      - label: "Finish ahead of Luke"
-        ahead: theoceanpulse
-        of: lukstein
-      - label: "Finish ahead of one more team"
-        any:
-          - label: "Ahead of Lexi"
-            ahead: theoceanpulse
-            of: alexandra
-          - label: "Ahead of Jono"
-            ahead: theoceanpulse
-            of: schirmerj
-          - label: "Ahead of Shawnee"
-            ahead: theoceanpulse
-            of: shawne2520997
-          - label: "Ahead of Kevin"
-            ahead: theoceanpulse
-            of: kevbots22
-    footnote: >-
-      His run to the playoffs ended in Week 12, so this is the race that's left.
-      Trevor is out of reach: he already has more wins than Dillon can get to.
-
-  - fid: lukstein
-    title: "Luke's Escape from the Sacko Bye"
-    nav: "Luke"
-    goal: avoid_sacko_bye
-    intro: >-
-      The bottom two by record get the Sacko bye, which skips the Sacko
-      bracket's first round and lands one loss from the Sacko final. To stay out
-      of it, Luke has to finish ahead of both Dillon and Lexi, the only teams he
-      can still catch. That takes winning out while both of them lose out, and
-      then outscoring Lexi on the season.
-    in_text: "Both boxes checked. He's out of the Sacko bye. Somehow."
-    out_text: "The Sacko bye is his."
-    conditions:
-      - label: "Finish ahead of Dillon"
-        ahead: lukstein
         of: theoceanpulse
-      - label: "Finish ahead of Lexi"
-        ahead: lukstein
+      - label: Ahead of Jono
+        ahead: alexandra
+        of: schirmerj
+      - label: Ahead of Shawnee
+        ahead: alexandra
+        of: shawne2520997
+      - label: Ahead of Kevin
+        ahead: alexandra
+        of: kevbots22
+      - label: Ahead of Trevor
+        ahead: alexandra
+        of: purpsworth
+  footnote: Winning the 6th seed would get her out of it too, but that's a points race she's
+    a long way back in.
+- fid: theoceanpulse
+  title: Dillon's Escape from the Sacko Bye
+  nav: Dillon
+  goal: avoid_sacko_bye
+  intro: 'The bottom two by record get the Sacko bye, which skips the Sacko bracket''s first
+    round and lands one loss from the Sacko final. To stay out of it, Dillon has to finish
+    ahead of at least two teams, by wins and then by points: Luke, and one more.'
+  in_text: Both boxes checked. He's out of the Sacko bye.
+  out_text: The Sacko bye is his.
+  routes:
+  - title: Finish ahead of two teams
+    conditions:
+    - label: Finish ahead of Luke
+      ahead: theoceanpulse
+      of: lukstein
+    - label: Finish ahead of one more team
+      any:
+      - label: Ahead of Lexi
+        ahead: theoceanpulse
         of: alexandra
-    footnote: >-
-      Everyone else already has more wins than Luke can reach.
+      - label: Ahead of Jono
+        ahead: theoceanpulse
+        of: schirmerj
+      - label: Ahead of Shawnee
+        ahead: theoceanpulse
+        of: shawne2520997
+      - label: Ahead of Kevin
+        ahead: theoceanpulse
+        of: kevbots22
+  footnote: 'His run to the playoffs ended in Week 12, so this is the race that''s left. Trevor
+    is out of reach: he already has more wins than Dillon can get to.'
+- fid: lukstein
+  title: Luke's Escape from the Sacko Bye
+  nav: Luke
+  goal: avoid_sacko_bye
+  intro: The bottom two by record get the Sacko bye, which skips the Sacko bracket's first
+    round and lands one loss from the Sacko final. To stay out of it, Luke has to finish ahead
+    of both Dillon and Lexi, the only teams he can still catch. That takes winning out while
+    both of them lose out, and then outscoring Lexi on the season.
+  in_text: Both boxes checked. He's out of the Sacko bye. Somehow.
+  out_text: The Sacko bye is his.
+  routes:
+  - title: Finish ahead of two teams
+    conditions:
+    - label: Finish ahead of Dillon
+      ahead: lukstein
+      of: theoceanpulse
+    - label: Finish ahead of Lexi
+      ahead: lukstein
+      of: alexandra
+  footnote: Everyone else already has more wins than Luke can reach.

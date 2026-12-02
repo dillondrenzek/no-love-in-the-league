@@ -45,7 +45,7 @@ jackperkins74:
       opp: Luke
   seasons:
   - year: 2026
-    team: Skatt
+    team: I Love Skatt
     tag: null
     logo: https://g.espncdn.com/lm-static/logo-packs/ffl/BoneHeads-ToddDetwiler/BoneHeads-07a.svg
     finish: 1st
@@ -3580,7 +3580,7 @@ zachzoske:
     with:
     - id: jackperkins74
       name: Jack
-      team: Skatt
+      team: I Love Skatt
   - year: 2026
     week: 10
     got:
@@ -3591,7 +3591,7 @@ zachzoske:
     with:
     - id: jackperkins74
       name: Jack
-      team: Skatt
+      team: I Love Skatt
   - year: 2026
     week: 7
     got:
@@ -3624,7 +3624,7 @@ zachzoske:
     with:
     - id: jackperkins74
       name: Jack
-      team: Skatt
+      team: I Love Skatt
   - year: 2026
     week: 3
     got:
@@ -11319,11 +11319,6 @@ whowonthelastsuperbowl:
       cost: R9
       basis: Drafted R11
       ineligible: false
-    - player: Tyler Shough
-      pos: QB
-      cost: R13
-      basis: Undrafted
-      ineligible: false
     - player: Derrick Henry
       pos: RB
       cost: Ineligible
@@ -13279,7 +13274,7 @@ shawne2520997:
     with:
     - id: jackperkins74
       name: Jack
-      team: Skatt
+      team: I Love Skatt
   - year: 2026
     week: 0
     got:
@@ -14846,11 +14841,6 @@ shawne2520997:
       pos: D/ST
       cost: R10
       basis: Drafted R12
-      ineligible: false
-    - player: Jets D/ST
-      pos: D/ST
-      cost: R13
-      basis: Undrafted
       ineligible: false
 kevbots22:
   name: Kevin
@@ -18409,7 +18399,7 @@ alexandra:
     with:
     - id: jackperkins74
       name: Jack
-      team: Skatt
+      team: I Love Skatt
   - year: 2026
     week: 7
     got:
@@ -18930,7 +18920,7 @@ theoceanpulse:
     with:
     - id: jackperkins74
       name: Jack
-      team: Skatt
+      team: I Love Skatt
   - year: 2026
     week: 3
     got:
@@ -20758,11 +20748,6 @@ theoceanpulse:
       basis: Drafted R11
       ineligible: false
     - player: Adonai Mitchell
-      pos: WR
-      cost: R13
-      basis: Undrafted
-      ineligible: false
-    - player: Jauan Jennings
       pos: WR
       cost: R13
       basis: Undrafted

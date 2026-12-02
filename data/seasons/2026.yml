@@ -4,7 +4,7 @@
 
 season: 2026
 source: the-league-espn-api
-updated_at: 2026-12-01T16:03:24+00:00
+updated_at: 2026-12-02T05:59:39+00:00
 weeks_in_regular_season: 14
 
 # Lifecycle state (see design/season-state.md) — the site renders off this,
@@ -35,7 +35,7 @@ teams:
   zachzoske: "Tuten Your Mother, Respectfully"
   schirmerj: "Return of the IDP"
   lukstein: "2x Runner Up"
-  jackperkins74: "Skatt"
+  jackperkins74: "I Love Skatt"
   kevbots22: "Remember the Nice Guys, ChatGPT"
   alexandra: "Cornstar"
   purpsworth: "I am dead inside"
@@ -162,12 +162,12 @@ matchups:
   - { week: 12, home: theoceanpulse, away: gganoom, home_score: 69.6, away_score: 104.6, playoff: false }
   - { week: 12, home: whowonthelastsuperbowl, away: shawne2520997, home_score: 113.9, away_score: 155.5, playoff: false }
   - { week: 12, home: zachzoske, away: kevbots22, home_score: 124.4, away_score: 132.5, playoff: false }
-  - { week: 13, home: jackperkins74, away: purpsworth, playoff: false, played: false, home_proj: 112.57, away_proj: 100.37 }
-  - { week: 13, home: lukstein, away: shawne2520997, playoff: false, played: false, home_proj: 92.37, away_proj: 98.84 }
-  - { week: 13, home: schirmerj, away: alexandra, playoff: false, played: false, home_proj: 107.32, away_proj: 65.55 }
-  - { week: 13, home: sturmanator15, away: kevbots22, playoff: false, played: false, home_proj: 127.67, away_proj: 116.06 }
-  - { week: 13, home: theoceanpulse, away: gganoom, playoff: false, played: false, home_proj: 89.79, away_proj: 107.35 }
-  - { week: 13, home: zachzoske, away: whowonthelastsuperbowl, playoff: false, played: false, home_proj: 99.62, away_proj: 83.46 }
+  - { week: 13, home: jackperkins74, away: purpsworth, playoff: false, played: false, home_proj: 103.76, away_proj: 101.0 }
+  - { week: 13, home: lukstein, away: shawne2520997, playoff: false, played: false, home_proj: 92.18, away_proj: 106.02 }
+  - { week: 13, home: schirmerj, away: alexandra, playoff: false, played: false, home_proj: 106.59, away_proj: 69.25 }
+  - { week: 13, home: sturmanator15, away: kevbots22, playoff: false, played: false, home_proj: 127.08, away_proj: 116.52 }
+  - { week: 13, home: theoceanpulse, away: gganoom, playoff: false, played: false, home_proj: 108.39, away_proj: 113.79 }
+  - { week: 13, home: zachzoske, away: whowonthelastsuperbowl, playoff: false, played: false, home_proj: 99.4, away_proj: 83.93 }
   - { week: 14, home: lukstein, away: kevbots22, playoff: false, played: false }
   - { week: 14, home: purpsworth, away: shawne2520997, playoff: false, played: false }
   - { week: 14, home: schirmerj, away: theoceanpulse, playoff: false, played: false }
