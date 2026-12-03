@@ -4,7 +4,7 @@
 
 season: 2026
 source: the-league-espn-api
-updated_at: 2026-12-02T13:22:24+00:00
+updated_at: 2026-12-03T17:38:55+00:00
 weeks_in_regular_season: 14
 
 # Lifecycle state (see design/season-state.md) — the site renders off this,
@@ -162,12 +162,12 @@ matchups:
   - { week: 12, home: theoceanpulse, away: gganoom, home_score: 69.6, away_score: 104.6, playoff: false }
   - { week: 12, home: whowonthelastsuperbowl, away: shawne2520997, home_score: 113.9, away_score: 155.5, playoff: false }
   - { week: 12, home: zachzoske, away: kevbots22, home_score: 124.4, away_score: 132.5, playoff: false }
-  - { week: 13, home: jackperkins74, away: purpsworth, playoff: false, played: false, home_proj: 109.05, away_proj: 111.21 }
-  - { week: 13, home: lukstein, away: shawne2520997, playoff: false, played: false, home_proj: 100.27, away_proj: 106.02 }
-  - { week: 13, home: schirmerj, away: alexandra, playoff: false, played: false, home_proj: 106.59, away_proj: 69.25 }
-  - { week: 13, home: sturmanator15, away: kevbots22, playoff: false, played: false, home_proj: 131.31, away_proj: 116.52 }
-  - { week: 13, home: theoceanpulse, away: gganoom, playoff: false, played: false, home_proj: 108.39, away_proj: 120.24 }
-  - { week: 13, home: zachzoske, away: whowonthelastsuperbowl, playoff: false, played: false, home_proj: 112.1, away_proj: 89.96 }
+  - { week: 13, home: jackperkins74, away: purpsworth, playoff: false, played: false, home_proj: 109.07, away_proj: 111.82 }
+  - { week: 13, home: lukstein, away: shawne2520997, playoff: false, played: false, home_proj: 107.89, away_proj: 112.9 }
+  - { week: 13, home: schirmerj, away: alexandra, playoff: false, played: false, home_proj: 114.04, away_proj: 107.38 }
+  - { week: 13, home: sturmanator15, away: kevbots22, playoff: false, played: false, home_proj: 131.32, away_proj: 116.56 }
+  - { week: 13, home: theoceanpulse, away: gganoom, playoff: false, played: false, home_proj: 108.72, away_proj: 121.08 }
+  - { week: 13, home: zachzoske, away: whowonthelastsuperbowl, playoff: false, played: false, home_proj: 108.38, away_proj: 115.85 }
   - { week: 14, home: lukstein, away: kevbots22, playoff: false, played: false }
   - { week: 14, home: purpsworth, away: shawne2520997, playoff: false, played: false }
   - { week: 14, home: schirmerj, away: theoceanpulse, playoff: false, played: false }
@@ -435,17 +435,17 @@ keepers:
 # Tx/yr rate.
 transactions_known: true
 transactions:
-  alexandra: { adds: 16, drops: 15, moves: 31 }
+  alexandra: { adds: 18, drops: 17, moves: 35 }
   gganoom: { adds: 15, drops: 9, moves: 24 }
-  jackperkins74: { adds: 63, drops: 47, moves: 110 }
+  jackperkins74: { adds: 64, drops: 48, moves: 112 }
   kevbots22: { adds: 10, drops: 8, moves: 18 }
-  lukstein: { adds: 27, drops: 21, moves: 48 }
+  lukstein: { adds: 28, drops: 22, moves: 50 }
   purpsworth: { adds: 18, drops: 9, moves: 27 }
-  schirmerj: { adds: 19, drops: 19, moves: 38 }
+  schirmerj: { adds: 22, drops: 22, moves: 44 }
   shawne2520997: { adds: 32, drops: 24, moves: 56 }
   sturmanator15: { adds: 43, drops: 39, moves: 82 }
   theoceanpulse: { adds: 44, drops: 35, moves: 79 }
-  whowonthelastsuperbowl: { adds: 22, drops: 12, moves: 34 }
+  whowonthelastsuperbowl: { adds: 26, drops: 12, moves: 38 }
   zachzoske: { adds: 49, drops: 33, moves: 82 }
 
 # Everyone rostered this season per franchise: the union of drafted players,
@@ -947,6 +947,10 @@ rosters:
     via: add
     week: 12
     waiver: false
+  - player: Evan McPherson
+    via: add
+    week: 13
+    waiver: false
   shawne2520997:
   - player: James Cook III
     via: draft
@@ -1238,6 +1242,14 @@ rosters:
     via: add
     week: 12
     waiver: false
+  - player: AJ Barner
+    via: add
+    week: 13
+    waiver: false
+  - player: Jake Bates
+    via: add
+    week: 13
+    waiver: false
   lukstein:
   - player: Saquon Barkley
     via: draft
@@ -1372,6 +1384,10 @@ rosters:
     via: add
     week: 13
     waiver: true
+  - player: Brandon McManus
+    via: add
+    week: 13
+    waiver: false
   purpsworth:
   - player: Jonathan Taylor
     via: draft
@@ -2361,7 +2377,23 @@ rosters:
     via: add
     week: 12
     waiver: true
+  - player: Ameer Abdullah
+    via: add
+    week: 13
+    waiver: false
+  - player: Andrei Iosivas
+    via: add
+    week: 13
+    waiver: false
+  - player: Baker Mayfield
+    via: add
+    week: 13
+    waiver: false
   - player: Marvin Harrison Jr.
+    via: add
+    week: 13
+    waiver: false
+  - player: Sean Tucker
     via: add
     week: 13
     waiver: false

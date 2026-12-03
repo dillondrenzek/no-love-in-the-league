@@ -26,7 +26,7 @@ jackperkins74:
     playoff_apps: 9
     trades: 18
     trades_known: true
-    tx_per_year: 123.9
+    tx_per_year: 124.1
     tx_known: false
     seasons: 13
     best_finish:
@@ -50,7 +50,7 @@ jackperkins74:
     logo: https://g.espncdn.com/lm-static/logo-packs/ffl/BoneHeads-ToddDetwiler/BoneHeads-07a.svg
     finish: 1st
     record: 10-2
-    tx: 110
+    tx: 112
     in_progress: true
     pf: 1616.1
     pa: 1315.0
@@ -3237,12 +3237,12 @@ jackperkins74:
       cost: R8
       basis: Drafted R10
       ineligible: false
-    - player: Josh Cameron
+    - player: Brandon Aiyuk
       pos: WR
       cost: R13
       basis: Undrafted
       ineligible: false
-    - player: Treylon Burks
+    - player: Josh Cameron
       pos: WR
       cost: R13
       basis: Undrafted
@@ -9596,7 +9596,7 @@ whowonthelastsuperbowl:
     playoff_apps: 4
     trades: 4
     trades_known: true
-    tx_per_year: 36.7
+    tx_per_year: 37.1
     tx_known: false
     seasons: 13
     best_finish:
@@ -9620,7 +9620,7 @@ whowonthelastsuperbowl:
     logo: http://orig09.deviantart.net/9f0a/f/2009/034/b/b/michael_vick__pokemon_trainer_by_o12t14a86.jpg
     finish: 5th
     record: 7-5
-    tx: 34
+    tx: 38
     in_progress: true
     pf: 1408.0
     pa: 1372.7
@@ -10047,7 +10047,23 @@ whowonthelastsuperbowl:
       via: add
       week: 12
       waiver: true
+    - player: Ameer Abdullah
+      via: add
+      week: 13
+      waiver: false
+    - player: Andrei Iosivas
+      via: add
+      week: 13
+      waiver: false
+    - player: Baker Mayfield
+      via: add
+      week: 13
+      waiver: false
     - player: Marvin Harrison Jr.
+      via: add
+      week: 13
+      waiver: false
+    - player: Sean Tucker
       via: add
       week: 13
       waiver: false
@@ -11344,6 +11360,11 @@ whowonthelastsuperbowl:
       cost: R9
       basis: Drafted R11
       ineligible: false
+    - player: Baker Mayfield
+      pos: QB
+      cost: R13
+      basis: Undrafted
+      ineligible: false
     - player: Derrick Henry
       pos: RB
       cost: Ineligible
@@ -11354,15 +11375,20 @@ whowonthelastsuperbowl:
       cost: R2
       basis: Drafted R4
       ineligible: false
-    - player: Kenny Gainwell
-      pos: RB
-      cost: R4
-      basis: Drafted R6
-      ineligible: false
     - player: Aaron Jones Sr.
       pos: RB
       cost: R5
       basis: Drafted R7
+      ineligible: false
+    - player: Ameer Abdullah
+      pos: RB
+      cost: R13
+      basis: Undrafted
+      ineligible: false
+    - player: Sean Tucker
+      pos: RB
+      cost: R13
+      basis: Undrafted
       ineligible: false
     - player: CeeDee Lamb
       pos: WR
@@ -11383,6 +11409,11 @@ whowonthelastsuperbowl:
       pos: WR
       cost: R7
       basis: Drafted R9
+      ineligible: false
+    - player: Andrei Iosivas
+      pos: WR
+      cost: R13
+      basis: Undrafted
       ineligible: false
     - player: Sam LaPorta
       pos: TE
@@ -16478,7 +16509,7 @@ schirmerj:
     playoff_apps: 9
     trades: 2
     trades_known: true
-    tx_per_year: 54.9
+    tx_per_year: 55.6
     tx_known: false
     seasons: 13
     best_finish:
@@ -16501,7 +16532,7 @@ schirmerj:
     logo: http://a.espncdn.com/photo/2012/0907/simmons_iliustration_g_mp_640.jpg
     finish: 9th
     record: 5-7
-    tx: 38
+    tx: 44
     in_progress: true
     pf: 1350.9
     pa: 1464.1
@@ -16898,6 +16929,14 @@ schirmerj:
     - player: Patriots D/ST
       via: add
       week: 12
+      waiver: false
+    - player: AJ Barner
+      via: add
+      week: 13
+      waiver: false
+    - player: Jake Bates
+      via: add
+      week: 13
       waiver: false
   - year: 2025
     players:
@@ -18310,20 +18349,20 @@ schirmerj:
       cost: R4
       basis: Drafted R6
       ineligible: false
-    - player: Pat Freiermuth
+    - player: AJ Barner
       pos: TE
       cost: R13
       basis: Undrafted
       ineligible: false
-    - player: Chase McLaughlin
+    - player: Jake Bates
       pos: K
-      cost: R13
-      basis: Undrafted
+      cost: R12
+      basis: Drafted R14
       ineligible: false
-    - player: Patriots D/ST
+    - player: Packers D/ST
       pos: D/ST
       cost: R13
-      basis: Drafted R15
+      basis: Undrafted
       ineligible: false
 alexandra:
   name: Lexi
@@ -18338,7 +18377,7 @@ alexandra:
     playoff_apps: 0
     trades: 2
     trades_known: true
-    tx_per_year: 31.0
+    tx_per_year: 35.0
     tx_known: true
     seasons: 1
     best_finish:
@@ -18361,7 +18400,7 @@ alexandra:
     logo: https://g.espncdn.com/lm-static/logo-packs/ffl/MickeyAndDonald-Disney/Disney-03.svg
     finish: 10th
     record: 4-8
-    tx: 31
+    tx: 35
     in_progress: true
     pf: 1296.8
     pa: 1422.2
@@ -18580,6 +18619,10 @@ alexandra:
       via: add
       week: 12
       waiver: false
+    - player: Evan McPherson
+      via: add
+      week: 13
+      waiver: false
   current_roster:
     year: 2026
     week: 13
@@ -18588,11 +18631,6 @@ alexandra:
       pos: QB
       cost: R2
       basis: Drafted R4
-      ineligible: false
-    - player: Deshaun Watson
-      pos: QB
-      cost: R13
-      basis: Undrafted
       ineligible: false
     - player: Jordan Love
       pos: QB
@@ -18654,7 +18692,12 @@ alexandra:
       cost: R3
       basis: Drafted R5
       ineligible: false
-    - player: Riley Patterson
+    - player: Hunter Henry
+      pos: TE
+      cost: R13
+      basis: Undrafted
+      ineligible: false
+    - player: Evan McPherson
       pos: K
       cost: R13
       basis: Undrafted
@@ -20869,7 +20912,7 @@ lukstein:
     playoff_apps: 7
     trades: 9
     trades_known: true
-    tx_per_year: 49.3
+    tx_per_year: 49.6
     tx_known: false
     seasons: 13
     best_finish:
@@ -20892,7 +20935,7 @@ lukstein:
     logo: https://g.espncdn.com/s/ffllm/logos/TeamMascots-RobbHarskamp/Team_Mascots-08.svg
     finish: 12th
     record: 2-10
-    tx: 48
+    tx: 50
     in_progress: true
     pf: 1072.6
     pa: 1468.8
@@ -21390,6 +21433,10 @@ lukstein:
       via: add
       week: 13
       waiver: true
+    - player: Brandon McManus
+      via: add
+      week: 13
+      waiver: false
   - year: 2025
     players:
     - player: Amon-Ra St. Brown
@@ -22830,7 +22877,7 @@ lukstein:
       cost: R13
       basis: Undrafted
       ineligible: false
-    - player: Matt Gay
+    - player: Brandon McManus
       pos: K
       cost: R13
       basis: Undrafted

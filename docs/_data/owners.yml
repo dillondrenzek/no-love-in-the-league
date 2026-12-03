@@ -1617,8 +1617,8 @@ tx_heatmap:
   rows:
   - id: jackperkins74
     name: Jack
-    total: 1115
-    tx_per_year: 123.9
+    total: 1117
+    tx_per_year: 124.1
     cells:
     - year: 2018
       count: 75
@@ -1645,8 +1645,8 @@ tx_heatmap:
       count: 130
       color: '#f28742'
     - year: 2026
-      count: 110
-      color: '#f59a46'
+      count: 112
+      color: '#f59846'
   - id: zachzoske
     name: Zach
     total: 996
@@ -1745,8 +1745,8 @@ tx_heatmap:
       color: '#f9b74f'
   - id: schirmerj
     name: Jono
-    total: 494
-    tx_per_year: 54.9
+    total: 500
+    tx_per_year: 55.6
     cells:
     - year: 2018
       count: 78
@@ -1773,8 +1773,8 @@ tx_heatmap:
       count: 61
       color: '#fac470'
     - year: 2026
-      count: 38
-      color: '#fbd69a'
+      count: 44
+      color: '#fbd18f'
   - id: shawne2520997
     name: Shawnee
     total: 471
@@ -1809,8 +1809,8 @@ tx_heatmap:
       color: '#fac879'
   - id: lukstein
     name: Luke
-    total: 444
-    tx_per_year: 49.3
+    total: 446
+    tx_per_year: 49.6
     cells:
     - year: 2018
       count: 70
@@ -1837,8 +1837,8 @@ tx_heatmap:
       count: 34
       color: '#fbd9a2'
     - year: 2026
-      count: 48
-      color: '#fbce88'
+      count: 50
+      color: '#facd84'
   - id: purpsworth
     name: Trevor
     total: 341
@@ -1873,8 +1873,8 @@ tx_heatmap:
       color: '#fcdeae'
   - id: whowonthelastsuperbowl
     name: Nate
-    total: 330
-    tx_per_year: 36.7
+    total: 334
+    tx_per_year: 37.1
     cells:
     - year: 2018
       count: 18
@@ -1901,8 +1901,40 @@ tx_heatmap:
       count: 31
       color: '#fbdba7'
     - year: 2026
-      count: 34
-      color: '#fbd9a2'
+      count: 38
+      color: '#fbd69a'
+  - id: alexandra
+    name: Lexi
+    total: 35
+    tx_per_year: 35.0
+    cells:
+    - year: 2018
+      count: null
+      color: null
+    - year: 2019
+      count: null
+      color: null
+    - year: 2020
+      count: null
+      color: null
+    - year: 2021
+      count: null
+      color: null
+    - year: 2022
+      count: null
+      color: null
+    - year: 2023
+      count: null
+      color: null
+    - year: 2024
+      count: null
+      color: null
+    - year: 2025
+      count: null
+      color: null
+    - year: 2026
+      count: 35
+      color: '#fbd8a0'
   - id: kevbots22
     name: Kevin
     total: 283
@@ -1935,38 +1967,6 @@ tx_heatmap:
     - year: 2026
       count: 18
       color: '#fce5bf'
-  - id: alexandra
-    name: Lexi
-    total: 31
-    tx_per_year: 31.0
-    cells:
-    - year: 2018
-      count: null
-      color: null
-    - year: 2019
-      count: null
-      color: null
-    - year: 2020
-      count: null
-      color: null
-    - year: 2021
-      count: null
-      color: null
-    - year: 2022
-      count: null
-      color: null
-    - year: 2023
-      count: null
-      color: null
-    - year: 2024
-      count: null
-      color: null
-    - year: 2025
-      count: null
-      color: null
-    - year: 2026
-      count: 31
-      color: '#fbdba7'
   - id: gganoom
     name: Grant
     total: 85
