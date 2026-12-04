@@ -1,6 +1,6 @@
 season: 2026
 week: 13
-captured_at: '2026-12-03T20:11:58+00:00'
+captured_at: '2026-12-04T02:44:35+00:00'
 rosters:
 - manager_id: '{1C08B299-B471-49F1-88B2-99B47149F176}'
   team_id: 1
@@ -18,7 +18,7 @@ rosters:
     pos: RB
     starter: true
     proj: 16.54
-    actual: null
+    actual: 5.8
     injury: ''
     pro_team: KC
     bye_week: 5
@@ -50,7 +50,7 @@ rosters:
     pos: RB
     starter: true
     proj: 14.12
-    actual: null
+    actual: 3.2
     injury: ''
     pro_team: LAR
     bye_week: 11
@@ -106,7 +106,7 @@ rosters:
     pos: WR
     starter: true
     proj: 6.85
-    actual: null
+    actual: 3.8
     injury: ''
     pro_team: LAR
     bye_week: 11
@@ -149,7 +149,7 @@ rosters:
   - player: Isaiah Likely
     pos: TE
     starter: true
-    proj: 8.49
+    proj: 8.48
     actual: null
     injury: ''
     pro_team: NYG
@@ -221,7 +221,7 @@ rosters:
   - player: Jakobi Meyers
     pos: WR
     starter: true
-    proj: 11.06
+    proj: 10.91
     actual: null
     injury: QUESTIONABLE
     pro_team: JAX
@@ -322,7 +322,7 @@ rosters:
     pos: RB
     starter: true
     proj: 14.2
-    actual: null
+    actual: 1.5
     injury: QUESTIONABLE
     pro_team: LAR
     bye_week: 11
@@ -330,7 +330,7 @@ rosters:
     pos: WR
     starter: false
     proj: 4.89
-    actual: null
+    actual: 2.7
     injury: ''
     pro_team: KC
     bye_week: 5
@@ -346,7 +346,7 @@ rosters:
     pos: RB
     starter: true
     proj: 7.32
-    actual: null
+    actual: 5.2
     injury: ''
     pro_team: KC
     bye_week: 5
@@ -407,7 +407,7 @@ rosters:
     starter: true
     proj: 9.84
     actual: null
-    injury: ''
+    injury: QUESTIONABLE
     pro_team: SEA
     bye_week: 11
   - player: DJ Moore
@@ -510,7 +510,7 @@ rosters:
     pos: K
     starter: true
     proj: 7.63
-    actual: null
+    actual: -1.0
     injury: ''
     pro_team: LAR
     bye_week: 11
@@ -530,7 +530,7 @@ rosters:
     pos: WR
     starter: false
     proj: 0.0
-    actual: null
+    actual: 0.0
     injury: INJURY_RESERVE
     pro_team: LAR
     bye_week: 11
@@ -578,14 +578,14 @@ rosters:
     pos: WR
     starter: true
     proj: 5.77
-    actual: null
+    actual: 8.9
     injury: ''
     pro_team: KC
     bye_week: 5
   - player: Cam Skattebo
     pos: RB
     starter: false
-    proj: 10.25
+    proj: 0.0
     actual: null
     injury: QUESTIONABLE
     pro_team: NYG
@@ -617,7 +617,7 @@ rosters:
   - player: Josh Cameron
     pos: WR
     starter: true
-    proj: 9.03
+    proj: 8.91
     actual: null
     injury: ''
     pro_team: JAX
@@ -633,7 +633,7 @@ rosters:
   - player: Devin Singletary
     pos: RB
     starter: true
-    proj: 5.29
+    proj: 7.99
     actual: null
     injury: ''
     pro_team: NYG
@@ -702,7 +702,7 @@ rosters:
     pos: TE
     starter: true
     proj: 8.86
-    actual: null
+    actual: 1.6
     injury: ''
     pro_team: KC
     bye_week: 5
@@ -717,7 +717,7 @@ rosters:
   - player: Brian Thomas Jr.
     pos: WR
     starter: false
-    proj: 6.69
+    proj: 6.59
     actual: null
     injury: ''
     pro_team: JAX
@@ -726,7 +726,7 @@ rosters:
     pos: QB
     starter: true
     proj: 13.17
-    actual: null
+    actual: 9.2
     injury: ''
     pro_team: LAR
     bye_week: 11
@@ -794,7 +794,7 @@ rosters:
     pos: WR
     starter: true
     proj: 7.99
-    actual: null
+    actual: 6.0
     injury: ''
     pro_team: KC
     bye_week: 5
@@ -1021,7 +1021,7 @@ rosters:
   - player: Tank Dell
     pos: WR
     starter: false
-    proj: 6.11
+    proj: 7.06
     actual: null
     injury: ''
     pro_team: HOU
@@ -1066,7 +1066,7 @@ rosters:
     pos: WR
     starter: false
     proj: 0.0
-    actual: null
+    actual: 0.0
     injury: INJURY_RESERVE
     pro_team: LAR
     bye_week: 11
@@ -1137,7 +1137,7 @@ rosters:
   - player: Marvin Harrison Jr.
     pos: WR
     starter: true
-    proj: 6.03
+    proj: 6.53
     actual: null
     injury: QUESTIONABLE
     pro_team: HOU
@@ -1153,7 +1153,7 @@ rosters:
   - player: Ameer Abdullah
     pos: RB
     starter: true
-    proj: 8.79
+    proj: 8.78
     actual: null
     injury: ''
     pro_team: JAX
@@ -1223,7 +1223,7 @@ rosters:
     starter: true
     proj: 8.78
     actual: null
-    injury: ''
+    injury: QUESTIONABLE
     pro_team: PIT
     bye_week: 9
   - player: Caleb Douglas
@@ -1313,7 +1313,7 @@ rosters:
   - player: Malik Nabers
     pos: WR
     starter: true
-    proj: 13.02
+    proj: 13.01
     actual: null
     injury: QUESTIONABLE
     pro_team: NYG
@@ -1354,7 +1354,7 @@ rosters:
     pos: QB
     starter: false
     proj: 15.5
-    actual: null
+    actual: 7.4
     injury: ''
     pro_team: KC
     bye_week: 5
@@ -1453,7 +1453,7 @@ rosters:
   - player: Nico Collins
     pos: WR
     starter: true
-    proj: 10.89
+    proj: 10.93
     actual: null
     injury: ''
     pro_team: HOU
@@ -1478,7 +1478,7 @@ rosters:
     pos: D/ST
     starter: true
     proj: 4.87
-    actual: null
+    actual: 7.0
     injury: ''
     pro_team: LAR
     bye_week: 11
@@ -1493,7 +1493,7 @@ rosters:
   - player: David Montgomery
     pos: RB
     starter: true
-    proj: 8.06
+    proj: 8.07
     actual: null
     injury: QUESTIONABLE
     pro_team: HOU
@@ -1501,7 +1501,7 @@ rosters:
   - player: Brenton Strange
     pos: TE
     starter: true
-    proj: 6.93
+    proj: 0.0
     actual: null
     injury: QUESTIONABLE
     pro_team: JAX
@@ -1559,7 +1559,7 @@ rosters:
     starter: true
     proj: 6.85
     actual: null
-    injury: ''
+    injury: QUESTIONABLE
     pro_team: SEA
     bye_week: 11
   - player: Sam Roush
