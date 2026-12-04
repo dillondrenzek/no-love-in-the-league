@@ -4,7 +4,7 @@
 
 season: 2026
 source: the-league-espn-api
-updated_at: 2026-12-04T02:44:43+00:00
+updated_at: 2026-12-04T10:02:13+00:00
 weeks_in_regular_season: 14
 
 # Lifecycle state (see design/season-state.md) — the site renders off this,
@@ -162,10 +162,10 @@ matchups:
   - { week: 12, home: theoceanpulse, away: gganoom, home_score: 69.6, away_score: 104.6, playoff: false }
   - { week: 12, home: whowonthelastsuperbowl, away: shawne2520997, home_score: 113.9, away_score: 155.5, playoff: false }
   - { week: 12, home: zachzoske, away: kevbots22, home_score: 124.4, away_score: 132.5, playoff: false }
-  - { week: 13, home: jackperkins74, away: purpsworth, home_score: 8.9, away_score: 0.0, playoff: false, final: false, home_proj: 111.65, away_proj: 111.82 }
-  - { week: 13, home: lukstein, away: shawne2520997, home_score: -1.0, away_score: 7.0, playoff: false, final: false, home_proj: 107.89, away_proj: 106.02 }
-  - { week: 13, home: schirmerj, away: alexandra, home_score: 6.7, away_score: 6.0, playoff: false, final: false, home_proj: 114.04, away_proj: 107.38 }
-  - { week: 13, home: sturmanator15, away: kevbots22, home_score: 12.8, away_score: 10.8, playoff: false, final: false, home_proj: 131.32, away_proj: 116.56 }
+  - { week: 13, home: jackperkins74, away: purpsworth, home_score: 12.6, away_score: 0.0, playoff: false, final: false, home_proj: 111.65, away_proj: 111.82 }
+  - { week: 13, home: lukstein, away: shawne2520997, home_score: 2.0, away_score: 4.0, playoff: false, final: false, home_proj: 107.89, away_proj: 106.02 }
+  - { week: 13, home: schirmerj, away: alexandra, home_score: 7.5, away_score: 7.2, playoff: false, final: false, home_proj: 114.04, away_proj: 107.38 }
+  - { week: 13, home: sturmanator15, away: kevbots22, home_score: 34.3, away_score: 16.1, playoff: false, final: false, home_proj: 131.32, away_proj: 116.56 }
   - { week: 13, home: theoceanpulse, away: gganoom, playoff: false, played: false, home_proj: 108.72, away_proj: 121.07 }
   - { week: 13, home: zachzoske, away: whowonthelastsuperbowl, playoff: false, played: false, home_proj: 108.22, away_proj: 116.34 }
   - { week: 14, home: lukstein, away: kevbots22, playoff: false, played: false }

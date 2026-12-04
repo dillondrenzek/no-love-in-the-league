@@ -1,6 +1,6 @@
 season: 2026
 week: 13
-captured_at: '2026-12-04T02:44:35+00:00'
+captured_at: '2026-12-04T10:02:05+00:00'
 rosters:
 - manager_id: '{1C08B299-B471-49F1-88B2-99B47149F176}'
   team_id: 1
@@ -18,7 +18,7 @@ rosters:
     pos: RB
     starter: true
     proj: 16.54
-    actual: 5.8
+    actual: 17.5
     injury: ''
     pro_team: KC
     bye_week: 5
@@ -50,7 +50,7 @@ rosters:
     pos: RB
     starter: true
     proj: 14.12
-    actual: 3.2
+    actual: 12.0
     injury: ''
     pro_team: LAR
     bye_week: 11
@@ -106,7 +106,7 @@ rosters:
     pos: WR
     starter: true
     proj: 6.85
-    actual: 3.8
+    actual: 4.8
     injury: ''
     pro_team: LAR
     bye_week: 11
@@ -322,7 +322,7 @@ rosters:
     pos: RB
     starter: true
     proj: 14.2
-    actual: 1.5
+    actual: 2.0
     injury: QUESTIONABLE
     pro_team: LAR
     bye_week: 11
@@ -330,7 +330,7 @@ rosters:
     pos: WR
     starter: false
     proj: 4.89
-    actual: 2.7
+    actual: 7.0
     injury: ''
     pro_team: KC
     bye_week: 5
@@ -346,7 +346,7 @@ rosters:
     pos: RB
     starter: true
     proj: 7.32
-    actual: 5.2
+    actual: 5.5
     injury: ''
     pro_team: KC
     bye_week: 5
@@ -510,7 +510,7 @@ rosters:
     pos: K
     starter: true
     proj: 7.63
-    actual: -1.0
+    actual: 2.0
     injury: ''
     pro_team: LAR
     bye_week: 11
@@ -578,7 +578,7 @@ rosters:
     pos: WR
     starter: true
     proj: 5.77
-    actual: 8.9
+    actual: 12.6
     injury: ''
     pro_team: KC
     bye_week: 5
@@ -702,7 +702,7 @@ rosters:
     pos: TE
     starter: true
     proj: 8.86
-    actual: 1.6
+    actual: 4.9
     injury: ''
     pro_team: KC
     bye_week: 5
@@ -726,8 +726,8 @@ rosters:
     pos: QB
     starter: true
     proj: 13.17
-    actual: 9.2
-    injury: ''
+    actual: 11.2
+    injury: QUESTIONABLE
     pro_team: LAR
     bye_week: 11
   - player: Tre Tucker
@@ -794,7 +794,7 @@ rosters:
     pos: WR
     starter: true
     proj: 7.99
-    actual: 6.0
+    actual: 7.2
     injury: ''
     pro_team: KC
     bye_week: 5
@@ -1354,7 +1354,7 @@ rosters:
     pos: QB
     starter: false
     proj: 15.5
-    actual: 7.4
+    actual: 13.2
     injury: ''
     pro_team: KC
     bye_week: 5
@@ -1478,7 +1478,7 @@ rosters:
     pos: D/ST
     starter: true
     proj: 4.87
-    actual: 7.0
+    actual: 4.0
     injury: ''
     pro_team: LAR
     bye_week: 11
