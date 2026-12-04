@@ -26,7 +26,7 @@ jackperkins74:
     playoff_apps: 9
     trades: 18
     trades_known: true
-    tx_per_year: 124.1
+    tx_per_year: 124.6
     tx_known: false
     seasons: 13
     best_finish:
@@ -50,7 +50,7 @@ jackperkins74:
     logo: https://g.espncdn.com/lm-static/logo-packs/ffl/BoneHeads-ToddDetwiler/BoneHeads-07a.svg
     finish: 1st
     record: 10-2
-    tx: 112
+    tx: 116
     in_progress: true
     pf: 1616.1
     pa: 1315.0
@@ -3212,11 +3212,6 @@ jackperkins74:
       cost: R13
       basis: Undrafted
       ineligible: false
-    - player: Devin Singletary
-      pos: RB
-      cost: R13
-      basis: Undrafted
-      ineligible: false
     - player: George Pickens
       pos: WR
       cost: Ineligible
@@ -3243,6 +3238,11 @@ jackperkins74:
       basis: Undrafted
       ineligible: false
     - player: Josh Cameron
+      pos: WR
+      cost: R13
+      basis: Undrafted
+      ineligible: false
+    - player: Ted Hurst III
       pos: WR
       cost: R13
       basis: Undrafted
