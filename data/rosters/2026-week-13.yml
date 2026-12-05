@@ -1,6 +1,6 @@
 season: 2026
 week: 13
-captured_at: '2026-12-04T22:23:07+00:00'
+captured_at: '2026-12-05T05:09:37+00:00'
 rosters:
 - manager_id: '{1C08B299-B471-49F1-88B2-99B47149F176}'
   team_id: 1
@@ -972,7 +972,7 @@ rosters:
     bye_week: 6
   - player: Deebo Samuel Sr.
     pos: WR
-    starter: true
+    starter: false
     proj: 0.0
     actual: null
     injury: OUT
@@ -1028,7 +1028,7 @@ rosters:
     bye_week: 8
   - player: Devaughn Vele
     pos: WR
-    starter: false
+    starter: true
     proj: 6.39
     actual: null
     injury: ''

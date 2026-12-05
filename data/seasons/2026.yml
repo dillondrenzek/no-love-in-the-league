@@ -4,7 +4,7 @@
 
 season: 2026
 source: the-league-espn-api
-updated_at: 2026-12-04T22:23:16+00:00
+updated_at: 2026-12-05T05:09:42+00:00
 weeks_in_regular_season: 14
 
 # Lifecycle state (see design/season-state.md) — the site renders off this,
@@ -162,7 +162,7 @@ matchups:
   - { week: 12, home: theoceanpulse, away: gganoom, home_score: 69.6, away_score: 104.6, playoff: false }
   - { week: 12, home: whowonthelastsuperbowl, away: shawne2520997, home_score: 113.9, away_score: 155.5, playoff: false }
   - { week: 12, home: zachzoske, away: kevbots22, home_score: 124.4, away_score: 132.5, playoff: false }
-  - { week: 13, home: jackperkins74, away: purpsworth, home_score: 12.6, away_score: 0.0, playoff: false, final: false, home_proj: 110.64, away_proj: 100.25 }
+  - { week: 13, home: jackperkins74, away: purpsworth, home_score: 12.6, away_score: 0.0, playoff: false, final: false, home_proj: 110.64, away_proj: 106.64 }
   - { week: 13, home: lukstein, away: shawne2520997, home_score: 2.0, away_score: 4.0, playoff: false, final: false, home_proj: 109.07, away_proj: 106.7 }
   - { week: 13, home: schirmerj, away: alexandra, home_score: 7.5, away_score: 7.2, playoff: false, final: false, home_proj: 114.59, away_proj: 107.47 }
   - { week: 13, home: sturmanator15, away: kevbots22, home_score: 34.3, away_score: 16.1, playoff: false, final: false, home_proj: 131.46, away_proj: 116.43 }
