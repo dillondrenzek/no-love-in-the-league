@@ -1,6 +1,6 @@
 season: 2026
 week: 13
-captured_at: '2026-12-06T22:31:22+00:00'
+captured_at: '2026-12-06T23:18:19+00:00'
 rosters:
 - manager_id: '{1C08B299-B471-49F1-88B2-99B47149F176}'
   team_id: 1
@@ -122,7 +122,7 @@ rosters:
     pos: D/ST
     starter: true
     proj: 6.86
-    actual: 16.0
+    actual: 13.0
     injury: ''
     pro_team: PHI
     bye_week: 10
@@ -274,7 +274,7 @@ rosters:
     pos: QB
     starter: true
     proj: 21.72
-    actual: 11.0
+    actual: 9.8
     injury: ''
     pro_team: BUF
     bye_week: 7
@@ -390,7 +390,7 @@ rosters:
     pos: RB
     starter: true
     proj: 12.29
-    actual: 21.0
+    actual: 22.1
     injury: QUESTIONABLE
     pro_team: PHI
     bye_week: 10
@@ -398,7 +398,7 @@ rosters:
     pos: WR
     starter: true
     proj: 13.72
-    actual: 9.9
+    actual: 11.5
     injury: QUESTIONABLE
     pro_team: PHI
     bye_week: 10
@@ -422,7 +422,7 @@ rosters:
     pos: RB
     starter: true
     proj: 7.38
-    actual: 4.7
+    actual: 13.9
     injury: QUESTIONABLE
     pro_team: DEN
     bye_week: 10
@@ -462,7 +462,7 @@ rosters:
     pos: WR
     starter: false
     proj: 6.08
-    actual: 0.8
+    actual: 3.6
     injury: ''
     pro_team: PHI
     bye_week: 10
@@ -486,7 +486,7 @@ rosters:
     pos: TE
     starter: false
     proj: 5.37
-    actual: 0.0
+    actual: 2.2
     injury: QUESTIONABLE
     pro_team: CAR
     bye_week: 5
@@ -538,7 +538,7 @@ rosters:
     pos: D/ST
     starter: true
     proj: 5.8
-    actual: 11.0
+    actual: 8.0
     injury: ''
     pro_team: MIN
     bye_week: 6
@@ -570,7 +570,7 @@ rosters:
     pos: K
     starter: true
     proj: 9.52
-    actual: 6.0
+    actual: 10.0
     injury: ''
     pro_team: MIN
     bye_week: 6
@@ -602,7 +602,7 @@ rosters:
     pos: RB
     starter: true
     proj: 17.58
-    actual: 1.6
+    actual: 2.1
     injury: QUESTIONABLE
     pro_team: BUF
     bye_week: 7
@@ -662,7 +662,7 @@ rosters:
     pos: WR
     starter: true
     proj: 14.94
-    actual: 23.5
+    actual: 26.0
     injury: ''
     pro_team: MIN
     bye_week: 6
@@ -694,7 +694,7 @@ rosters:
     pos: RB
     starter: true
     proj: 12.89
-    actual: 4.9
+    actual: 6.2
     injury: ''
     pro_team: NE
     bye_week: 11
@@ -710,7 +710,7 @@ rosters:
     pos: RB
     starter: true
     proj: 17.75
-    actual: 3.5
+    actual: 5.5
     injury: ''
     pro_team: CAR
     bye_week: 5
@@ -742,7 +742,7 @@ rosters:
     pos: TE
     starter: false
     proj: 9.42
-    actual: 1.7
+    actual: 6.2
     injury: ''
     pro_team: MIN
     bye_week: 6
@@ -750,7 +750,7 @@ rosters:
     pos: WR
     starter: false
     proj: 8.65
-    actual: 13.7
+    actual: 16.0
     injury: ''
     pro_team: BUF
     bye_week: 7
@@ -758,7 +758,7 @@ rosters:
     pos: K
     starter: true
     proj: 10.8
-    actual: 1.0
+    actual: 5.0
     injury: ''
     pro_team: BUF
     bye_week: 7
@@ -766,7 +766,7 @@ rosters:
     pos: QB
     starter: false
     proj: 15.81
-    actual: 0.8
+    actual: 2.8
     injury: ''
     pro_team: CAR
     bye_week: 5
@@ -850,7 +850,7 @@ rosters:
     pos: WR
     starter: false
     proj: 5.41
-    actual: 6.4
+    actual: 7.3
     injury: ''
     pro_team: NE
     bye_week: 11
@@ -866,7 +866,7 @@ rosters:
     pos: RB
     starter: true
     proj: 11.68
-    actual: 14.0
+    actual: 16.9
     injury: ''
     pro_team: ARI
     bye_week: 14
@@ -882,7 +882,7 @@ rosters:
     pos: WR
     starter: false
     proj: 6.12
-    actual: 2.8
+    actual: 4.9
     injury: QUESTIONABLE
     pro_team: NE
     bye_week: 11
@@ -898,7 +898,7 @@ rosters:
     pos: TE
     starter: true
     proj: 5.28
-    actual: 9.0
+    actual: 10.3
     injury: ''
     pro_team: NE
     bye_week: 11
@@ -1014,7 +1014,7 @@ rosters:
     pos: QB
     starter: false
     proj: 17.03
-    actual: 11.6
+    actual: 14.4
     injury: ''
     pro_team: MIN
     bye_week: 6
@@ -1090,7 +1090,7 @@ rosters:
     pos: RB
     starter: true
     proj: 9.88
-    actual: 3.5
+    actual: 3.8
     injury: ''
     pro_team: MIN
     bye_week: 6
@@ -1198,7 +1198,7 @@ rosters:
     pos: RB
     starter: true
     proj: 10.39
-    actual: 7.1
+    actual: 7.5
     injury: ''
     pro_team: MIN
     bye_week: 6
@@ -1238,7 +1238,7 @@ rosters:
     pos: RB
     starter: true
     proj: 14.38
-    actual: 4.8
+    actual: 7.1
     injury: ''
     pro_team: DEN
     bye_week: 10
@@ -1302,7 +1302,7 @@ rosters:
     pos: RB
     starter: false
     proj: 4.8
-    actual: 0.0
+    actual: 2.2
     injury: QUESTIONABLE
     pro_team: PHI
     bye_week: 10
@@ -1362,7 +1362,7 @@ rosters:
     pos: D/ST
     starter: true
     proj: 7.62
-    actual: 10.0
+    actual: 12.0
     injury: ''
     pro_team: DEN
     bye_week: 10
@@ -1518,7 +1518,7 @@ rosters:
     pos: WR
     starter: true
     proj: 8.72
-    actual: 3.2
+    actual: 5.8
     injury: QUESTIONABLE
     pro_team: MIN
     bye_week: 6
@@ -1566,7 +1566,7 @@ rosters:
     pos: WR
     starter: false
     proj: 4.52
-    actual: -1.1
+    actual: -0.4
     injury: ''
     pro_team: MIA
     bye_week: 6
