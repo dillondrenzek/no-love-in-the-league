@@ -1777,8 +1777,8 @@ tx_heatmap:
       color: '#fbd18f'
   - id: shawne2520997
     name: Shawnee
-    total: 471
-    tx_per_year: 52.3
+    total: 473
+    tx_per_year: 52.6
     cells:
     - year: 2018
       count: 52
@@ -1805,8 +1805,8 @@ tx_heatmap:
       count: 101
       color: '#f6a248'
     - year: 2026
-      count: 56
-      color: '#fac879'
+      count: 58
+      color: '#fac775'
   - id: lukstein
     name: Luke
     total: 446

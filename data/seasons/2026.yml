@@ -4,7 +4,7 @@
 
 season: 2026
 source: the-league-espn-api
-updated_at: 2026-12-06T19:34:32+00:00
+updated_at: 2026-12-06T20:58:18+00:00
 weeks_in_regular_season: 14
 
 # Lifecycle state (see design/season-state.md) — the site renders off this,
@@ -162,12 +162,12 @@ matchups:
   - { week: 12, home: theoceanpulse, away: gganoom, home_score: 69.6, away_score: 104.6, playoff: false }
   - { week: 12, home: whowonthelastsuperbowl, away: shawne2520997, home_score: 113.9, away_score: 155.5, playoff: false }
   - { week: 12, home: zachzoske, away: kevbots22, home_score: 124.4, away_score: 132.5, playoff: false }
-  - { week: 13, home: jackperkins74, away: purpsworth, home_score: 36.1, away_score: 29.5, playoff: false, final: false, home_proj: 109.5, away_proj: 102.94 }
-  - { week: 13, home: lukstein, away: shawne2520997, home_score: 24.5, away_score: 12.9, playoff: false, final: false, home_proj: 105.5, away_proj: 111.78 }
-  - { week: 13, home: schirmerj, away: alexandra, home_score: 58.4, away_score: 49.1, playoff: false, final: false, home_proj: 114.11, away_proj: 104.87 }
-  - { week: 13, home: sturmanator15, away: kevbots22, home_score: 51.5, away_score: 28.6, playoff: false, final: false, home_proj: 128.38, away_proj: 116.51 }
-  - { week: 13, home: theoceanpulse, away: gganoom, home_score: 38.4, away_score: 45.6, playoff: false, final: false, home_proj: 108.33, away_proj: 117.92 }
-  - { week: 13, home: zachzoske, away: whowonthelastsuperbowl, home_score: 39.0, away_score: 42.4, playoff: false, final: false, home_proj: 111.5, away_proj: 117.55 }
+  - { week: 13, home: jackperkins74, away: purpsworth, home_score: 43.3, away_score: 70.8, playoff: false, final: false, home_proj: 109.52, away_proj: 102.94 }
+  - { week: 13, home: lukstein, away: shawne2520997, home_score: 41.2, away_score: 31.2, playoff: false, final: false, home_proj: 105.61, away_proj: 110.93 }
+  - { week: 13, home: schirmerj, away: alexandra, home_score: 75.2, away_score: 82.7, playoff: false, final: false, home_proj: 114.11, away_proj: 104.87 }
+  - { week: 13, home: sturmanator15, away: kevbots22, home_score: 70.3, away_score: 25.8, playoff: false, final: false, home_proj: 128.38, away_proj: 116.48 }
+  - { week: 13, home: theoceanpulse, away: gganoom, home_score: 88.3, away_score: 70.0, playoff: false, final: false, home_proj: 108.33, away_proj: 117.99 }
+  - { week: 13, home: zachzoske, away: whowonthelastsuperbowl, home_score: 71.7, away_score: 58.1, playoff: false, final: false, home_proj: 111.5, away_proj: 117.54 }
   - { week: 14, home: lukstein, away: kevbots22, playoff: false, played: false }
   - { week: 14, home: purpsworth, away: shawne2520997, playoff: false, played: false }
   - { week: 14, home: schirmerj, away: theoceanpulse, playoff: false, played: false }
@@ -442,7 +442,7 @@ transactions:
   lukstein: { adds: 28, drops: 22, moves: 50 }
   purpsworth: { adds: 18, drops: 9, moves: 27 }
   schirmerj: { adds: 22, drops: 22, moves: 44 }
-  shawne2520997: { adds: 32, drops: 24, moves: 56 }
+  shawne2520997: { adds: 33, drops: 25, moves: 58 }
   sturmanator15: { adds: 43, drops: 39, moves: 82 }
   theoceanpulse: { adds: 44, drops: 35, moves: 79 }
   whowonthelastsuperbowl: { adds: 27, drops: 13, moves: 40 }
@@ -1127,6 +1127,10 @@ rosters:
   - player: Dominic Zvada
     via: add
     week: 12
+    waiver: false
+  - player: Chris Bell
+    via: add
+    week: 13
     waiver: false
   - player: Cooper Kupp
     via: add

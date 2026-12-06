@@ -13094,7 +13094,7 @@ shawne2520997:
     playoff_apps: 8
     trades: 5
     trades_known: true
-    tx_per_year: 52.3
+    tx_per_year: 52.6
     tx_known: false
     seasons: 11
     best_finish:
@@ -13118,7 +13118,7 @@ shawne2520997:
     logo: https://g.espncdn.com/lm-static/logo-packs/ffl/Talent-ChipWass/talent-russini_2.svg
     finish: 7th
     record: 5-7
-    tx: 56
+    tx: 58
     in_progress: true
     pf: 1425.5
     pa: 1426.5
@@ -13590,6 +13590,10 @@ shawne2520997:
     - player: Dominic Zvada
       via: add
       week: 12
+      waiver: false
+    - player: Chris Bell
+      via: add
+      week: 13
       waiver: false
     - player: Cooper Kupp
       via: add
@@ -14902,12 +14906,12 @@ shawne2520997:
       cost: R13
       basis: Undrafted
       ineligible: false
-    - player: Cooper Kupp
+    - player: Chris Bell
       pos: WR
       cost: R13
       basis: Undrafted
       ineligible: false
-    - player: Myles Price
+    - player: Cooper Kupp
       pos: WR
       cost: R13
       basis: Undrafted
