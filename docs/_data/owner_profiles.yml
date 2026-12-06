@@ -26,7 +26,7 @@ jackperkins74:
     playoff_apps: 9
     trades: 18
     trades_known: true
-    tx_per_year: 124.6
+    tx_per_year: 124.8
     tx_known: false
     seasons: 13
     best_finish:
@@ -50,7 +50,7 @@ jackperkins74:
     logo: https://g.espncdn.com/lm-static/logo-packs/ffl/BoneHeads-ToddDetwiler/BoneHeads-07a.svg
     finish: 1st
     record: 10-2
-    tx: 116
+    tx: 118
     in_progress: true
     pf: 1616.1
     pa: 1315.0
@@ -794,6 +794,10 @@ jackperkins74:
     - player: Josh Cameron
       via: add
       week: 12
+      waiver: false
+    - player: Romeo Doubs
+      via: add
+      week: 13
       waiver: false
     - player: Treylon Burks
       via: add
@@ -3232,17 +3236,17 @@ jackperkins74:
       cost: R8
       basis: Drafted R10
       ineligible: false
+    - player: Romeo Doubs
+      pos: WR
+      cost: R10
+      basis: Drafted R12
+      ineligible: false
     - player: Brandon Aiyuk
       pos: WR
       cost: R13
       basis: Undrafted
       ineligible: false
     - player: Josh Cameron
-      pos: WR
-      cost: R13
-      basis: Undrafted
-      ineligible: false
-    - player: Ted Hurst III
       pos: WR
       cost: R13
       basis: Undrafted
@@ -9600,7 +9604,7 @@ whowonthelastsuperbowl:
     playoff_apps: 4
     trades: 4
     trades_known: true
-    tx_per_year: 37.1
+    tx_per_year: 37.3
     tx_known: false
     seasons: 13
     best_finish:
@@ -9624,7 +9628,7 @@ whowonthelastsuperbowl:
     logo: http://orig09.deviantart.net/9f0a/f/2009/034/b/b/michael_vick__pokemon_trainer_by_o12t14a86.jpg
     finish: 5th
     record: 7-5
-    tx: 38
+    tx: 40
     in_progress: true
     pf: 1408.0
     pa: 1372.7
@@ -10063,6 +10067,10 @@ whowonthelastsuperbowl:
       via: add
       week: 13
       waiver: false
+    - player: Devin Singletary
+      via: add
+      week: 13
+      waiver: true
     - player: Marvin Harrison Jr.
       via: add
       week: 13
@@ -11389,6 +11397,11 @@ whowonthelastsuperbowl:
       cost: R13
       basis: Undrafted
       ineligible: false
+    - player: Devin Singletary
+      pos: RB
+      cost: R13
+      basis: Undrafted
+      ineligible: false
     - player: Sean Tucker
       pos: RB
       cost: R13
@@ -11413,11 +11426,6 @@ whowonthelastsuperbowl:
       pos: WR
       cost: R7
       basis: Drafted R9
-      ineligible: false
-    - player: Andrei Iosivas
-      pos: WR
-      cost: R13
-      basis: Undrafted
       ineligible: false
     - player: Sam LaPorta
       pos: TE
