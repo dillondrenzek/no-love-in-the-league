@@ -4,7 +4,7 @@
 
 season: 2026
 source: the-league-espn-api
-updated_at: 2026-12-05T16:41:22+00:00
+updated_at: 2026-12-06T01:20:12+00:00
 weeks_in_regular_season: 14
 
 # Lifecycle state (see design/season-state.md) — the site renders off this,
@@ -162,12 +162,12 @@ matchups:
   - { week: 12, home: theoceanpulse, away: gganoom, home_score: 69.6, away_score: 104.6, playoff: false }
   - { week: 12, home: whowonthelastsuperbowl, away: shawne2520997, home_score: 113.9, away_score: 155.5, playoff: false }
   - { week: 12, home: zachzoske, away: kevbots22, home_score: 124.4, away_score: 132.5, playoff: false }
-  - { week: 13, home: jackperkins74, away: purpsworth, home_score: 12.6, away_score: 0.0, playoff: false, final: false, home_proj: 110.58, away_proj: 103.65 }
-  - { week: 13, home: lukstein, away: shawne2520997, home_score: 2.0, away_score: 4.0, playoff: false, final: false, home_proj: 108.98, away_proj: 105.55 }
-  - { week: 13, home: schirmerj, away: alexandra, home_score: 7.5, away_score: 7.2, playoff: false, final: false, home_proj: 114.08, away_proj: 105.98 }
-  - { week: 13, home: sturmanator15, away: kevbots22, home_score: 34.3, away_score: 16.1, playoff: false, final: false, home_proj: 131.16, away_proj: 116.59 }
-  - { week: 13, home: theoceanpulse, away: gganoom, playoff: false, played: false, home_proj: 108.91, away_proj: 107.8 }
-  - { week: 13, home: zachzoske, away: whowonthelastsuperbowl, playoff: false, played: false, home_proj: 117.16, away_proj: 109.02 }
+  - { week: 13, home: jackperkins74, away: purpsworth, home_score: 12.6, away_score: 0.0, playoff: false, final: false, home_proj: 108.77, away_proj: 103.06 }
+  - { week: 13, home: lukstein, away: shawne2520997, home_score: 2.0, away_score: 4.0, playoff: false, final: false, home_proj: 99.13, away_proj: 104.75 }
+  - { week: 13, home: schirmerj, away: alexandra, home_score: 7.5, away_score: 7.2, playoff: false, final: false, home_proj: 114.09, away_proj: 105.51 }
+  - { week: 13, home: sturmanator15, away: kevbots22, home_score: 34.3, away_score: 16.1, playoff: false, final: false, home_proj: 129.98, away_proj: 116.46 }
+  - { week: 13, home: theoceanpulse, away: gganoom, playoff: false, played: false, home_proj: 108.91, away_proj: 108.06 }
+  - { week: 13, home: zachzoske, away: whowonthelastsuperbowl, playoff: false, played: false, home_proj: 116.19, away_proj: 115.06 }
   - { week: 14, home: lukstein, away: kevbots22, playoff: false, played: false }
   - { week: 14, home: purpsworth, away: shawne2520997, playoff: false, played: false }
   - { week: 14, home: schirmerj, away: theoceanpulse, playoff: false, played: false }
@@ -446,7 +446,7 @@ transactions:
   sturmanator15: { adds: 43, drops: 39, moves: 82 }
   theoceanpulse: { adds: 44, drops: 35, moves: 79 }
   whowonthelastsuperbowl: { adds: 26, drops: 12, moves: 38 }
-  zachzoske: { adds: 49, drops: 33, moves: 82 }
+  zachzoske: { adds: 51, drops: 35, moves: 86 }
 
 # Everyone rostered this season per franchise: the union of drafted players,
 # waiver/FA adds, and trade acquisitions, deduped by player and tagged with
@@ -1929,6 +1929,10 @@ rosters:
   - player: Xavier Hutchinson
     via: add
     week: 12
+    waiver: false
+  - player: Elic Ayomanor
+    via: add
+    week: 13
     waiver: false
   - player: Joe Milton III
     via: add

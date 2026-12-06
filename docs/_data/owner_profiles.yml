@@ -3290,7 +3290,7 @@ zachzoske:
     playoff_apps: 5
     trades: 23
     trades_known: true
-    tx_per_year: 110.7
+    tx_per_year: 111.1
     tx_known: false
     seasons: 13
     best_finish:
@@ -3313,7 +3313,7 @@ zachzoske:
     logo: https://www.thedrawplay.com/wp-content/uploads/2021/08/Dolphins-3.png
     finish: 2nd
     record: 9-3
-    tx: 82
+    tx: 86
     in_progress: true
     pf: 1556.1
     pa: 1285.6
@@ -4061,6 +4061,10 @@ zachzoske:
     - player: Xavier Hutchinson
       via: add
       week: 12
+      waiver: false
+    - player: Elic Ayomanor
+      via: add
+      week: 13
       waiver: false
     - player: Joe Milton III
       via: add
@@ -6245,11 +6249,6 @@ zachzoske:
       cost: R3
       basis: Drafted R5
       ineligible: false
-    - player: Joe Milton III
-      pos: QB
-      cost: R13
-      basis: Undrafted
-      ineligible: false
     - player: Sam Darnold
       pos: QB
       cost: R13
@@ -6294,6 +6293,11 @@ zachzoske:
       pos: WR
       cost: R6
       basis: Drafted R8
+      ineligible: false
+    - player: Elic Ayomanor
+      pos: WR
+      cost: R13
+      basis: Undrafted
       ineligible: false
     - player: Isaiah Likely
       pos: TE
