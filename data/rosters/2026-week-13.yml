@@ -1,6 +1,6 @@
 season: 2026
 week: 13
-captured_at: '2026-12-08T03:38:20+00:00'
+captured_at: '2026-12-08T03:53:33+00:00'
 rosters:
 - manager_id: '{1C08B299-B471-49F1-88B2-99B47149F176}'
   team_id: 1
@@ -818,7 +818,7 @@ rosters:
     pos: RB
     starter: true
     proj: 13.73
-    actual: 3.2
+    actual: 6.1
     injury: ''
     pro_team: DAL
     bye_week: 14
@@ -1130,7 +1130,7 @@ rosters:
     pos: D/ST
     starter: false
     proj: 4.74
-    actual: 11.0
+    actual: 13.0
     injury: ''
     pro_team: SEA
     bye_week: 11
@@ -1462,7 +1462,7 @@ rosters:
     pos: QB
     starter: true
     proj: 18.85
-    actual: 9.9
+    actual: 8.7
     injury: ''
     pro_team: DAL
     bye_week: 14
