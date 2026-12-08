@@ -19,8 +19,8 @@ jackperkins74:
     text: 9× Playoffs
     strong: false
   resume:
-    all_time: 98-75
-    win_pct: '.566'
+    all_time: 98-76
+    win_pct: '.563'
     titles: '2'
     sackos: 1
     playoff_apps: 9
@@ -49,11 +49,11 @@ jackperkins74:
     tag: null
     logo: https://g.espncdn.com/lm-static/logo-packs/ffl/BoneHeads-ToddDetwiler/BoneHeads-07a.svg
     finish: 1st
-    record: 10-2
+    record: 10-3
     tx: 118
     in_progress: true
-    pf: 1616.1
-    pa: 1315.0
+    pf: 1698.3
+    pa: 1411.3
   - year: 2025
     team: Pukkake
     tag: shiva
@@ -280,11 +280,11 @@ jackperkins74:
     avg_pa: 105.3
   - opp_id: purpsworth
     opp_short: Trevor
-    record: 7-7
-    win_pct: '.500'
-    win_color: '#f9b64d'
-    avg_pf: 105.8
-    avg_pa: 103.7
+    record: 7-8
+    win_pct: '.467'
+    win_color: '#f9ba57'
+    avg_pf: 104.2
+    avg_pa: 103.2
   - opp_id: sturmanator15
     opp_short: Wade
     record: 8-6
@@ -3184,7 +3184,7 @@ jackperkins74:
       round: 16
   current_roster:
     year: 2026
-    week: 13
+    week: 14
     players:
     - player: Trevor Lawrence
       pos: QB
@@ -3287,8 +3287,8 @@ zachzoske:
     text: 5× Playoffs
     strong: false
   resume:
-    all_time: 89-83-1
-    win_pct: '.517'
+    all_time: 89-84-1
+    win_pct: '.514'
     titles: '1'
     sackos: 2
     playoff_apps: 5
@@ -3316,11 +3316,11 @@ zachzoske:
     tag: null
     logo: https://www.thedrawplay.com/wp-content/uploads/2021/08/Dolphins-3.png
     finish: 2nd
-    record: 9-3
+    record: 9-4
     tx: 86
     in_progress: true
-    pf: 1556.1
-    pa: 1285.6
+    pf: 1630.3
+    pa: 1392.6
   - year: 2025
     team: Big Brown Dak Makes em Waddle
     tag: null
@@ -3533,11 +3533,11 @@ zachzoske:
     avg_pa: 93.9
   - opp_id: whowonthelastsuperbowl
     opp_short: Nate
-    record: 12-8
-    win_pct: '.600'
-    win_color: '#f7a749'
-    avg_pf: 110.1
-    avg_pa: 103.6
+    record: 12-9
+    win_pct: '.571'
+    win_color: '#f7ab4a'
+    avg_pf: 108.4
+    avg_pa: 103.8
   - opp_id: master-otis
     opp_short: Odie
     record: 1-2
@@ -6246,7 +6246,7 @@ zachzoske:
       round: 16
   current_roster:
     year: 2026
-    week: 13
+    week: 14
     players:
     - player: Joe Burrow
       pos: QB
@@ -6340,8 +6340,8 @@ sturmanator15:
     text: 8× Playoffs
     strong: false
   resume:
-    all_time: 102-70-1
-    win_pct: '.592'
+    all_time: 102-71-1
+    win_pct: '.589'
     titles: ½
     sackos: 0
     playoff_apps: 8
@@ -6369,11 +6369,11 @@ sturmanator15:
     tag: null
     logo: https://g.espncdn.com/lm-static/logo-packs/core/DIS_Avengers_EndGame/DIS_Avengers_EndGame_Thanos.svg
     finish: 3rd
-    record: 8-4
+    record: 8-5
     tx: 82
     in_progress: true
-    pf: 1600.0
-    pa: 1455.9
+    pf: 1708.0
+    pa: 1567.8
   - year: 2025
     team: Dont spit just swallow
     tag: null
@@ -6565,11 +6565,11 @@ sturmanator15:
     avg_pa: 100.5
   - opp_id: kevbots22
     opp_short: Kevin
-    record: 19-4-1
-    win_pct: '.812'
-    win_color: '#f28742'
-    avg_pf: 99.7
-    avg_pa: 87.4
+    record: 19-5-1
+    win_pct: '.780'
+    win_color: '#f38c43'
+    avg_pf: 100.0
+    avg_pa: 88.4
   - opp_id: lukstein
     opp_short: Luke
     record: 7-11
@@ -8912,7 +8912,7 @@ sturmanator15:
       round: 16
   current_roster:
     year: 2026
-    week: 13
+    week: 14
     players:
     - player: Caleb Williams
       pos: QB
@@ -8998,8 +8998,8 @@ gganoom:
     text: 1× Playoffs
     strong: false
   resume:
-    all_time: 23-17
-    win_pct: '.575'
+    all_time: 24-17
+    win_pct: '.585'
     titles: '0'
     sackos: 0
     playoff_apps: 1
@@ -9029,11 +9029,11 @@ gganoom:
     tag: null
     logo: https://g.espncdn.com/lm-static/logo-packs/ffl/SmackTalk-LeoEspinosa/u_mad_bro-09.svg
     finish: 4th
-    record: 7-5
+    record: 8-5
     tx: 24
     in_progress: true
-    pf: 1446.5
-    pa: 1199.0
+    pf: 1578.6
+    pa: 1322.5
   - year: 2025
     team: One Big Beautiful Dill
     tag: null
@@ -9059,11 +9059,11 @@ gganoom:
   h2h:
   - opp_id: theoceanpulse
     opp_short: Dillon
-    record: 3-1
-    win_pct: '.750'
-    win_color: '#f49044'
-    avg_pf: 112.9
-    avg_pa: 94.1
+    record: 4-1
+    win_pct: '.800'
+    win_color: '#f28942'
+    avg_pf: 116.7
+    avg_pa: 100.0
   - opp_id: henpen28
     opp_short: Henry
     record: 1-1
@@ -9503,7 +9503,7 @@ gganoom:
       waiver: true
   current_roster:
     year: 2026
-    week: 13
+    week: 14
     players:
     - player: Brock Purdy
       pos: QB
@@ -9597,8 +9597,8 @@ whowonthelastsuperbowl:
     text: 4× Playoffs
     strong: false
   resume:
-    all_time: 69-104
-    win_pct: '.399'
+    all_time: 70-104
+    win_pct: '.402'
     titles: '0'
     sackos: 2
     playoff_apps: 4
@@ -9627,11 +9627,11 @@ whowonthelastsuperbowl:
     tag: null
     logo: http://orig09.deviantart.net/9f0a/f/2009/034/b/b/michael_vick__pokemon_trainer_by_o12t14a86.jpg
     finish: 5th
-    record: 7-5
+    record: 8-5
     tx: 40
     in_progress: true
-    pf: 1408.0
-    pa: 1372.7
+    pf: 1515.0
+    pa: 1446.9
   - year: 2025
     team: Trick or Trick It’s Mike Vick
     tag: null
@@ -9872,11 +9872,11 @@ whowonthelastsuperbowl:
     avg_pa: 104.8
   - opp_id: zachzoske
     opp_short: Zach
-    record: 8-12
-    win_pct: '.400'
-    win_color: '#fac26a'
-    avg_pf: 103.6
-    avg_pa: 110.1
+    record: 9-12
+    win_pct: '.429'
+    win_color: '#fabf62'
+    avg_pf: 103.8
+    avg_pa: 108.4
   trades:
   - year: 2025
     week: 11
@@ -11365,7 +11365,7 @@ whowonthelastsuperbowl:
       round: 16
   current_roster:
     year: 2026
-    week: 13
+    week: 14
     players:
     - player: Drake Maye
       pos: QB
@@ -11462,8 +11462,8 @@ purpsworth:
     text: 4× Playoffs
     strong: false
   resume:
-    all_time: 50-58
-    win_pct: '.463'
+    all_time: 51-58
+    win_pct: '.468'
     titles: '0'
     sackos: 0
     playoff_apps: 4
@@ -11492,11 +11492,11 @@ purpsworth:
     tag: null
     logo: https://i.pinimg.com/564x/0b/e6/03/0be603a7f804d6d4b34b6f09510859ce.jpg
     finish: 6th
-    record: 6-6
+    record: 7-6
     tx: 27
     in_progress: true
-    pf: 1272.8
-    pa: 1294.2
+    pf: 1369.1
+    pa: 1376.4
   - year: 2025
     team: I am dead inside
     tag: null
@@ -11605,11 +11605,11 @@ purpsworth:
     avg_pa: 99.9
   - opp_id: jackperkins74
     opp_short: Jack
-    record: 7-7
-    win_pct: '.500'
-    win_color: '#f9b64d'
-    avg_pf: 103.7
-    avg_pa: 105.8
+    record: 8-7
+    win_pct: '.533'
+    win_color: '#f8b14c'
+    avg_pf: 103.2
+    avg_pa: 104.2
   - opp_id: schirmerj
     opp_short: Jono
     record: 4-7
@@ -12984,7 +12984,7 @@ purpsworth:
       waiver: false
   current_roster:
     year: 2026
-    week: 13
+    week: 14
     players:
     - player: Jayden Daniels
       pos: QB
@@ -13066,6 +13066,1570 @@ purpsworth:
       cost: R11
       basis: Drafted R13
       ineligible: false
+kevbots22:
+  name: Kevin
+  nickname: ''
+  logo: http://news.images.itv.com/image/file/662476/stream_img.jpg
+  honors:
+  - emoji: 🥈
+    text: 1× Runner-Up
+    strong: false
+  - emoji: 🥉
+    text: 1× Third
+    strong: false
+  - emoji: ''
+    text: 5× Playoffs
+    strong: false
+  resume:
+    all_time: 70-102-2
+    win_pct: '.408'
+    titles: '0'
+    sackos: 0
+    playoff_apps: 5
+    trades: 0
+    trades_known: true
+    tx_per_year: 31.4
+    tx_known: false
+    seasons: 13
+    best_finish:
+      type: place
+      ordinal: 2nd
+      years:
+      - 2025
+    avg_finish: 7.0
+    high_game:
+      score: 184.9
+      year: 2024
+      opp: Shawnee
+    low_game:
+      score: 53.1
+      year: 2021
+      opp: Wade
+  seasons:
+  - year: 2026
+    team: Remember the Nice Guys, ChatGPT
+    tag: null
+    logo: http://news.images.itv.com/image/file/662476/stream_img.jpg
+    finish: 7th
+    record: 6-6-1
+    tx: 18
+    in_progress: true
+    pf: 1487.8
+    pa: 1592.3
+  - year: 2025
+    team: Keeping up with the McCalferies
+    tag: null
+    logo: http://news.images.itv.com/image/file/662476/stream_img.jpg
+    finish: 2nd
+    record: 10-4
+    tx: 29
+    in_progress: false
+    pf: 1626.2
+    pa: 1504.3
+    pf_color: '#ee6b3b'
+  - year: 2024
+    team: Tom Bradys Only Fans
+    tag: null
+    logo: http://news.images.itv.com/image/file/662476/stream_img.jpg
+    finish: 11th
+    record: 2-12
+    tx: 42
+    in_progress: false
+    pf: 1428.1
+    pa: 1667.3
+    pf_color: '#f7a549'
+  - year: 2023
+    team: Tom Bradys Only Fans
+    tag: null
+    logo: http://news.images.itv.com/image/file/662476/stream_img.jpg
+    finish: 8th
+    record: 4-10
+    tx: 21
+    in_progress: false
+    pf: 1507.9
+    pa: 1608.6
+    pf_color: '#f38e43'
+  - year: 2022
+    team: Naggar's In Paris
+    tag: null
+    logo: http://news.images.itv.com/image/file/662476/stream_img.jpg
+    finish: 9th
+    record: 2-12
+    tx: 24
+    in_progress: false
+    pf: 1222.3
+    pa: 1398.7
+    pf_color: '#fbd9a2'
+  - year: 2021
+    team: Fantasy Judas
+    tag: null
+    logo: http://news.images.itv.com/image/file/662476/stream_img.jpg
+    finish: 4th
+    record: 7-6-1
+    tx: 41
+    in_progress: false
+    pf: 1334.7
+    pa: 1395.1
+    pf_color: '#fabf62'
+  - year: 2020
+    team: Fantasy Judas
+    tag: null
+    logo: http://news.images.itv.com/image/file/662476/stream_img.jpg
+    finish: 4th
+    record: 8-5
+    tx: 34
+    in_progress: false
+    pf: 1357.0
+    pa: 1148.6
+    pf_color: '#f9b955'
+  - year: 2019
+    team: The Antonio ClownExperience
+    tag: null
+    logo: http://news.images.itv.com/image/file/662476/stream_img.jpg
+    finish: 11th
+    record: 4-9
+    tx: 44
+    in_progress: false
+    pf: 1181.7
+    pa: 1411.7
+    pf_color: '#fce3ba'
+  - year: 2018
+    team: Team Kevin with a K
+    tag: null
+    logo: http://news.images.itv.com/image/file/662476/stream_img.jpg
+    finish: 9th
+    record: 4-9
+    tx: 30
+    in_progress: false
+    pf: 1210.9
+    pa: 1446.7
+    pf_color: '#fbdca9'
+  - year: 2017
+    team: Russian Roiders
+    tag: null
+    logo: http://news.images.itv.com/image/file/662476/stream_img.jpg
+    finish: 6th
+    record: 7-6
+    tx: null
+    in_progress: false
+    pf: 1228.6
+    pa: 1187.0
+    pf_color: '#fbd89f'
+  - year: 2016
+    team: Russian Roiders
+    tag: null
+    logo: http://news.images.itv.com/image/file/662476/stream_img.jpg
+    finish: 9th
+    record: 4-9
+    tx: null
+    in_progress: false
+    pf: 1177.7
+    pa: 1353.8
+    pf_color: '#fce4bc'
+  - year: 2015
+    team: MasterDeflater And_Commander
+    tag: null
+    logo: http://g.espncdn.com/s/ffllm/logos/StarWarsTheForceAwakens-ToddDetwiler/ESPN_Star_Wars_01a.svg
+    finish: 8th
+    record: 5-8
+    tx: null
+    in_progress: false
+    pf: 1115.0
+    pa: 1259.0
+    pf_color: '#fdf3e0'
+  - year: 2014
+    team: Luck her right in the Pussy
+    tag: null
+    logo: http://i.imgur.com/R9cyExM.jpg
+    finish: 3rd
+    record: 7-6
+    tx: null
+    in_progress: false
+    pf: 1369.3
+    pa: 1168.4
+    pf_color: '#f9b64e'
+  h2h:
+  - opp_id: ajstewart04
+    opp_short: Anthony
+    record: 3-0
+    win_pct: '1.000'
+    win_color: '#ee6b3b'
+    avg_pf: 112.6
+    avg_pa: 74.3
+  - opp_id: thebragers
+    opp_short: Brady
+    record: 1-3
+    win_pct: '.250'
+    win_color: '#fbd496'
+    avg_pf: 96.4
+    avg_pa: 95.7
+  - opp_id: theoceanpulse
+    opp_short: Dillon
+    record: 3-8-1
+    win_pct: '.292'
+    win_color: '#fbcf8a'
+    avg_pf: 100.0
+    avg_pa: 113.5
+  - opp_id: unclebadtouch38
+    opp_short: Fletcher
+    record: 6-3
+    win_pct: '.667'
+    win_color: '#f59d47'
+    avg_pf: 102.1
+    avg_pa: 84.2
+  - opp_id: gganoom
+    opp_short: Grant
+    record: 2-1
+    win_pct: '.667'
+    win_color: '#f59d47'
+    avg_pf: 120.9
+    avg_pa: 109.0
+  - opp_id: henpen28
+    opp_short: Henry
+    record: 11-12
+    win_pct: '.478'
+    win_color: '#f9b953'
+    avg_pf: 97.3
+    avg_pa: 99.8
+  - opp_id: jackperkins74
+    opp_short: Jack
+    record: 3-18
+    win_pct: '.143'
+    win_color: '#fce2b6'
+    avg_pf: 94.3
+    avg_pa: 116.1
+  - opp_id: schirmerj
+    opp_short: Jono
+    record: 13-5
+    win_pct: '.722'
+    win_color: '#f49545'
+    avg_pf: 108.2
+    avg_pa: 96.2
+  - opp_id: alexandra
+    opp_short: Lexi
+    record: 1-0
+    win_pct: '1.000'
+    win_color: '#ee6b3b'
+    avg_pf: 106.8
+    avg_pa: 95.3
+  - opp_id: lukstein
+    opp_short: Luke
+    record: 12-5
+    win_pct: '.706'
+    win_color: '#f49746'
+    avg_pf: 108.4
+    avg_pa: 95.7
+  - opp_id: whowonthelastsuperbowl
+    opp_short: Nate
+    record: 9-8
+    win_pct: '.529'
+    win_color: '#f8b24c'
+    avg_pf: 100.0
+    avg_pa: 100.3
+  - opp_id: master-otis
+    opp_short: Odie
+    record: 2-5
+    win_pct: '.286'
+    win_color: '#fbd08c'
+    avg_pf: 89.2
+    avg_pa: 108.0
+  - opp_id: shawne2520997
+    opp_short: Shawnee
+    record: 6-14
+    win_pct: '.300'
+    win_color: '#fbce88'
+    avg_pf: 100.9
+    avg_pa: 106.0
+  - opp_id: purpsworth
+    opp_short: Trevor
+    record: 4-8
+    win_pct: '.333'
+    win_color: '#faca7e'
+    avg_pf: 97.0
+    avg_pa: 115.9
+  - opp_id: sturmanator15
+    opp_short: Wade
+    record: 5-19-1
+    win_pct: '.220'
+    win_color: '#fbd89f'
+    avg_pf: 88.4
+    avg_pa: 100.0
+  - opp_id: zachzoske
+    opp_short: Zach
+    record: 8-9
+    win_pct: '.471'
+    win_color: '#f9ba56'
+    avg_pf: 100.5
+    avg_pa: 109.0
+  trades: []
+  trades_known: true
+  keepers:
+  - year: 2026
+    round: 5
+    player: Chris Olave
+  - year: 2025
+    round: 4
+    player: Joe Burrow
+  - year: 2023
+    round: 8
+    player: Joe Burrow
+  rosters:
+  - year: 2026
+    players:
+    - player: Chase Brown
+      via: draft
+      round: 1
+    - player: Justin Jefferson
+      via: draft
+      round: 2
+    - player: Josh Jacobs
+      via: draft
+      round: 3
+    - player: Tetairoa McMillan
+      via: draft
+      round: 4
+    - player: Chris Olave
+      via: draft
+      round: 5
+    - player: Rhamondre Stevenson
+      via: draft
+      round: 6
+    - player: Jaxson Dart
+      via: draft
+      round: 7
+    - player: Travis Kelce
+      via: draft
+      round: 8
+    - player: Chuba Hubbard
+      via: draft
+      round: 9
+    - player: Brian Thomas Jr.
+      via: draft
+      round: 10
+    - player: Jayden Reed
+      via: draft
+      round: 11
+    - player: Isiah Pacheco
+      via: draft
+      round: 12
+    - player: Cameron Dicker
+      via: draft
+      round: 13
+    - player: Matthew Stafford
+      via: draft
+      round: 14
+    - player: Patriots D/ST
+      via: draft
+      round: 15
+    - player: Samaje Perine
+      via: add
+      week: 1
+      waiver: false
+    - player: Justin Herbert
+      via: add
+      week: 3
+      waiver: true
+    - player: Tre Tucker
+      via: add
+      week: 3
+      waiver: true
+    - player: T.J. Hockenson
+      via: add
+      week: 5
+      waiver: true
+    - player: Khalil Shakir
+      via: add
+      week: 6
+      waiver: true
+    - player: Harrison Butker
+      via: add
+      week: 7
+      waiver: true
+    - player: Tyler Bass
+      via: add
+      week: 8
+      waiver: true
+    - player: Bryce Young
+      via: add
+      week: 11
+      waiver: true
+    - player: Chargers D/ST
+      via: add
+      week: 11
+      waiver: false
+    - player: Commanders D/ST
+      via: add
+      week: 12
+      waiver: false
+  - year: 2025
+    players:
+    - player: Christian McCaffrey
+      via: draft
+      round: 1
+    - player: Tyreek Hill
+      via: draft
+      round: 2
+    - player: Alvin Kamara
+      via: draft
+      round: 3
+    - player: Joe Burrow
+      via: draft
+      round: 4
+    - player: Zay Flowers
+      via: draft
+      round: 5
+    - player: Rashee Rice
+      via: draft
+      round: 6
+    - player: Chris Olave
+      via: draft
+      round: 7
+    - player: J.K. Dobbins
+      via: draft
+      round: 8
+    - player: Tucker Kraft
+      via: draft
+      round: 9
+    - player: Chris Godwin Jr.
+      via: draft
+      round: 10
+    - player: Rashid Shaheed
+      via: draft
+      round: 11
+    - player: J.J. McCarthy
+      via: draft
+      round: 12
+    - player: Jake Ferguson
+      via: draft
+      round: 13
+    - player: Seahawks D/ST
+      via: draft
+      round: 14
+    - player: Cairo Santos
+      via: draft
+      round: 15
+    - player: JuJu Smith-Schuster
+      via: add
+      week: 2
+      waiver: false
+    - player: Jared Goff
+      via: add
+      week: 3
+      waiver: true
+    - player: Nick Folk
+      via: add
+      week: 5
+      waiver: true
+    - player: Sterling Shepard
+      via: add
+      week: 6
+      waiver: false
+    - player: 49ers D/ST
+      via: add
+      week: 8
+      waiver: false
+    - player: Carson Wentz
+      via: add
+      week: 8
+      waiver: false
+    - player: Luke Musgrave
+      via: add
+      week: 10
+      waiver: false
+    - player: Sean Tucker
+      via: add
+      week: 11
+      waiver: true
+    - player: Tyler Badie
+      via: add
+      week: 11
+      waiver: false
+    - player: Devin Neal
+      via: add
+      week: 13
+      waiver: true
+    - player: Chimere Dike
+      via: add
+      week: 14
+      waiver: false
+    - player: Nick Chubb
+      via: add
+      week: 14
+      waiver: true
+    - player: Rachaad White
+      via: add
+      week: 14
+      waiver: false
+    - player: Audric Estime
+      via: add
+      week: 16
+      waiver: false
+  - year: 2024
+    players:
+    - player: Christian McCaffrey
+      via: draft
+      round: 1
+    - player: Michael Pittman Jr.
+      via: draft
+      round: 2
+    - player: Malik Nabers
+      via: draft
+      round: 3
+    - player: Tee Higgins
+      via: draft
+      round: 4
+    - player: George Pickens
+      via: draft
+      round: 5
+    - player: Joe Burrow
+      via: draft
+      round: 6
+    - player: Brian Robinson Jr.
+      via: draft
+      round: 7
+    - player: Dallas Goedert
+      via: draft
+      round: 8
+    - player: Jordan Addison
+      via: draft
+      round: 9
+    - player: Mike Williams
+      via: draft
+      round: 10
+    - player: Tyler Lockett
+      via: draft
+      round: 11
+    - player: Justin Herbert
+      via: draft
+      round: 12
+    - player: Kirk Cousins
+      via: draft
+      round: 13
+    - player: Saints D/ST
+      via: draft
+      round: 14
+    - player: Greg Zuerlein
+      via: draft
+      round: 15
+    - player: Allen Lazard
+      via: add
+      week: 2
+      waiver: true
+    - player: Miles Sanders
+      via: add
+      week: 2
+      waiver: false
+    - player: Carson Steele
+      via: add
+      week: 3
+      waiver: true
+    - player: Colby Parkinson
+      via: add
+      week: 5
+      waiver: false
+    - player: Jaleel McLaughlin
+      via: add
+      week: 6
+      waiver: false
+    - player: Jeremy McNichols
+      via: add
+      week: 6
+      waiver: false
+    - player: Grant Calcaterra
+      via: add
+      week: 7
+      waiver: false
+    - player: Trey Sermon
+      via: add
+      week: 7
+      waiver: true
+    - player: D'Ernest Johnson
+      via: add
+      week: 8
+      waiver: false
+    - player: Trayveon Williams
+      via: add
+      week: 9
+      waiver: false
+    - player: Alec Pierce
+      via: add
+      week: 10
+      waiver: false
+    - player: Cameron Dicker
+      via: add
+      week: 10
+      waiver: true
+    - player: Roschon Johnson
+      via: add
+      week: 10
+      waiver: true
+    - player: Zach Ertz
+      via: add
+      week: 10
+      waiver: true
+    - player: 49ers D/ST
+      via: add
+      week: 12
+      waiver: false
+    - player: Isaiah Davis
+      via: add
+      week: 14
+      waiver: false
+    - player: Jamaal Williams
+      via: add
+      week: 14
+      waiver: false
+    - player: Mike Gesicki
+      via: add
+      week: 14
+      waiver: true
+    - player: Sincere McCormick
+      via: add
+      week: 14
+      waiver: false
+    - player: Calvin Austin III
+      via: add
+      week: 16
+      waiver: false
+    - player: Patrick Taylor Jr.
+      via: add
+      week: 16
+      waiver: true
+    - player: Antonio Gibson
+      via: add
+      week: 17
+      waiver: false
+  - year: 2023
+    players:
+    - player: Christian McCaffrey
+      via: draft
+      round: 1
+    - player: Tee Higgins
+      via: draft
+      round: 2
+    - player: Travis Etienne Jr.
+      via: draft
+      round: 3
+    - player: Tyler Lockett
+      via: draft
+      round: 4
+    - player: T.J. Hockenson
+      via: draft
+      round: 5
+    - player: Jerry Jeudy
+      via: draft
+      round: 6
+    - player: Brandin Cooks
+      via: draft
+      round: 7
+    - player: Joe Burrow
+      via: draft
+      round: 8
+    - player: Elijah Mitchell
+      via: draft
+      round: 9
+    - player: Bills D/ST
+      via: draft
+      round: 10
+    - player: Tyler Allgeier
+      via: draft
+      round: 11
+    - player: Zach Ertz
+      via: draft
+      round: 12
+    - player: Daniel Carlson
+      via: draft
+      round: 13
+    - player: Allen Lazard
+      via: draft
+      round: 14
+    - player: Parris Campbell
+      via: draft
+      round: 15
+    - player: Calvin Austin III
+      via: add
+      week: 5
+      waiver: false
+    - player: K.J. Osborn
+      via: add
+      week: 6
+      waiver: true
+    - player: Baker Mayfield
+      via: add
+      week: 7
+      waiver: false
+    - player: Craig Reynolds
+      via: add
+      week: 8
+      waiver: true
+    - player: Rico Dowdle
+      via: add
+      week: 9
+      waiver: true
+    - player: Drake London
+      via: add
+      week: 10
+      waiver: true
+    - player: Elijah Moore
+      via: add
+      week: 11
+      waiver: false
+    - player: Buccaneers D/ST
+      via: add
+      week: 13
+      waiver: false
+    - player: Chase McLaughlin
+      via: add
+      week: 13
+      waiver: false
+    - player: Chigoziem Okonkwo
+      via: add
+      week: 13
+      waiver: false
+  - year: 2022
+    players:
+    - player: Derrick Henry
+      via: draft
+      round: 1
+    - player: Cam Akers
+      via: draft
+      round: 2
+    - player: Mike Evans
+      via: draft
+      round: 3
+    - player: Gabe Davis
+      via: draft
+      round: 4
+    - player: Elijah Mitchell
+      via: draft
+      round: 5
+    - player: Dalton Schultz
+      via: draft
+      round: 6
+    - player: Tom Brady
+      via: draft
+      round: 7
+    - player: Hunter Renfrow
+      via: draft
+      round: 8
+    - player: Drake London
+      via: draft
+      round: 9
+    - player: Joe Burrow
+      via: draft
+      round: 10
+    - player: Bobby Wagner
+      via: draft
+      round: 11
+    - player: Irv Smith Jr.
+      via: draft
+      round: 12
+    - player: Jamaal Williams
+      via: draft
+      round: 13
+    - player: Chargers D/ST
+      via: draft
+      round: 14
+    - player: Matt Prater
+      via: draft
+      round: 15
+    - player: Cade York
+      via: add
+      week: 5
+      waiver: false
+    - player: Tyler Allgeier
+      via: add
+      week: 5
+      waiver: true
+    - player: Mark Ingram II
+      via: add
+      week: 6
+      waiver: false
+    - player: Brandon Jones
+      via: add
+      week: 7
+      waiver: false
+    - player: Darnell Mooney
+      via: add
+      week: 7
+      waiver: false
+    - player: T.J. Edwards
+      via: add
+      week: 8
+      waiver: false
+    - player: Vikings D/ST
+      via: add
+      week: 8
+      waiver: false
+    - player: Hayden Hurst
+      via: add
+      week: 9
+      waiver: false
+    - player: Riley Patterson
+      via: add
+      week: 9
+      waiver: false
+    - player: Graham Gano
+      via: add
+      week: 11
+      waiver: true
+    - player: Chris Naggar
+      via: add
+      week: 17
+      waiver: false
+  - year: 2021
+    players:
+    - player: Austin Ekeler
+      via: draft
+      round: 1
+    - player: Tyreek Hill
+      via: draft
+      round: 2
+    - player: Robert Woods
+      via: draft
+      round: 3
+    - player: D'Andre Swift
+      via: draft
+      round: 4
+    - player: Lamar Jackson
+      via: draft
+      round: 5
+    - player: Logan Thomas
+      via: draft
+      round: 6
+    - player: Melvin Gordon III
+      via: draft
+      round: 7
+    - player: JuJu Smith-Schuster
+      via: draft
+      round: 8
+    - player: Zack Moss
+      via: draft
+      round: 9
+    - player: Steelers D/ST
+      via: draft
+      round: 10
+    - player: Jason Myers
+      via: draft
+      round: 11
+    - player: DeVante Parker
+      via: draft
+      round: 12
+    - player: Danielle Hunter
+      via: draft
+      round: 13
+    - player: Jayon Brown
+      via: draft
+      round: 14
+    - player: Devin Singletary
+      via: add
+      week: 2
+      waiver: true
+    - player: Tyler Conklin
+      via: add
+      week: 5
+      waiver: false
+    - player: Devontae Booker
+      via: add
+      week: 6
+      waiver: true
+    - player: Hunter Henry
+      via: add
+      week: 6
+      waiver: false
+    - player: Bengals D/ST
+      via: add
+      week: 7
+      waiver: false
+    - player: Haason Reddick
+      via: add
+      week: 7
+      waiver: false
+    - player: Kirk Cousins
+      via: add
+      week: 8
+      waiver: false
+    - player: Greg Joseph
+      via: add
+      week: 9
+      waiver: false
+    - player: Corey Davis
+      via: add
+      week: 10
+      waiver: true
+    - player: Saints D/ST
+      via: add
+      week: 10
+      waiver: false
+    - player: Kenny Golladay
+      via: add
+      week: 12
+      waiver: false
+    - player: Marquez Valdes-Scantling
+      via: add
+      week: 12
+      waiver: false
+    - player: Cole Beasley
+      via: add
+      week: 13
+      waiver: false
+    - player: Mike Boone
+      via: add
+      week: 13
+      waiver: false
+    - player: Minkah Fitzpatrick
+      via: add
+      week: 13
+      waiver: false
+    - player: Rex Burkhead
+      via: add
+      week: 13
+      waiver: true
+    - player: Dalton Schultz
+      via: add
+      week: 14
+      waiver: false
+    - player: Antonio Brown
+      via: add
+      week: 16
+      waiver: true
+    - player: Jarvis Landry
+      via: add
+      week: 16
+      waiver: false
+    - player: Ronald Jones II
+      via: add
+      week: 16
+      waiver: true
+    - player: Tyler Huntley
+      via: add
+      week: 17
+      waiver: false
+  - year: 2020
+    players:
+    - player: Clyde Edwards-Helaire
+      via: draft
+      round: 1
+    - player: Chris Carson
+      via: draft
+      round: 2
+    - player: Adam Thielen
+      via: draft
+      round: 3
+    - player: Allen Robinson II
+      via: draft
+      round: 4
+    - player: Deshaun Watson
+      via: draft
+      round: 5
+    - player: Mark Ingram II
+      via: draft
+      round: 6
+    - player: Evan Engram
+      via: draft
+      round: 7
+    - player: Marvin Jones Jr.
+      via: draft
+      round: 8
+    - player: Sony Michel
+      via: draft
+      round: 9
+    - player: James White
+      via: draft
+      round: 10
+    - player: Danielle Hunter
+      via: draft
+      round: 11
+    - player: Ravens D/ST
+      via: draft
+      round: 12
+    - player: Sammy Watkins
+      via: draft
+      round: 13
+    - player: Zane Gonzalez
+      via: draft
+      round: 14
+    - player: Jabrill Peppers
+      via: add
+      week: 1
+      waiver: false
+    - player: Mike Davis
+      via: add
+      week: 3
+      waiver: true
+    - player: Blake Martinez
+      via: add
+      week: 4
+      waiver: false
+    - player: Jared Cook
+      via: add
+      week: 5
+      waiver: false
+    - player: T.J. Hockenson
+      via: add
+      week: 5
+      waiver: true
+    - player: Frank Gore
+      via: add
+      week: 6
+      waiver: false
+    - player: 49ers D/ST
+      via: add
+      week: 7
+      waiver: false
+    - player: Boston Scott
+      via: add
+      week: 7
+      waiver: true
+    - player: Daniel Carlson
+      via: add
+      week: 8
+      waiver: false
+    - player: Derek Carr
+      via: add
+      week: 8
+      waiver: true
+    - player: Curtis Samuel
+      via: add
+      week: 9
+      waiver: true
+    - player: Dexter Williams
+      via: add
+      week: 9
+      waiver: true
+    - player: Wayne Gallman
+      via: add
+      week: 9
+      waiver: false
+    - player: Sterling Shepard
+      via: add
+      week: 10
+      waiver: false
+    - player: Tevin Coleman
+      via: add
+      week: 10
+      waiver: true
+    - player: Josh Reynolds
+      via: add
+      week: 11
+      waiver: false
+    - player: Zach Cunningham
+      via: add
+      week: 11
+      waiver: false
+    - player: Joey Slye
+      via: add
+      week: 14
+      waiver: false
+  - year: 2019
+    players:
+    - player: Saquon Barkley
+      via: draft
+      round: 1
+    - player: Devonta Freeman
+      via: draft
+      round: 2
+    - player: Antonio Brown
+      via: draft
+      round: 3
+    - player: Cooper Kupp
+      via: draft
+      round: 4
+    - player: Tyler Lockett
+      via: draft
+      round: 5
+    - player: Hunter Henry
+      via: draft
+      round: 6
+    - player: Rashaad Penny
+      via: draft
+      round: 7
+    - player: Russell Wilson
+      via: draft
+      round: 8
+    - player: Will Fuller V
+      via: draft
+      round: 9
+    - player: Bears D/ST
+      via: draft
+      round: 10
+    - player: Justin Tucker
+      via: draft
+      round: 11
+    - player: Kwon Alexander
+      via: draft
+      round: 12
+    - player: Tom Brady
+      via: draft
+      round: 13
+    - player: John Johnson III
+      via: draft
+      round: 14
+    - player: Tyrell Williams
+      via: add
+      week: 1
+      waiver: true
+    - player: Adrian Peterson
+      via: add
+      week: 2
+      waiver: true
+    - player: Jimmy Graham
+      via: add
+      week: 2
+      waiver: false
+    - player: Jared Cook
+      via: add
+      week: 3
+      waiver: false
+    - player: Chris Thompson
+      via: add
+      week: 4
+      waiver: true
+    - player: Chiefs D/ST
+      via: add
+      week: 6
+      waiver: false
+    - player: Jonathan Hilliman
+      via: add
+      week: 6
+      waiver: false
+    - player: Jaylon Smith
+      via: add
+      week: 7
+      waiver: false
+    - player: Kyle Rudolph
+      via: add
+      week: 7
+      waiver: false
+    - player: Joe Schobert
+      via: add
+      week: 8
+      waiver: false
+    - player: Joey Slye
+      via: add
+      week: 8
+      waiver: false
+    - player: Mark Walton
+      via: add
+      week: 8
+      waiver: false
+    - player: Curtis Samuel
+      via: add
+      week: 9
+      waiver: true
+    - player: Randall Cobb
+      via: add
+      week: 9
+      waiver: true
+    - player: DeVante Parker
+      via: add
+      week: 10
+      waiver: true
+    - player: J.D. McKissic
+      via: add
+      week: 11
+      waiver: true
+    - player: Gerald Everett
+      via: add
+      week: 12
+      waiver: false
+    - player: Kaden Smith
+      via: add
+      week: 13
+      waiver: false
+    - player: Terry McLaurin
+      via: add
+      week: 13
+      waiver: false
+    - player: Greg Olsen
+      via: add
+      week: 15
+      waiver: false
+  - year: 2018
+    players:
+    - player: DeAndre Hopkins
+      via: draft
+      round: 1
+    - player: Devonta Freeman
+      via: draft
+      round: 2
+    - player: Stefon Diggs
+      via: draft
+      round: 3
+    - player: Jay Ajayi
+      via: draft
+      round: 4
+    - player: Alfred Morris
+      via: draft
+      round: 5
+    - player: Cam Newton
+      via: draft
+      round: 6
+    - player: Jordan Reed
+      via: draft
+      round: 7
+    - player: Pierre Garcon
+      via: draft
+      round: 8
+    - player: Jamaal Williams
+      via: draft
+      round: 9
+    - player: Sony Michel
+      via: draft
+      round: 10
+    - player: Allen Hurns
+      via: draft
+      round: 11
+    - player: Patriots D/ST
+      via: draft
+      round: 12
+    - player: Matt Prater
+      via: draft
+      round: 13
+    - player: Keanu Neal
+      via: draft
+      round: 14
+    - player: Harrison Smith
+      via: add
+      week: 2
+      waiver: true
+    - player: Jared Cook
+      via: add
+      week: 2
+      waiver: true
+    - player: Javorius Allen
+      via: add
+      week: 3
+      waiver: true
+    - player: Matt Ryan
+      via: add
+      week: 4
+      waiver: true
+    - player: Brett Maher
+      via: add
+      week: 6
+      waiver: false
+    - player: Corey Clement
+      via: add
+      week: 6
+      waiver: true
+    - player: Sterling Shepard
+      via: add
+      week: 7
+      waiver: true
+    - player: Graham Gano
+      via: add
+      week: 8
+      waiver: false
+    - player: Frank Gore
+      via: add
+      week: 9
+      waiver: false
+    - player: Laquon Treadwell
+      via: add
+      week: 9
+      waiver: false
+    - player: Aaron Donald
+      via: add
+      week: 10
+      waiver: false
+    - player: Allen Robinson
+      via: add
+      week: 10
+      waiver: false
+    - player: Doug Martin
+      via: add
+      week: 10
+      waiver: true
+    - player: Steelers D/ST
+      via: add
+      week: 11
+      waiver: false
+    - player: Jaylen Samuels
+      via: add
+      week: 14
+      waiver: true
+  - year: 2017
+    players:
+    - player: Le'Veon Bell
+      via: draft
+      round: 1
+    - player: T.Y. Hilton
+      via: draft
+      round: 2
+    - player: Lamar Miller
+      via: draft
+      round: 3
+    - player: Golden Tate
+      via: draft
+      round: 4
+    - player: Emmanuel Sanders
+      via: draft
+      round: 5
+    - player: Jameis Winston
+      via: draft
+      round: 6
+    - player: Kyle Rudolph
+      via: draft
+      round: 7
+    - player: DeVante Parker
+      via: draft
+      round: 8
+    - player: Khalil Mack
+      via: draft
+      round: 9
+    - player: Darren Sproles
+      via: draft
+      round: 10
+    - player: Broncos D/ST
+      via: draft
+      round: 11
+    - player: C.J. Prosise
+      via: draft
+      round: 12
+    - player: Corey Coleman
+      via: draft
+      round: 13
+    - player: Mason Crosby
+      via: draft
+      round: 14
+  - year: 2016
+    players:
+    - player: Adrian Peterson
+      via: draft
+      round: 1
+    - player: Jamaal Charles
+      via: draft
+      round: 2
+    - player: Aaron Rodgers
+      via: draft
+      round: 3
+    - player: Emmanuel Sanders
+      via: draft
+      round: 4
+    - player: Larry Fitzgerald
+      via: draft
+      round: 5
+    - player: Tyler Eifert
+      via: draft
+      round: 6
+    - player: Michael Crabtree
+      via: draft
+      round: 7
+    - player: Frank Gore
+      via: draft
+      round: 8
+    - player: Panthers D/ST
+      via: draft
+      round: 9
+    - player: Torrey Smith
+      via: draft
+      round: 10
+    - player: Laquon Treadwell
+      via: draft
+      round: 11
+    - player: Josh Brown
+      via: draft
+      round: 12
+    - player: Isaiah Crowell
+      via: draft
+      round: 13
+    - player: Mason Crosby
+      via: draft
+      round: 14
+    - player: Corey Graham
+      via: draft
+      round: 15
+    - player: Terrance West
+      via: draft
+      round: 16
+    - player: Jordan Howard
+      via: draft
+      round: 17
+  - year: 2015
+    players:
+    - player: DeMarco Murray
+      via: draft
+      round: 1
+    - player: LeSean McCoy
+      via: draft
+      round: 2
+    - player: T.Y. Hilton
+      via: draft
+      round: 3
+    - player: Alshon Jeffery
+      via: draft
+      round: 4
+    - player: Joique Bell
+      via: draft
+      round: 5
+    - player: Teddy Bridgewater
+      via: draft
+      round: 6
+    - player: DeSean Jackson
+      via: draft
+      round: 7
+    - player: Antonio Gates
+      via: draft
+      round: 8
+    - player: Allen Robinson
+      via: draft
+      round: 9
+    - player: Texans D/ST
+      via: draft
+      round: 10
+    - player: Torrey Smith
+      via: draft
+      round: 11
+    - player: Tre Mason
+      via: draft
+      round: 12
+    - player: Matthew Stafford
+      via: draft
+      round: 13
+    - player: Justin Tucker
+      via: draft
+      round: 14
+    - player: Kyle Rudolph
+      via: draft
+      round: 15
+    - player: Patriots D/ST
+      via: draft
+      round: 16
+  - year: 2014
+    players:
+    - player: Jamaal Charles
+      via: draft
+      round: 1
+    - player: DeMarco Murray
+      via: draft
+      round: 2
+    - player: Julio Jones
+      via: draft
+      round: 3
+    - player: Andrew Luck
+      via: draft
+      round: 4
+    - player: Cordarrelle Patterson
+      via: draft
+      round: 5
+    - player: Torrey Smith
+      via: draft
+      round: 6
+    - player: Martellus Bennett
+      via: draft
+      round: 7
+    - player: Joique Bell
+      via: draft
+      round: 8
+    - player: Broncos D/ST
+      via: draft
+      round: 9
+    - player: Anquan Boldin
+      via: draft
+      round: 10
+    - player: Mason Crosby
+      via: draft
+      round: 11
+    - player: Alex Smith
+      via: draft
+      round: 12
+    - player: Charles Clay
+      via: draft
+      round: 13
+    - player: Shonn Greene
+      via: draft
+      round: 14
+    - player: Mark Ingram
+      via: draft
+      round: 15
+    - player: Terrance West
+      via: draft
+      round: 16
+  current_roster:
+    year: 2026
+    week: 14
+    players:
+    - player: Matthew Stafford
+      pos: QB
+      cost: R12
+      basis: Drafted R14
+      ineligible: false
+    - player: Bryce Young
+      pos: QB
+      cost: R13
+      basis: Undrafted
+      ineligible: false
+    - player: Chase Brown
+      pos: RB
+      cost: Ineligible
+      basis: Drafted R1
+      ineligible: true
+    - player: Josh Jacobs
+      pos: RB
+      cost: R1
+      basis: Drafted R3
+      ineligible: false
+    - player: Rhamondre Stevenson
+      pos: RB
+      cost: R4
+      basis: Drafted R6
+      ineligible: false
+    - player: Chuba Hubbard
+      pos: RB
+      cost: R7
+      basis: Drafted R9
+      ineligible: false
+    - player: Justin Jefferson
+      pos: WR
+      cost: Ineligible
+      basis: Drafted R2
+      ineligible: true
+    - player: Tetairoa McMillan
+      pos: WR
+      cost: R2
+      basis: Drafted R4
+      ineligible: false
+    - player: Chris Olave
+      pos: WR
+      cost: R3
+      basis: Drafted R5
+      ineligible: false
+    - player: Brian Thomas Jr.
+      pos: WR
+      cost: R8
+      basis: Drafted R10
+      ineligible: false
+    - player: Khalil Shakir
+      pos: WR
+      cost: R13
+      basis: Drafted R15
+      ineligible: false
+    - player: Tre Tucker
+      pos: WR
+      cost: R13
+      basis: Drafted R15
+      ineligible: false
+    - player: Travis Kelce
+      pos: TE
+      cost: R6
+      basis: Drafted R8
+      ineligible: false
+    - player: T.J. Hockenson
+      pos: TE
+      cost: R13
+      basis: Undrafted
+      ineligible: false
+    - player: Tyler Bass
+      pos: K
+      cost: R13
+      basis: Undrafted
+      ineligible: false
+    - player: Commanders D/ST
+      pos: D/ST
+      cost: R13
+      basis: Undrafted
+      ineligible: false
 shawne2520997:
   name: Shawnee
   nickname: ''
@@ -13087,8 +14651,8 @@ shawne2520997:
     text: 8× Playoffs
     strong: false
   resume:
-    all_time: 86-60-1
-    win_pct: '.588'
+    all_time: 86-61-1
+    win_pct: '.584'
     titles: '2'
     sackos: 2
     playoff_apps: 8
@@ -13116,12 +14680,12 @@ shawne2520997:
     team: Swift kick in the Dak
     tag: null
     logo: https://g.espncdn.com/lm-static/logo-packs/ffl/Talent-ChipWass/talent-russini_2.svg
-    finish: 7th
-    record: 5-7
+    finish: 8th
+    record: 5-8
     tx: 58
     in_progress: true
-    pf: 1425.5
-    pa: 1426.5
+    pf: 1480.4
+    pa: 1540.3
   - year: 2025
     team: D***er my Sufficient Tight End
     tag: sacko
@@ -13298,11 +14862,11 @@ shawne2520997:
     avg_pa: 122.5
   - opp_id: lukstein
     opp_short: Luke
-    record: 8-4
-    win_pct: '.667'
-    win_color: '#f59d47'
-    avg_pf: 103.7
-    avg_pa: 110.9
+    record: 8-5
+    win_pct: '.615'
+    win_color: '#f6a549'
+    avg_pf: 100.0
+    avg_pa: 111.1
   - opp_id: whowonthelastsuperbowl
     opp_short: Nate
     record: 13-6
@@ -14854,7 +16418,7 @@ shawne2520997:
       round: 17
   current_roster:
     year: 2026
-    week: 13
+    week: 14
     players:
     - player: Dak Prescott
       pos: QB
@@ -14936,1570 +16500,6 @@ shawne2520997:
       cost: R10
       basis: Drafted R12
       ineligible: false
-kevbots22:
-  name: Kevin
-  nickname: ''
-  logo: http://news.images.itv.com/image/file/662476/stream_img.jpg
-  honors:
-  - emoji: 🥈
-    text: 1× Runner-Up
-    strong: false
-  - emoji: 🥉
-    text: 1× Third
-    strong: false
-  - emoji: ''
-    text: 5× Playoffs
-    strong: false
-  resume:
-    all_time: 69-102-2
-    win_pct: '.405'
-    titles: '0'
-    sackos: 0
-    playoff_apps: 5
-    trades: 0
-    trades_known: true
-    tx_per_year: 31.4
-    tx_known: false
-    seasons: 13
-    best_finish:
-      type: place
-      ordinal: 2nd
-      years:
-      - 2025
-    avg_finish: 7.0
-    high_game:
-      score: 184.9
-      year: 2024
-      opp: Shawnee
-    low_game:
-      score: 53.1
-      year: 2021
-      opp: Wade
-  seasons:
-  - year: 2026
-    team: Remember the Nice Guys, ChatGPT
-    tag: null
-    logo: http://news.images.itv.com/image/file/662476/stream_img.jpg
-    finish: 8th
-    record: 5-6-1
-    tx: 18
-    in_progress: true
-    pf: 1375.9
-    pa: 1484.3
-  - year: 2025
-    team: Keeping up with the McCalferies
-    tag: null
-    logo: http://news.images.itv.com/image/file/662476/stream_img.jpg
-    finish: 2nd
-    record: 10-4
-    tx: 29
-    in_progress: false
-    pf: 1626.2
-    pa: 1504.3
-    pf_color: '#ee6b3b'
-  - year: 2024
-    team: Tom Bradys Only Fans
-    tag: null
-    logo: http://news.images.itv.com/image/file/662476/stream_img.jpg
-    finish: 11th
-    record: 2-12
-    tx: 42
-    in_progress: false
-    pf: 1428.1
-    pa: 1667.3
-    pf_color: '#f7a549'
-  - year: 2023
-    team: Tom Bradys Only Fans
-    tag: null
-    logo: http://news.images.itv.com/image/file/662476/stream_img.jpg
-    finish: 8th
-    record: 4-10
-    tx: 21
-    in_progress: false
-    pf: 1507.9
-    pa: 1608.6
-    pf_color: '#f38e43'
-  - year: 2022
-    team: Naggar's In Paris
-    tag: null
-    logo: http://news.images.itv.com/image/file/662476/stream_img.jpg
-    finish: 9th
-    record: 2-12
-    tx: 24
-    in_progress: false
-    pf: 1222.3
-    pa: 1398.7
-    pf_color: '#fbd9a2'
-  - year: 2021
-    team: Fantasy Judas
-    tag: null
-    logo: http://news.images.itv.com/image/file/662476/stream_img.jpg
-    finish: 4th
-    record: 7-6-1
-    tx: 41
-    in_progress: false
-    pf: 1334.7
-    pa: 1395.1
-    pf_color: '#fabf62'
-  - year: 2020
-    team: Fantasy Judas
-    tag: null
-    logo: http://news.images.itv.com/image/file/662476/stream_img.jpg
-    finish: 4th
-    record: 8-5
-    tx: 34
-    in_progress: false
-    pf: 1357.0
-    pa: 1148.6
-    pf_color: '#f9b955'
-  - year: 2019
-    team: The Antonio ClownExperience
-    tag: null
-    logo: http://news.images.itv.com/image/file/662476/stream_img.jpg
-    finish: 11th
-    record: 4-9
-    tx: 44
-    in_progress: false
-    pf: 1181.7
-    pa: 1411.7
-    pf_color: '#fce3ba'
-  - year: 2018
-    team: Team Kevin with a K
-    tag: null
-    logo: http://news.images.itv.com/image/file/662476/stream_img.jpg
-    finish: 9th
-    record: 4-9
-    tx: 30
-    in_progress: false
-    pf: 1210.9
-    pa: 1446.7
-    pf_color: '#fbdca9'
-  - year: 2017
-    team: Russian Roiders
-    tag: null
-    logo: http://news.images.itv.com/image/file/662476/stream_img.jpg
-    finish: 6th
-    record: 7-6
-    tx: null
-    in_progress: false
-    pf: 1228.6
-    pa: 1187.0
-    pf_color: '#fbd89f'
-  - year: 2016
-    team: Russian Roiders
-    tag: null
-    logo: http://news.images.itv.com/image/file/662476/stream_img.jpg
-    finish: 9th
-    record: 4-9
-    tx: null
-    in_progress: false
-    pf: 1177.7
-    pa: 1353.8
-    pf_color: '#fce4bc'
-  - year: 2015
-    team: MasterDeflater And_Commander
-    tag: null
-    logo: http://g.espncdn.com/s/ffllm/logos/StarWarsTheForceAwakens-ToddDetwiler/ESPN_Star_Wars_01a.svg
-    finish: 8th
-    record: 5-8
-    tx: null
-    in_progress: false
-    pf: 1115.0
-    pa: 1259.0
-    pf_color: '#fdf3e0'
-  - year: 2014
-    team: Luck her right in the Pussy
-    tag: null
-    logo: http://i.imgur.com/R9cyExM.jpg
-    finish: 3rd
-    record: 7-6
-    tx: null
-    in_progress: false
-    pf: 1369.3
-    pa: 1168.4
-    pf_color: '#f9b64e'
-  h2h:
-  - opp_id: ajstewart04
-    opp_short: Anthony
-    record: 3-0
-    win_pct: '1.000'
-    win_color: '#ee6b3b'
-    avg_pf: 112.6
-    avg_pa: 74.3
-  - opp_id: thebragers
-    opp_short: Brady
-    record: 1-3
-    win_pct: '.250'
-    win_color: '#fbd496'
-    avg_pf: 96.4
-    avg_pa: 95.7
-  - opp_id: theoceanpulse
-    opp_short: Dillon
-    record: 3-8-1
-    win_pct: '.292'
-    win_color: '#fbcf8a'
-    avg_pf: 100.0
-    avg_pa: 113.5
-  - opp_id: unclebadtouch38
-    opp_short: Fletcher
-    record: 6-3
-    win_pct: '.667'
-    win_color: '#f59d47'
-    avg_pf: 102.1
-    avg_pa: 84.2
-  - opp_id: gganoom
-    opp_short: Grant
-    record: 2-1
-    win_pct: '.667'
-    win_color: '#f59d47'
-    avg_pf: 120.9
-    avg_pa: 109.0
-  - opp_id: henpen28
-    opp_short: Henry
-    record: 11-12
-    win_pct: '.478'
-    win_color: '#f9b953'
-    avg_pf: 97.3
-    avg_pa: 99.8
-  - opp_id: jackperkins74
-    opp_short: Jack
-    record: 3-18
-    win_pct: '.143'
-    win_color: '#fce2b6'
-    avg_pf: 94.3
-    avg_pa: 116.1
-  - opp_id: schirmerj
-    opp_short: Jono
-    record: 13-5
-    win_pct: '.722'
-    win_color: '#f49545'
-    avg_pf: 108.2
-    avg_pa: 96.2
-  - opp_id: alexandra
-    opp_short: Lexi
-    record: 1-0
-    win_pct: '1.000'
-    win_color: '#ee6b3b'
-    avg_pf: 106.8
-    avg_pa: 95.3
-  - opp_id: lukstein
-    opp_short: Luke
-    record: 12-5
-    win_pct: '.706'
-    win_color: '#f49746'
-    avg_pf: 108.4
-    avg_pa: 95.7
-  - opp_id: whowonthelastsuperbowl
-    opp_short: Nate
-    record: 9-8
-    win_pct: '.529'
-    win_color: '#f8b24c'
-    avg_pf: 100.0
-    avg_pa: 100.3
-  - opp_id: master-otis
-    opp_short: Odie
-    record: 2-5
-    win_pct: '.286'
-    win_color: '#fbd08c'
-    avg_pf: 89.2
-    avg_pa: 108.0
-  - opp_id: shawne2520997
-    opp_short: Shawnee
-    record: 6-14
-    win_pct: '.300'
-    win_color: '#fbce88'
-    avg_pf: 100.9
-    avg_pa: 106.0
-  - opp_id: purpsworth
-    opp_short: Trevor
-    record: 4-8
-    win_pct: '.333'
-    win_color: '#faca7e'
-    avg_pf: 97.0
-    avg_pa: 115.9
-  - opp_id: sturmanator15
-    opp_short: Wade
-    record: 4-19-1
-    win_pct: '.188'
-    win_color: '#fcdca9'
-    avg_pf: 87.4
-    avg_pa: 99.7
-  - opp_id: zachzoske
-    opp_short: Zach
-    record: 8-9
-    win_pct: '.471'
-    win_color: '#f9ba56'
-    avg_pf: 100.5
-    avg_pa: 109.0
-  trades: []
-  trades_known: true
-  keepers:
-  - year: 2026
-    round: 5
-    player: Chris Olave
-  - year: 2025
-    round: 4
-    player: Joe Burrow
-  - year: 2023
-    round: 8
-    player: Joe Burrow
-  rosters:
-  - year: 2026
-    players:
-    - player: Chase Brown
-      via: draft
-      round: 1
-    - player: Justin Jefferson
-      via: draft
-      round: 2
-    - player: Josh Jacobs
-      via: draft
-      round: 3
-    - player: Tetairoa McMillan
-      via: draft
-      round: 4
-    - player: Chris Olave
-      via: draft
-      round: 5
-    - player: Rhamondre Stevenson
-      via: draft
-      round: 6
-    - player: Jaxson Dart
-      via: draft
-      round: 7
-    - player: Travis Kelce
-      via: draft
-      round: 8
-    - player: Chuba Hubbard
-      via: draft
-      round: 9
-    - player: Brian Thomas Jr.
-      via: draft
-      round: 10
-    - player: Jayden Reed
-      via: draft
-      round: 11
-    - player: Isiah Pacheco
-      via: draft
-      round: 12
-    - player: Cameron Dicker
-      via: draft
-      round: 13
-    - player: Matthew Stafford
-      via: draft
-      round: 14
-    - player: Patriots D/ST
-      via: draft
-      round: 15
-    - player: Samaje Perine
-      via: add
-      week: 1
-      waiver: false
-    - player: Justin Herbert
-      via: add
-      week: 3
-      waiver: true
-    - player: Tre Tucker
-      via: add
-      week: 3
-      waiver: true
-    - player: T.J. Hockenson
-      via: add
-      week: 5
-      waiver: true
-    - player: Khalil Shakir
-      via: add
-      week: 6
-      waiver: true
-    - player: Harrison Butker
-      via: add
-      week: 7
-      waiver: true
-    - player: Tyler Bass
-      via: add
-      week: 8
-      waiver: true
-    - player: Bryce Young
-      via: add
-      week: 11
-      waiver: true
-    - player: Chargers D/ST
-      via: add
-      week: 11
-      waiver: false
-    - player: Commanders D/ST
-      via: add
-      week: 12
-      waiver: false
-  - year: 2025
-    players:
-    - player: Christian McCaffrey
-      via: draft
-      round: 1
-    - player: Tyreek Hill
-      via: draft
-      round: 2
-    - player: Alvin Kamara
-      via: draft
-      round: 3
-    - player: Joe Burrow
-      via: draft
-      round: 4
-    - player: Zay Flowers
-      via: draft
-      round: 5
-    - player: Rashee Rice
-      via: draft
-      round: 6
-    - player: Chris Olave
-      via: draft
-      round: 7
-    - player: J.K. Dobbins
-      via: draft
-      round: 8
-    - player: Tucker Kraft
-      via: draft
-      round: 9
-    - player: Chris Godwin Jr.
-      via: draft
-      round: 10
-    - player: Rashid Shaheed
-      via: draft
-      round: 11
-    - player: J.J. McCarthy
-      via: draft
-      round: 12
-    - player: Jake Ferguson
-      via: draft
-      round: 13
-    - player: Seahawks D/ST
-      via: draft
-      round: 14
-    - player: Cairo Santos
-      via: draft
-      round: 15
-    - player: JuJu Smith-Schuster
-      via: add
-      week: 2
-      waiver: false
-    - player: Jared Goff
-      via: add
-      week: 3
-      waiver: true
-    - player: Nick Folk
-      via: add
-      week: 5
-      waiver: true
-    - player: Sterling Shepard
-      via: add
-      week: 6
-      waiver: false
-    - player: 49ers D/ST
-      via: add
-      week: 8
-      waiver: false
-    - player: Carson Wentz
-      via: add
-      week: 8
-      waiver: false
-    - player: Luke Musgrave
-      via: add
-      week: 10
-      waiver: false
-    - player: Sean Tucker
-      via: add
-      week: 11
-      waiver: true
-    - player: Tyler Badie
-      via: add
-      week: 11
-      waiver: false
-    - player: Devin Neal
-      via: add
-      week: 13
-      waiver: true
-    - player: Chimere Dike
-      via: add
-      week: 14
-      waiver: false
-    - player: Nick Chubb
-      via: add
-      week: 14
-      waiver: true
-    - player: Rachaad White
-      via: add
-      week: 14
-      waiver: false
-    - player: Audric Estime
-      via: add
-      week: 16
-      waiver: false
-  - year: 2024
-    players:
-    - player: Christian McCaffrey
-      via: draft
-      round: 1
-    - player: Michael Pittman Jr.
-      via: draft
-      round: 2
-    - player: Malik Nabers
-      via: draft
-      round: 3
-    - player: Tee Higgins
-      via: draft
-      round: 4
-    - player: George Pickens
-      via: draft
-      round: 5
-    - player: Joe Burrow
-      via: draft
-      round: 6
-    - player: Brian Robinson Jr.
-      via: draft
-      round: 7
-    - player: Dallas Goedert
-      via: draft
-      round: 8
-    - player: Jordan Addison
-      via: draft
-      round: 9
-    - player: Mike Williams
-      via: draft
-      round: 10
-    - player: Tyler Lockett
-      via: draft
-      round: 11
-    - player: Justin Herbert
-      via: draft
-      round: 12
-    - player: Kirk Cousins
-      via: draft
-      round: 13
-    - player: Saints D/ST
-      via: draft
-      round: 14
-    - player: Greg Zuerlein
-      via: draft
-      round: 15
-    - player: Allen Lazard
-      via: add
-      week: 2
-      waiver: true
-    - player: Miles Sanders
-      via: add
-      week: 2
-      waiver: false
-    - player: Carson Steele
-      via: add
-      week: 3
-      waiver: true
-    - player: Colby Parkinson
-      via: add
-      week: 5
-      waiver: false
-    - player: Jaleel McLaughlin
-      via: add
-      week: 6
-      waiver: false
-    - player: Jeremy McNichols
-      via: add
-      week: 6
-      waiver: false
-    - player: Grant Calcaterra
-      via: add
-      week: 7
-      waiver: false
-    - player: Trey Sermon
-      via: add
-      week: 7
-      waiver: true
-    - player: D'Ernest Johnson
-      via: add
-      week: 8
-      waiver: false
-    - player: Trayveon Williams
-      via: add
-      week: 9
-      waiver: false
-    - player: Alec Pierce
-      via: add
-      week: 10
-      waiver: false
-    - player: Cameron Dicker
-      via: add
-      week: 10
-      waiver: true
-    - player: Roschon Johnson
-      via: add
-      week: 10
-      waiver: true
-    - player: Zach Ertz
-      via: add
-      week: 10
-      waiver: true
-    - player: 49ers D/ST
-      via: add
-      week: 12
-      waiver: false
-    - player: Isaiah Davis
-      via: add
-      week: 14
-      waiver: false
-    - player: Jamaal Williams
-      via: add
-      week: 14
-      waiver: false
-    - player: Mike Gesicki
-      via: add
-      week: 14
-      waiver: true
-    - player: Sincere McCormick
-      via: add
-      week: 14
-      waiver: false
-    - player: Calvin Austin III
-      via: add
-      week: 16
-      waiver: false
-    - player: Patrick Taylor Jr.
-      via: add
-      week: 16
-      waiver: true
-    - player: Antonio Gibson
-      via: add
-      week: 17
-      waiver: false
-  - year: 2023
-    players:
-    - player: Christian McCaffrey
-      via: draft
-      round: 1
-    - player: Tee Higgins
-      via: draft
-      round: 2
-    - player: Travis Etienne Jr.
-      via: draft
-      round: 3
-    - player: Tyler Lockett
-      via: draft
-      round: 4
-    - player: T.J. Hockenson
-      via: draft
-      round: 5
-    - player: Jerry Jeudy
-      via: draft
-      round: 6
-    - player: Brandin Cooks
-      via: draft
-      round: 7
-    - player: Joe Burrow
-      via: draft
-      round: 8
-    - player: Elijah Mitchell
-      via: draft
-      round: 9
-    - player: Bills D/ST
-      via: draft
-      round: 10
-    - player: Tyler Allgeier
-      via: draft
-      round: 11
-    - player: Zach Ertz
-      via: draft
-      round: 12
-    - player: Daniel Carlson
-      via: draft
-      round: 13
-    - player: Allen Lazard
-      via: draft
-      round: 14
-    - player: Parris Campbell
-      via: draft
-      round: 15
-    - player: Calvin Austin III
-      via: add
-      week: 5
-      waiver: false
-    - player: K.J. Osborn
-      via: add
-      week: 6
-      waiver: true
-    - player: Baker Mayfield
-      via: add
-      week: 7
-      waiver: false
-    - player: Craig Reynolds
-      via: add
-      week: 8
-      waiver: true
-    - player: Rico Dowdle
-      via: add
-      week: 9
-      waiver: true
-    - player: Drake London
-      via: add
-      week: 10
-      waiver: true
-    - player: Elijah Moore
-      via: add
-      week: 11
-      waiver: false
-    - player: Buccaneers D/ST
-      via: add
-      week: 13
-      waiver: false
-    - player: Chase McLaughlin
-      via: add
-      week: 13
-      waiver: false
-    - player: Chigoziem Okonkwo
-      via: add
-      week: 13
-      waiver: false
-  - year: 2022
-    players:
-    - player: Derrick Henry
-      via: draft
-      round: 1
-    - player: Cam Akers
-      via: draft
-      round: 2
-    - player: Mike Evans
-      via: draft
-      round: 3
-    - player: Gabe Davis
-      via: draft
-      round: 4
-    - player: Elijah Mitchell
-      via: draft
-      round: 5
-    - player: Dalton Schultz
-      via: draft
-      round: 6
-    - player: Tom Brady
-      via: draft
-      round: 7
-    - player: Hunter Renfrow
-      via: draft
-      round: 8
-    - player: Drake London
-      via: draft
-      round: 9
-    - player: Joe Burrow
-      via: draft
-      round: 10
-    - player: Bobby Wagner
-      via: draft
-      round: 11
-    - player: Irv Smith Jr.
-      via: draft
-      round: 12
-    - player: Jamaal Williams
-      via: draft
-      round: 13
-    - player: Chargers D/ST
-      via: draft
-      round: 14
-    - player: Matt Prater
-      via: draft
-      round: 15
-    - player: Cade York
-      via: add
-      week: 5
-      waiver: false
-    - player: Tyler Allgeier
-      via: add
-      week: 5
-      waiver: true
-    - player: Mark Ingram II
-      via: add
-      week: 6
-      waiver: false
-    - player: Brandon Jones
-      via: add
-      week: 7
-      waiver: false
-    - player: Darnell Mooney
-      via: add
-      week: 7
-      waiver: false
-    - player: T.J. Edwards
-      via: add
-      week: 8
-      waiver: false
-    - player: Vikings D/ST
-      via: add
-      week: 8
-      waiver: false
-    - player: Hayden Hurst
-      via: add
-      week: 9
-      waiver: false
-    - player: Riley Patterson
-      via: add
-      week: 9
-      waiver: false
-    - player: Graham Gano
-      via: add
-      week: 11
-      waiver: true
-    - player: Chris Naggar
-      via: add
-      week: 17
-      waiver: false
-  - year: 2021
-    players:
-    - player: Austin Ekeler
-      via: draft
-      round: 1
-    - player: Tyreek Hill
-      via: draft
-      round: 2
-    - player: Robert Woods
-      via: draft
-      round: 3
-    - player: D'Andre Swift
-      via: draft
-      round: 4
-    - player: Lamar Jackson
-      via: draft
-      round: 5
-    - player: Logan Thomas
-      via: draft
-      round: 6
-    - player: Melvin Gordon III
-      via: draft
-      round: 7
-    - player: JuJu Smith-Schuster
-      via: draft
-      round: 8
-    - player: Zack Moss
-      via: draft
-      round: 9
-    - player: Steelers D/ST
-      via: draft
-      round: 10
-    - player: Jason Myers
-      via: draft
-      round: 11
-    - player: DeVante Parker
-      via: draft
-      round: 12
-    - player: Danielle Hunter
-      via: draft
-      round: 13
-    - player: Jayon Brown
-      via: draft
-      round: 14
-    - player: Devin Singletary
-      via: add
-      week: 2
-      waiver: true
-    - player: Tyler Conklin
-      via: add
-      week: 5
-      waiver: false
-    - player: Devontae Booker
-      via: add
-      week: 6
-      waiver: true
-    - player: Hunter Henry
-      via: add
-      week: 6
-      waiver: false
-    - player: Bengals D/ST
-      via: add
-      week: 7
-      waiver: false
-    - player: Haason Reddick
-      via: add
-      week: 7
-      waiver: false
-    - player: Kirk Cousins
-      via: add
-      week: 8
-      waiver: false
-    - player: Greg Joseph
-      via: add
-      week: 9
-      waiver: false
-    - player: Corey Davis
-      via: add
-      week: 10
-      waiver: true
-    - player: Saints D/ST
-      via: add
-      week: 10
-      waiver: false
-    - player: Kenny Golladay
-      via: add
-      week: 12
-      waiver: false
-    - player: Marquez Valdes-Scantling
-      via: add
-      week: 12
-      waiver: false
-    - player: Cole Beasley
-      via: add
-      week: 13
-      waiver: false
-    - player: Mike Boone
-      via: add
-      week: 13
-      waiver: false
-    - player: Minkah Fitzpatrick
-      via: add
-      week: 13
-      waiver: false
-    - player: Rex Burkhead
-      via: add
-      week: 13
-      waiver: true
-    - player: Dalton Schultz
-      via: add
-      week: 14
-      waiver: false
-    - player: Antonio Brown
-      via: add
-      week: 16
-      waiver: true
-    - player: Jarvis Landry
-      via: add
-      week: 16
-      waiver: false
-    - player: Ronald Jones II
-      via: add
-      week: 16
-      waiver: true
-    - player: Tyler Huntley
-      via: add
-      week: 17
-      waiver: false
-  - year: 2020
-    players:
-    - player: Clyde Edwards-Helaire
-      via: draft
-      round: 1
-    - player: Chris Carson
-      via: draft
-      round: 2
-    - player: Adam Thielen
-      via: draft
-      round: 3
-    - player: Allen Robinson II
-      via: draft
-      round: 4
-    - player: Deshaun Watson
-      via: draft
-      round: 5
-    - player: Mark Ingram II
-      via: draft
-      round: 6
-    - player: Evan Engram
-      via: draft
-      round: 7
-    - player: Marvin Jones Jr.
-      via: draft
-      round: 8
-    - player: Sony Michel
-      via: draft
-      round: 9
-    - player: James White
-      via: draft
-      round: 10
-    - player: Danielle Hunter
-      via: draft
-      round: 11
-    - player: Ravens D/ST
-      via: draft
-      round: 12
-    - player: Sammy Watkins
-      via: draft
-      round: 13
-    - player: Zane Gonzalez
-      via: draft
-      round: 14
-    - player: Jabrill Peppers
-      via: add
-      week: 1
-      waiver: false
-    - player: Mike Davis
-      via: add
-      week: 3
-      waiver: true
-    - player: Blake Martinez
-      via: add
-      week: 4
-      waiver: false
-    - player: Jared Cook
-      via: add
-      week: 5
-      waiver: false
-    - player: T.J. Hockenson
-      via: add
-      week: 5
-      waiver: true
-    - player: Frank Gore
-      via: add
-      week: 6
-      waiver: false
-    - player: 49ers D/ST
-      via: add
-      week: 7
-      waiver: false
-    - player: Boston Scott
-      via: add
-      week: 7
-      waiver: true
-    - player: Daniel Carlson
-      via: add
-      week: 8
-      waiver: false
-    - player: Derek Carr
-      via: add
-      week: 8
-      waiver: true
-    - player: Curtis Samuel
-      via: add
-      week: 9
-      waiver: true
-    - player: Dexter Williams
-      via: add
-      week: 9
-      waiver: true
-    - player: Wayne Gallman
-      via: add
-      week: 9
-      waiver: false
-    - player: Sterling Shepard
-      via: add
-      week: 10
-      waiver: false
-    - player: Tevin Coleman
-      via: add
-      week: 10
-      waiver: true
-    - player: Josh Reynolds
-      via: add
-      week: 11
-      waiver: false
-    - player: Zach Cunningham
-      via: add
-      week: 11
-      waiver: false
-    - player: Joey Slye
-      via: add
-      week: 14
-      waiver: false
-  - year: 2019
-    players:
-    - player: Saquon Barkley
-      via: draft
-      round: 1
-    - player: Devonta Freeman
-      via: draft
-      round: 2
-    - player: Antonio Brown
-      via: draft
-      round: 3
-    - player: Cooper Kupp
-      via: draft
-      round: 4
-    - player: Tyler Lockett
-      via: draft
-      round: 5
-    - player: Hunter Henry
-      via: draft
-      round: 6
-    - player: Rashaad Penny
-      via: draft
-      round: 7
-    - player: Russell Wilson
-      via: draft
-      round: 8
-    - player: Will Fuller V
-      via: draft
-      round: 9
-    - player: Bears D/ST
-      via: draft
-      round: 10
-    - player: Justin Tucker
-      via: draft
-      round: 11
-    - player: Kwon Alexander
-      via: draft
-      round: 12
-    - player: Tom Brady
-      via: draft
-      round: 13
-    - player: John Johnson III
-      via: draft
-      round: 14
-    - player: Tyrell Williams
-      via: add
-      week: 1
-      waiver: true
-    - player: Adrian Peterson
-      via: add
-      week: 2
-      waiver: true
-    - player: Jimmy Graham
-      via: add
-      week: 2
-      waiver: false
-    - player: Jared Cook
-      via: add
-      week: 3
-      waiver: false
-    - player: Chris Thompson
-      via: add
-      week: 4
-      waiver: true
-    - player: Chiefs D/ST
-      via: add
-      week: 6
-      waiver: false
-    - player: Jonathan Hilliman
-      via: add
-      week: 6
-      waiver: false
-    - player: Jaylon Smith
-      via: add
-      week: 7
-      waiver: false
-    - player: Kyle Rudolph
-      via: add
-      week: 7
-      waiver: false
-    - player: Joe Schobert
-      via: add
-      week: 8
-      waiver: false
-    - player: Joey Slye
-      via: add
-      week: 8
-      waiver: false
-    - player: Mark Walton
-      via: add
-      week: 8
-      waiver: false
-    - player: Curtis Samuel
-      via: add
-      week: 9
-      waiver: true
-    - player: Randall Cobb
-      via: add
-      week: 9
-      waiver: true
-    - player: DeVante Parker
-      via: add
-      week: 10
-      waiver: true
-    - player: J.D. McKissic
-      via: add
-      week: 11
-      waiver: true
-    - player: Gerald Everett
-      via: add
-      week: 12
-      waiver: false
-    - player: Kaden Smith
-      via: add
-      week: 13
-      waiver: false
-    - player: Terry McLaurin
-      via: add
-      week: 13
-      waiver: false
-    - player: Greg Olsen
-      via: add
-      week: 15
-      waiver: false
-  - year: 2018
-    players:
-    - player: DeAndre Hopkins
-      via: draft
-      round: 1
-    - player: Devonta Freeman
-      via: draft
-      round: 2
-    - player: Stefon Diggs
-      via: draft
-      round: 3
-    - player: Jay Ajayi
-      via: draft
-      round: 4
-    - player: Alfred Morris
-      via: draft
-      round: 5
-    - player: Cam Newton
-      via: draft
-      round: 6
-    - player: Jordan Reed
-      via: draft
-      round: 7
-    - player: Pierre Garcon
-      via: draft
-      round: 8
-    - player: Jamaal Williams
-      via: draft
-      round: 9
-    - player: Sony Michel
-      via: draft
-      round: 10
-    - player: Allen Hurns
-      via: draft
-      round: 11
-    - player: Patriots D/ST
-      via: draft
-      round: 12
-    - player: Matt Prater
-      via: draft
-      round: 13
-    - player: Keanu Neal
-      via: draft
-      round: 14
-    - player: Harrison Smith
-      via: add
-      week: 2
-      waiver: true
-    - player: Jared Cook
-      via: add
-      week: 2
-      waiver: true
-    - player: Javorius Allen
-      via: add
-      week: 3
-      waiver: true
-    - player: Matt Ryan
-      via: add
-      week: 4
-      waiver: true
-    - player: Brett Maher
-      via: add
-      week: 6
-      waiver: false
-    - player: Corey Clement
-      via: add
-      week: 6
-      waiver: true
-    - player: Sterling Shepard
-      via: add
-      week: 7
-      waiver: true
-    - player: Graham Gano
-      via: add
-      week: 8
-      waiver: false
-    - player: Frank Gore
-      via: add
-      week: 9
-      waiver: false
-    - player: Laquon Treadwell
-      via: add
-      week: 9
-      waiver: false
-    - player: Aaron Donald
-      via: add
-      week: 10
-      waiver: false
-    - player: Allen Robinson
-      via: add
-      week: 10
-      waiver: false
-    - player: Doug Martin
-      via: add
-      week: 10
-      waiver: true
-    - player: Steelers D/ST
-      via: add
-      week: 11
-      waiver: false
-    - player: Jaylen Samuels
-      via: add
-      week: 14
-      waiver: true
-  - year: 2017
-    players:
-    - player: Le'Veon Bell
-      via: draft
-      round: 1
-    - player: T.Y. Hilton
-      via: draft
-      round: 2
-    - player: Lamar Miller
-      via: draft
-      round: 3
-    - player: Golden Tate
-      via: draft
-      round: 4
-    - player: Emmanuel Sanders
-      via: draft
-      round: 5
-    - player: Jameis Winston
-      via: draft
-      round: 6
-    - player: Kyle Rudolph
-      via: draft
-      round: 7
-    - player: DeVante Parker
-      via: draft
-      round: 8
-    - player: Khalil Mack
-      via: draft
-      round: 9
-    - player: Darren Sproles
-      via: draft
-      round: 10
-    - player: Broncos D/ST
-      via: draft
-      round: 11
-    - player: C.J. Prosise
-      via: draft
-      round: 12
-    - player: Corey Coleman
-      via: draft
-      round: 13
-    - player: Mason Crosby
-      via: draft
-      round: 14
-  - year: 2016
-    players:
-    - player: Adrian Peterson
-      via: draft
-      round: 1
-    - player: Jamaal Charles
-      via: draft
-      round: 2
-    - player: Aaron Rodgers
-      via: draft
-      round: 3
-    - player: Emmanuel Sanders
-      via: draft
-      round: 4
-    - player: Larry Fitzgerald
-      via: draft
-      round: 5
-    - player: Tyler Eifert
-      via: draft
-      round: 6
-    - player: Michael Crabtree
-      via: draft
-      round: 7
-    - player: Frank Gore
-      via: draft
-      round: 8
-    - player: Panthers D/ST
-      via: draft
-      round: 9
-    - player: Torrey Smith
-      via: draft
-      round: 10
-    - player: Laquon Treadwell
-      via: draft
-      round: 11
-    - player: Josh Brown
-      via: draft
-      round: 12
-    - player: Isaiah Crowell
-      via: draft
-      round: 13
-    - player: Mason Crosby
-      via: draft
-      round: 14
-    - player: Corey Graham
-      via: draft
-      round: 15
-    - player: Terrance West
-      via: draft
-      round: 16
-    - player: Jordan Howard
-      via: draft
-      round: 17
-  - year: 2015
-    players:
-    - player: DeMarco Murray
-      via: draft
-      round: 1
-    - player: LeSean McCoy
-      via: draft
-      round: 2
-    - player: T.Y. Hilton
-      via: draft
-      round: 3
-    - player: Alshon Jeffery
-      via: draft
-      round: 4
-    - player: Joique Bell
-      via: draft
-      round: 5
-    - player: Teddy Bridgewater
-      via: draft
-      round: 6
-    - player: DeSean Jackson
-      via: draft
-      round: 7
-    - player: Antonio Gates
-      via: draft
-      round: 8
-    - player: Allen Robinson
-      via: draft
-      round: 9
-    - player: Texans D/ST
-      via: draft
-      round: 10
-    - player: Torrey Smith
-      via: draft
-      round: 11
-    - player: Tre Mason
-      via: draft
-      round: 12
-    - player: Matthew Stafford
-      via: draft
-      round: 13
-    - player: Justin Tucker
-      via: draft
-      round: 14
-    - player: Kyle Rudolph
-      via: draft
-      round: 15
-    - player: Patriots D/ST
-      via: draft
-      round: 16
-  - year: 2014
-    players:
-    - player: Jamaal Charles
-      via: draft
-      round: 1
-    - player: DeMarco Murray
-      via: draft
-      round: 2
-    - player: Julio Jones
-      via: draft
-      round: 3
-    - player: Andrew Luck
-      via: draft
-      round: 4
-    - player: Cordarrelle Patterson
-      via: draft
-      round: 5
-    - player: Torrey Smith
-      via: draft
-      round: 6
-    - player: Martellus Bennett
-      via: draft
-      round: 7
-    - player: Joique Bell
-      via: draft
-      round: 8
-    - player: Broncos D/ST
-      via: draft
-      round: 9
-    - player: Anquan Boldin
-      via: draft
-      round: 10
-    - player: Mason Crosby
-      via: draft
-      round: 11
-    - player: Alex Smith
-      via: draft
-      round: 12
-    - player: Charles Clay
-      via: draft
-      round: 13
-    - player: Shonn Greene
-      via: draft
-      round: 14
-    - player: Mark Ingram
-      via: draft
-      round: 15
-    - player: Terrance West
-      via: draft
-      round: 16
-  current_roster:
-    year: 2026
-    week: 13
-    players:
-    - player: Matthew Stafford
-      pos: QB
-      cost: R12
-      basis: Drafted R14
-      ineligible: false
-    - player: Bryce Young
-      pos: QB
-      cost: R13
-      basis: Undrafted
-      ineligible: false
-    - player: Chase Brown
-      pos: RB
-      cost: Ineligible
-      basis: Drafted R1
-      ineligible: true
-    - player: Josh Jacobs
-      pos: RB
-      cost: R1
-      basis: Drafted R3
-      ineligible: false
-    - player: Rhamondre Stevenson
-      pos: RB
-      cost: R4
-      basis: Drafted R6
-      ineligible: false
-    - player: Chuba Hubbard
-      pos: RB
-      cost: R7
-      basis: Drafted R9
-      ineligible: false
-    - player: Justin Jefferson
-      pos: WR
-      cost: Ineligible
-      basis: Drafted R2
-      ineligible: true
-    - player: Tetairoa McMillan
-      pos: WR
-      cost: R2
-      basis: Drafted R4
-      ineligible: false
-    - player: Chris Olave
-      pos: WR
-      cost: R3
-      basis: Drafted R5
-      ineligible: false
-    - player: Brian Thomas Jr.
-      pos: WR
-      cost: R8
-      basis: Drafted R10
-      ineligible: false
-    - player: Khalil Shakir
-      pos: WR
-      cost: R13
-      basis: Drafted R15
-      ineligible: false
-    - player: Tre Tucker
-      pos: WR
-      cost: R13
-      basis: Drafted R15
-      ineligible: false
-    - player: Travis Kelce
-      pos: TE
-      cost: R6
-      basis: Drafted R8
-      ineligible: false
-    - player: T.J. Hockenson
-      pos: TE
-      cost: R13
-      basis: Undrafted
-      ineligible: false
-    - player: Tyler Bass
-      pos: K
-      cost: R13
-      basis: Undrafted
-      ineligible: false
-    - player: Commanders D/ST
-      pos: D/ST
-      cost: R13
-      basis: Undrafted
-      ineligible: false
 schirmerj:
   name: Jono
   nickname: ''
@@ -16518,8 +16518,8 @@ schirmerj:
     text: 9× Playoffs
     strong: false
   resume:
-    all_time: 85-87-1
-    win_pct: '.494'
+    all_time: 85-88-1
+    win_pct: '.491'
     titles: ½
     sackos: 0
     playoff_apps: 9
@@ -16547,11 +16547,11 @@ schirmerj:
     tag: null
     logo: http://a.espncdn.com/photo/2012/0907/simmons_iliustration_g_mp_640.jpg
     finish: 9th
-    record: 5-7
+    record: 5-8
     tx: 44
     in_progress: true
-    pf: 1350.9
-    pa: 1464.1
+    pf: 1462.7
+    pa: 1589.9
   - year: 2025
     team: IDPs Forever
     tag: null
@@ -16743,11 +16743,11 @@ schirmerj:
     avg_pa: 108.2
   - opp_id: alexandra
     opp_short: Lexi
-    record: 1-0
-    win_pct: '1.000'
-    win_color: '#ee6b3b'
-    avg_pf: 112.3
-    avg_pa: 111.2
+    record: 1-1
+    win_pct: '.500'
+    win_color: '#f9b64d'
+    avg_pf: 112.0
+    avg_pa: 118.5
   - opp_id: lukstein
     opp_short: Luke
     record: 8-9
@@ -18303,7 +18303,7 @@ schirmerj:
       round: 16
   current_roster:
     year: 2026
-    week: 13
+    week: 14
     players:
     - player: Josh Allen
       pos: QB
@@ -18386,8 +18386,8 @@ alexandra:
   logo: https://g.espncdn.com/lm-static/logo-packs/ffl/MickeyAndDonald-Disney/Disney-03.svg
   honors: []
   resume:
-    all_time: 4-8
-    win_pct: '.333'
+    all_time: 5-8
+    win_pct: '.385'
     titles: '0'
     sackos: 0
     playoff_apps: 0
@@ -18415,11 +18415,11 @@ alexandra:
     tag: null
     logo: https://g.espncdn.com/lm-static/logo-packs/ffl/MickeyAndDonald-Disney/Disney-03.svg
     finish: 10th
-    record: 4-8
+    record: 5-8
     tx: 35
     in_progress: true
-    pf: 1296.8
-    pa: 1422.2
+    pf: 1422.6
+    pa: 1534.0
   h2h:
   - opp_id: theoceanpulse
     opp_short: Dillon
@@ -18444,11 +18444,11 @@ alexandra:
     avg_pa: 193.7
   - opp_id: schirmerj
     opp_short: Jono
-    record: 0-1
-    win_pct: '.000'
-    win_color: '#fdf3e0'
-    avg_pf: 111.2
-    avg_pa: 112.3
+    record: 1-1
+    win_pct: '.500'
+    win_color: '#f9b64d'
+    avg_pf: 118.5
+    avg_pa: 112.0
   - opp_id: kevbots22
     opp_short: Kevin
     record: 0-1
@@ -18641,7 +18641,7 @@ alexandra:
       waiver: false
   current_roster:
     year: 2026
-    week: 13
+    week: 14
     players:
     - player: Lamar Jackson
       pos: QB
@@ -18738,8 +18738,8 @@ theoceanpulse:
     text: 8× Playoffs
     strong: false
   resume:
-    all_time: 86-59-2
-    win_pct: '.592'
+    all_time: 86-60-2
+    win_pct: '.588'
     titles: '1'
     sackos: 0
     playoff_apps: 8
@@ -18767,11 +18767,11 @@ theoceanpulse:
     tag: null
     logo: https://mystique-api.fantasy.espn.com/apis/v1/domains/lm/images/7062ab60-dd9b-11f1-8902-81b7ea60f4aa
     finish: 11th
-    record: 3-8-1
+    record: 3-9-1
     tx: 79
     in_progress: true
-    pf: 1169.0
-    pa: 1401.9
+    pf: 1292.5
+    pa: 1534.0
   - year: 2025
     team: Thoughts and Players
     tag: null
@@ -18899,11 +18899,11 @@ theoceanpulse:
     avg_pa: 80.2
   - opp_id: gganoom
     opp_short: Grant
-    record: 1-3
-    win_pct: '.250'
-    win_color: '#fbd496'
-    avg_pf: 94.1
-    avg_pa: 112.9
+    record: 1-4
+    win_pct: '.200'
+    win_color: '#fbdba5'
+    avg_pf: 100.0
+    avg_pa: 116.7
   - opp_id: henpen28
     opp_short: Henry
     record: 10-6
@@ -20818,7 +20818,7 @@ theoceanpulse:
       round: 17
   current_roster:
     year: 2026
-    week: 13
+    week: 14
     players:
     - player: Jared Goff
       pos: QB
@@ -20921,8 +20921,8 @@ lukstein:
     text: 7× Playoffs
     strong: false
   resume:
-    all_time: 77-96
-    win_pct: '.445'
+    all_time: 78-96
+    win_pct: '.448'
     titles: '1'
     sackos: 1
     playoff_apps: 7
@@ -20950,11 +20950,11 @@ lukstein:
     tag: null
     logo: https://g.espncdn.com/s/ffllm/logos/TeamMascots-RobbHarskamp/Team_Mascots-08.svg
     finish: 12th
-    record: 2-10
+    record: 3-10
     tx: 50
     in_progress: true
-    pf: 1072.6
-    pa: 1468.8
+    pf: 1186.4
+    pa: 1523.7
   - year: 2025
     team: 2x Runner Up
     tag: null
@@ -21174,11 +21174,11 @@ lukstein:
     avg_pa: 91.3
   - opp_id: shawne2520997
     opp_short: Shawnee
-    record: 4-8
-    win_pct: '.333'
-    win_color: '#faca7e'
-    avg_pf: 110.9
-    avg_pa: 103.7
+    record: 5-8
+    win_pct: '.385'
+    win_color: '#fac46f'
+    avg_pf: 111.1
+    avg_pa: 100.0
   - opp_id: purpsworth
     opp_short: Trevor
     record: 6-2
@@ -22821,7 +22821,7 @@ lukstein:
       round: 16
   current_roster:
     year: 2026
-    week: 13
+    week: 14
     players:
     - player: C.J. Stroud
       pos: QB

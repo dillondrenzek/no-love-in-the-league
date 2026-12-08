@@ -1,9 +1,9 @@
 2026:
-  as_of_week: 12
-  live_week: 13
-  now_week: 13
-  now_projected: true
-  updated_at: Dec 7, 8:04 PM PST
+  as_of_week: 13
+  live_week: null
+  now_week: null
+  now_projected: false
+  updated_at: Dec 8, 12:59 AM PST
   sims: 10000
   rows:
   - fid: jackperkins74
@@ -11,9 +11,9 @@
     owner: Jack
     logo: https://g.espncdn.com/lm-static/logo-packs/ffl/BoneHeads-ToddDetwiler/BoneHeads-07a.svg
     record: 10-3
-    pf: '1699.9'
+    pf: '1698.3'
     pf_color: '#ee6e3c'
-    rating: 127.9
+    rating: 127.8
     proj_wins: 10.6
     cells:
       sacko_bye:
@@ -36,14 +36,14 @@
         dim: false
         clinched: true
     wc_gap:
-      text: 212.1 (+212.1)
-      total: '212.1'
-      ppg: (+212.1)
-      title: 'Top five by record. If it drops out: 212.1 PF ahead of the 6th seed
+      text: 210.5 (+210.5)
+      total: '210.5'
+      ppg: (+210.5)
+      title: 'Top five by record. If it drops out: 210.5 PF ahead of the 6th seed
         with 1 game left'
       dim: true
-      gap: -212.1
-      pf_gap: -212.1
+      gap: -210.5
+      pf_gap: -210.5
     seed: 1
   - fid: zachzoske
     team: Tuten Your Mother, Respectfully
@@ -51,7 +51,7 @@
     logo: https://www.thedrawplay.com/wp-content/uploads/2021/08/Dolphins-3.png
     record: 9-4
     pf: '1630.3'
-    pf_color: '#f18241'
+    pf_color: '#f18140'
     rating: 123.5
     proj_wins: 9.4
     cells:
@@ -69,8 +69,8 @@
         clinched: true
         trend: null
       bye:
-        text: 41%
-        color: '#fac166'
+        text: 59%
+        color: '#f7a94a'
         dim: false
     wc_gap:
       text: 142.5 (+142.5)
@@ -87,10 +87,10 @@
     owner: Wade
     logo: https://g.espncdn.com/lm-static/logo-packs/core/DIS_Avengers_EndGame/DIS_Avengers_EndGame_Thanos.svg
     record: 8-5
-    pf: '1710.8'
+    pf: '1708.0'
     pf_color: '#ee6b3b'
-    rating: 128.6
-    proj_wins: 9.1
+    rating: 128.4
+    proj_wins: 8.7
     cells:
       sacko_bye:
         text: ✕
@@ -104,28 +104,28 @@
         dim: false
         trend: null
       bye:
-        text: 58%
-        color: '#f7a94a'
+        text: 41%
+        color: '#fac168'
         dim: false
     wc_gap:
-      text: 223.0 (+223.0)
-      total: '223.0'
-      ppg: (+223.0)
-      title: 'Top five by record. If it drops out: 223.0 PF ahead of the 6th seed
+      text: 220.2 (+220.2)
+      total: '220.2'
+      ppg: (+220.2)
+      title: 'Top five by record. If it drops out: 220.2 PF ahead of the 6th seed
         with 1 game left'
       dim: true
-      gap: -223.0
-      pf_gap: -223.0
+      gap: -220.2
+      pf_gap: -220.2
     seed: 3
   - fid: gganoom
     team: One Big Beautiful Dillbot
     owner: Grant
     logo: https://g.espncdn.com/lm-static/logo-packs/ffl/SmackTalk-LeoEspinosa/u_mad_bro-09.svg
     record: 8-5
-    pf: '1580.6'
+    pf: '1578.6'
     pf_color: '#f39044'
-    rating: 120.3
-    proj_wins: 8.6
+    rating: 120.2
+    proj_wins: 8.5
     cells:
       sacko_bye:
         text: ✕
@@ -141,28 +141,28 @@
           dir: up
           text: ▲2
       bye:
-        text: <1%
-        color: '#ffffff'
-        dim: true
+        text: 1%
+        color: '#fdf2de'
+        dim: false
     wc_gap:
-      text: 92.8 (+92.8)
-      total: '92.8'
-      ppg: (+92.8)
-      title: 'Top five by record. If it drops out: 92.8 PF ahead of the 6th seed with
+      text: 90.8 (+90.8)
+      total: '90.8'
+      ppg: (+90.8)
+      title: 'Top five by record. If it drops out: 90.8 PF ahead of the 6th seed with
         1 game left'
       dim: true
-      gap: -92.8
-      pf_gap: -92.8
+      gap: -90.8
+      pf_gap: -90.8
     seed: 4
   - fid: whowonthelastsuperbowl
     team: Trick or Trick It’s Mike Vick
     owner: Nate
     logo: http://orig09.deviantart.net/9f0a/f/2009/034/b/b/michael_vick__pokemon_trainer_by_o12t14a86.jpg
     record: 8-5
-    pf: '1518.5'
-    pf_color: '#f6a248'
-    rating: 116.4
-    proj_wins: 8.4
+    pf: '1515.0'
+    pf_color: '#f6a348'
+    rating: 116.1
+    proj_wins: 8.5
     cells:
       sacko_bye:
         text: ✕
@@ -182,14 +182,14 @@
         color: '#ffffff'
         dim: true
     wc_gap:
-      text: 30.7 (+30.7)
-      total: '30.7'
-      ppg: (+30.7)
-      title: 'Top five by record. If it drops out: 30.7 PF ahead of the 6th seed with
+      text: 27.2 (+27.2)
+      total: '27.2'
+      ppg: (+27.2)
+      title: 'Top five by record. If it drops out: 27.2 PF ahead of the 6th seed with
         1 game left'
       dim: true
-      gap: -30.7
-      pf_gap: -30.7
+      gap: -27.2
+      pf_gap: -27.2
     seed: 5
   - fid: kevbots22
     team: Remember the Nice Guys, ChatGPT
@@ -197,9 +197,9 @@
     logo: http://news.images.itv.com/image/file/662476/stream_img.jpg
     record: 6-6-1
     pf: '1487.8'
-    pf_color: '#f7ab4a'
+    pf_color: '#f7aa4a'
     rating: 114.4
-    proj_wins: 6.9
+    proj_wins: 7.2
     cells:
       sacko_bye:
         text: ✕
@@ -208,12 +208,12 @@
         dim: true
         eliminated: true
       playoffs:
-        text: 52%
-        color: '#f9b44c'
+        text: 55%
+        color: '#f8af4b'
         dim: false
         trend:
           dir: up
-          text: ▲31
+          text: ▲34
       bye:
         text: ✕
         title: Can't finish in the top two
@@ -233,7 +233,7 @@
     logo: https://i.pinimg.com/564x/0b/e6/03/0be603a7f804d6d4b34b6f09510859ce.jpg
     record: 7-6
     pf: '1369.1'
-    pf_color: '#fac87a'
+    pf_color: '#fac879'
     rating: 106.9
     proj_wins: 7.4
     cells:
@@ -270,9 +270,9 @@
     owner: Shawnee
     logo: https://g.espncdn.com/lm-static/logo-packs/ffl/Talent-ChipWass/talent-russini_2.svg
     record: 5-8
-    pf: '1483.8'
+    pf: '1480.4'
     pf_color: '#f8ac4b'
-    rating: 114.3
+    rating: 114.0
     proj_wins: 5.6
     cells:
       sacko_bye:
@@ -282,12 +282,12 @@
         dim: true
         eliminated: true
       playoffs:
-        text: 40%
-        color: '#fac36c'
+        text: 35%
+        color: '#fac878'
         dim: false
         trend:
           dir: down
-          text: ▼49
+          text: ▼53
       bye:
         text: ✕
         title: Can't finish in the top two
@@ -295,13 +295,13 @@
         dim: true
         eliminated: true
     wc_gap:
-      text: −4.0 (−4.0)
-      total: −4.0
-      ppg: (−4.0)
-      title: 4.0 PF behind the 6th seed with 1 game left
+      text: −7.4 (−7.4)
+      total: −7.4
+      ppg: (−7.4)
+      title: 7.4 PF behind the 6th seed with 1 game left
       dim: false
-      gap: 4.0
-      pf_gap: 4.0
+      gap: 7.4
+      pf_gap: 7.4
     seed: 8
   - fid: schirmerj
     team: Return of the IDP
@@ -310,8 +310,8 @@
     record: 5-8
     pf: '1462.7'
     pf_color: '#f8b24c'
-    rating: 112.9
-    proj_wins: 5.7
+    rating: 112.8
+    proj_wins: 5.6
     cells:
       sacko_bye:
         text: ✕
@@ -320,12 +320,12 @@
         dim: true
         eliminated: true
       playoffs:
-        text: 9%
-        color: '#fce8c6'
+        text: 10%
+        color: '#fce7c2'
         dim: false
         trend:
           dir: up
-          text: ▲5
+          text: ▲6
       bye:
         text: ✕
         title: Can't finish in the top two
@@ -346,9 +346,9 @@
     owner: Lexi
     logo: https://g.espncdn.com/lm-static/logo-packs/ffl/MickeyAndDonald-Disney/Disney-03.svg
     record: 5-8
-    pf: '1425.4'
-    pf_color: '#f9bb5a'
-    rating: 110.5
+    pf: '1422.6'
+    pf_color: '#f9bc5b'
+    rating: 110.3
     proj_wins: 5.3
     cells:
       sacko_bye:
@@ -369,13 +369,13 @@
         dim: true
         eliminated: true
     wc_gap:
-      text: −62.4 (−62.4)
-      total: −62.4
-      ppg: (−62.4)
-      title: 62.4 PF behind the 6th seed with 1 game left
+      text: −65.2 (−65.2)
+      total: −65.2
+      ppg: (−65.2)
+      title: 65.2 PF behind the 6th seed with 1 game left
       dim: false
-      gap: 62.4
-      pf_gap: 62.4
+      gap: 65.2
+      pf_gap: 65.2
     seed: 10
   - fid: theoceanpulse
     team: Im Bleeding Making Me the Shiva
@@ -383,9 +383,9 @@
     logo: https://mystique-api.fantasy.espn.com/apis/v1/domains/lm/images/7062ab60-dd9b-11f1-8902-81b7ea60f4aa
     record: 3-9-1
     pf: '1292.5'
-    pf_color: '#fbdaa5'
-    rating: 102.1
-    proj_wins: 3.8
+    pf_color: '#fbdaa4'
+    rating: 102.0
+    proj_wins: 3.9
     cells:
       sacko_bye:
         text: '>99%'
@@ -419,7 +419,7 @@
     pf: '1186.4'
     pf_color: '#fdf3e0'
     rating: 95.3
-    proj_wins: 3.2
+    proj_wins: 3.3
     cells:
       sacko_bye:
         text: '>99%'
@@ -445,436 +445,8 @@
       gap: 301.4
       pf_gap: 301.4
     seed: 12
-  settled_rows:
-  - fid: jackperkins74
-    team: I Love Skatt
-    owner: Jack
-    logo: https://g.espncdn.com/lm-static/logo-packs/ffl/BoneHeads-ToddDetwiler/BoneHeads-07a.svg
-    record: 10-2
-    pf: '1616.1'
-    pf_color: '#ee6b3b'
-    rating: 131.0
-    proj_wins: 11.4
-    cells:
-      sacko_bye:
-        text: ✕
-        title: Can't finish in the bottom two
-        color: '#ffffff'
-        dim: true
-        eliminated: true
-      playoffs:
-        text: ✓
-        title: Clinched
-        color: '#ee6b3b'
-        dim: false
-        clinched: true
-        trend: null
-      bye:
-        text: 97%
-        color: '#ef703c'
-        dim: false
-    wc_gap:
-      text: 190.6 (+95.3)
-      total: '190.6'
-      ppg: (+95.3)
-      title: 'Top five by record. If it drops out: 190.6 PF ahead of the 6th seed
-        with 2 games left'
-      dim: true
-      gap: -95.3
-      pf_gap: -190.6
-    seed: 1
-  - fid: zachzoske
-    team: Tuten Your Mother, Respectfully
-    owner: Zach
-    logo: https://www.thedrawplay.com/wp-content/uploads/2021/08/Dolphins-3.png
-    record: 9-3
-    pf: '1556.1'
-    pf_color: '#f07c3f'
-    rating: 127.0
-    proj_wins: 10.1
-    cells:
-      sacko_bye:
-        text: ✕
-        title: Can't finish in the bottom two
-        color: '#ffffff'
-        dim: true
-        eliminated: true
-      playoffs:
-        text: ✓
-        title: Clinched
-        color: '#ee6b3b'
-        dim: false
-        clinched: true
-        trend: null
-      bye:
-        text: 55%
-        color: '#f8af4b'
-        dim: false
-    wc_gap:
-      text: 130.6 (+65.3)
-      total: '130.6'
-      ppg: (+65.3)
-      title: 'Top five by record. If it drops out: 130.6 PF ahead of the 6th seed
-        with 2 games left'
-      dim: true
-      gap: -65.3
-      pf_gap: -130.6
-    seed: 2
-  - fid: sturmanator15
-    team: The People's Commissioner
-    owner: Wade
-    logo: https://g.espncdn.com/lm-static/logo-packs/core/DIS_Avengers_EndGame/DIS_Avengers_EndGame_Thanos.svg
-    record: 8-4
-    pf: '1600.0'
-    pf_color: '#ef6f3c'
-    rating: 129.9
-    proj_wins: 9.5
-    cells:
-      sacko_bye:
-        text: ✕
-        title: Can't finish in the bottom two
-        color: '#ffffff'
-        dim: true
-        eliminated: true
-      playoffs:
-        text: '>99%'
-        color: '#ee6b3b'
-        dim: false
-        trend: null
-      bye:
-        text: 49%
-        color: '#f9b851'
-        dim: false
-    wc_gap:
-      text: 174.5 (+87.2)
-      total: '174.5'
-      ppg: (+87.2)
-      title: 'Top five by record. If it drops out: 174.5 PF ahead of the 6th seed
-        with 2 games left'
-      dim: true
-      gap: -87.2
-      pf_gap: -174.5
-    seed: 3
-  - fid: gganoom
-    team: One Big Beautiful Dillbot
-    owner: Grant
-    logo: https://g.espncdn.com/lm-static/logo-packs/ffl/SmackTalk-LeoEspinosa/u_mad_bro-09.svg
-    record: 7-5
-    pf: '1446.5'
-    pf_color: '#f59a46'
-    rating: 119.5
-    proj_wins: 8.3
-    cells:
-      sacko_bye:
-        text: ✕
-        title: Can't finish in the bottom two
-        color: '#ffffff'
-        dim: true
-        eliminated: true
-      playoffs:
-        text: 98%
-        color: '#ef6f3c'
-        dim: false
-        trend: null
-      bye:
-        text: <1%
-        color: '#ffffff'
-        dim: true
-    wc_gap:
-      text: 21.0 (+10.5)
-      total: '21.0'
-      ppg: (+10.5)
-      title: 'Top five by record. If it drops out: 21.0 PF ahead of the 6th seed with
-        2 games left'
-      dim: true
-      gap: -10.5
-      pf_gap: -21.0
-    seed: 4
-  - fid: whowonthelastsuperbowl
-    team: Trick or Trick It’s Mike Vick
-    owner: Nate
-    logo: http://orig09.deviantart.net/9f0a/f/2009/034/b/b/michael_vick__pokemon_trainer_by_o12t14a86.jpg
-    record: 7-5
-    pf: '1408.0'
-    pf_color: '#f6a449'
-    rating: 116.9
-    proj_wins: 7.8
-    cells:
-      sacko_bye:
-        text: ✕
-        title: Can't finish in the bottom two
-        color: '#ffffff'
-        dim: true
-        eliminated: true
-      playoffs:
-        text: 86%
-        color: '#f18040'
-        dim: false
-        trend:
-          dir: down
-          text: ▼7
-      bye:
-        text: <1%
-        color: '#ffffff'
-        dim: true
-    wc_gap:
-      text: −17.5 (−8.8)
-      total: −17.5
-      ppg: (−8.8)
-      title: 'Top five by record. If it drops out: 17.5 PF behind the 6th seed with
-        2 games left'
-      dim: true
-      gap: 8.8
-      pf_gap: 17.5
-    seed: 5
-  - fid: shawne2520997
-    team: Swift kick in the Dak
-    owner: Shawnee
-    logo: https://g.espncdn.com/lm-static/logo-packs/ffl/Talent-ChipWass/talent-russini_2.svg
-    record: 5-7
-    pf: '1425.5'
-    pf_color: '#f6a048'
-    rating: 118.1
-    proj_wins: 6.4
-    cells:
-      sacko_bye:
-        text: <1%
-        color: '#ffffff'
-        dim: true
-      playoffs:
-        text: 89%
-        color: '#f17c3f'
-        dim: false
-        trend:
-          dir: up
-          text: ▲34
-      bye:
-        text: ✕
-        title: Can't finish in the top two
-        color: '#ffffff'
-        dim: true
-        eliminated: true
-    wc_gap:
-      text: WC
-      title: Holds the 6th seed (the points wildcard)
-      dim: false
-      gap: null
-      holder: true
-    seed: 6
-  - fid: purpsworth
-    team: I am dead inside
-    owner: Trevor
-    logo: https://i.pinimg.com/564x/0b/e6/03/0be603a7f804d6d4b34b6f09510859ce.jpg
-    record: 6-6
-    pf: '1272.8'
-    pf_color: '#fac674'
-    rating: 107.8
-    proj_wins: 6.6
-    cells:
-      sacko_bye:
-        text: ✕
-        title: Can't finish in the bottom two
-        color: '#ffffff'
-        dim: true
-        eliminated: true
-      playoffs:
-        text: 4%
-        color: '#fdefd6'
-        dim: false
-        trend:
-          dir: up
-          text: ▲2
-      bye:
-        text: ✕
-        title: Can't finish in the top two
-        color: '#ffffff'
-        dim: true
-        eliminated: true
-    wc_gap:
-      text: −152.7 (−76.4)
-      total: −152.7
-      ppg: (−76.4)
-      title: 152.7 PF behind the 6th seed with 2 games left
-      dim: false
-      gap: 76.4
-      pf_gap: 152.7
-    seed: 7
-  - fid: kevbots22
-    team: Remember the Nice Guys, ChatGPT
-    owner: Kevin
-    logo: http://news.images.itv.com/image/file/662476/stream_img.jpg
-    record: 5-6-1
-    pf: '1375.9'
-    pf_color: '#f8ad4b'
-    rating: 114.8
-    proj_wins: 6.6
-    cells:
-      sacko_bye:
-        text: ✕
-        title: Can't finish in the bottom two
-        color: '#ffffff'
-        dim: true
-        eliminated: true
-      playoffs:
-        text: 21%
-        color: '#fbdaa4'
-        dim: false
-        trend: null
-      bye:
-        text: ✕
-        title: Can't finish in the top two
-        color: '#ffffff'
-        dim: true
-        eliminated: true
-    wc_gap:
-      text: −49.6 (−24.8)
-      total: −49.6
-      ppg: (−24.8)
-      title: 49.6 PF behind the 6th seed with 2 games left
-      dim: false
-      gap: 24.8
-      pf_gap: 49.6
-    seed: 8
-  - fid: schirmerj
-    team: Return of the IDP
-    owner: Jono
-    logo: http://a.espncdn.com/photo/2012/0907/simmons_iliustration_g_mp_640.jpg
-    record: 5-7
-    pf: '1350.9'
-    pf_color: '#f9b44d'
-    rating: 113.1
-    proj_wins: 6.2
-    cells:
-      sacko_bye:
-        text: 2%
-        color: '#fdf1db'
-        dim: false
-      playoffs:
-        text: 4%
-        color: '#fdeed5'
-        dim: false
-        trend:
-          dir: down
-          text: ▼27
-      bye:
-        text: ✕
-        title: Can't finish in the top two
-        color: '#ffffff'
-        dim: true
-        eliminated: true
-    wc_gap:
-      text: −74.6 (−37.3)
-      total: −74.6
-      ppg: (−37.3)
-      title: 74.6 PF behind the 6th seed with 2 games left
-      dim: false
-      gap: 37.3
-      pf_gap: 74.6
-    seed: 9
-  - fid: alexandra
-    team: Cornstar
-    owner: Lexi
-    logo: https://g.espncdn.com/lm-static/logo-packs/ffl/MickeyAndDonald-Disney/Disney-03.svg
-    record: 4-8
-    pf: '1296.8'
-    pf_color: '#fac167'
-    rating: 109.4
-    proj_wins: 4.7
-    cells:
-      sacko_bye:
-        text: 25%
-        color: '#fbd597'
-        dim: false
-      playoffs:
-        text: <1%
-        color: '#ffffff'
-        dim: true
-        trend: null
-      bye:
-        text: ✕
-        title: Can't finish in the top two
-        color: '#ffffff'
-        dim: true
-        eliminated: true
-    wc_gap:
-      text: −128.7 (−64.3)
-      total: −128.7
-      ppg: (−64.3)
-      title: 128.7 PF behind the 6th seed with 2 games left
-      dim: false
-      gap: 64.3
-      pf_gap: 128.7
-    seed: 10
-  - fid: theoceanpulse
-    team: Im Bleeding Making Me the Shiva
-    owner: Dillon
-    logo: https://mystique-api.fantasy.espn.com/apis/v1/domains/lm/images/7062ab60-dd9b-11f1-8902-81b7ea60f4aa
-    record: 3-8-1
-    pf: '1169.0'
-    pf_color: '#fcddac'
-    rating: 100.8
-    proj_wins: 4.1
-    cells:
-      sacko_bye:
-        text: 74%
-        color: '#f49344'
-        dim: false
-      playoffs:
-        text: <1%
-        color: '#ffffff'
-        dim: true
-        trend: null
-      bye:
-        text: ✕
-        title: Can't finish in the top two
-        color: '#ffffff'
-        dim: true
-        eliminated: true
-    wc_gap:
-      text: −256.5 (−128.2)
-      total: −256.5
-      ppg: (−128.2)
-      title: 256.5 PF behind the 6th seed with 2 games left
-      dim: false
-      gap: 128.2
-      pf_gap: 256.5
-    seed: 11
-  - fid: lukstein
-    team: 2x Runner Up
-    owner: Luke
-    logo: https://g.espncdn.com/s/ffllm/logos/TeamMascots-RobbHarskamp/Team_Mascots-08.svg
-    record: 2-10
-    pf: '1072.6'
-    pf_color: '#fdf3e0'
-    rating: 94.2
-    proj_wins: 2.4
-    cells:
-      sacko_bye:
-        text: '>99%'
-        color: '#ee6b3b'
-        dim: false
-      playoffs:
-        text: <1%
-        color: '#ffffff'
-        dim: true
-        trend: null
-      bye:
-        text: ✕
-        title: Can't finish in the top two
-        color: '#ffffff'
-        dim: true
-        eliminated: true
-    wc_gap:
-      text: −352.9 (−176.5)
-      total: −352.9
-      ppg: (−176.5)
-      title: 352.9 PF behind the 6th seed with 2 games left
-      dim: false
-      gap: 176.5
-      pf_gap: 352.9
-    seed: 12
   rooting:
-    week: 13
+    week: 14
     rows:
     - fid: jackperkins74
       owner: Jack
@@ -889,7 +461,7 @@
       win_p: null
       lose_p: null
       root: []
-      note: Play spoiler against Trevor
+      note: Play spoiler against Zach
       settled: The bye is all but locked
     - fid: zachzoske
       owner: Zach
@@ -897,14 +469,14 @@
       logo: https://www.thedrawplay.com/wp-content/uploads/2021/08/Dolphins-3.png
       goal: bye
       label: A first-round bye
-      now: 41%
-      win: null
-      lose: 41%
-      now_p: 0.4134
-      win_p: null
-      lose_p: 0.4134
+      now: 59%
+      win: '>99%'
+      lose: 26%
+      now_p: 0.5857
+      win_p: 1.0
+      lose_p: 0.2573
       root:
-      - Kevin over Wade
+      - Lexi over Wade
       note: null
       settled: null
     - fid: sturmanator15
@@ -913,30 +485,31 @@
       logo: https://g.espncdn.com/lm-static/logo-packs/core/DIS_Avengers_EndGame/DIS_Avengers_EndGame_Thanos.svg
       goal: bye
       label: A first-round bye
-      now: 58%
-      win: 88%
-      lose: 42%
-      now_p: 0.5836
-      win_p: 0.8819
-      lose_p: 0.4184
-      root: []
+      now: 41%
+      win: 55%
+      lose: <1%
+      now_p: 0.409
+      win_p: 0.5539
+      lose_p: 0.0
+      root:
+      - Jack over Zach
       note: null
       settled: null
     - fid: gganoom
       owner: Grant
       team: One Big Beautiful Dillbot
       logo: https://g.espncdn.com/lm-static/logo-packs/ffl/SmackTalk-LeoEspinosa/u_mad_bro-09.svg
-      goal: null
-      label: null
-      now: null
-      win: null
-      lose: null
-      now_p: null
-      win_p: null
-      lose_p: null
+      goal: bye
+      label: A first-round bye
+      now: 1%
+      win: 1%
+      lose: <1%
+      now_p: 0.0053
+      win_p: 0.0097
+      lose_p: 0.0
       root: []
-      note: Play spoiler against Dillon
-      settled: In; the bye is out of reach
+      note: null
+      settled: null
     - fid: whowonthelastsuperbowl
       owner: Nate
       team: Trick or Trick It’s Mike Vick
@@ -950,7 +523,7 @@
       win_p: null
       lose_p: null
       root: []
-      note: Play spoiler against Zach
+      note: Play spoiler against Grant
       settled: In; the bye is out of reach
     - fid: kevbots22
       owner: Kevin
@@ -958,14 +531,16 @@
       logo: http://news.images.itv.com/image/file/662476/stream_img.jpg
       goal: playoffs
       label: A playoff spot
-      now: 52%
-      win: 52%
-      lose: 51%
-      now_p: 0.5153
-      win_p: 0.5162
-      lose_p: 0.5137
-      root: []
-      note: '6th seed: 4.0 ahead of Shawnee'
+      now: 55%
+      win: 65%
+      lose: 25%
+      now_p: 0.5458
+      win_p: 0.6483
+      lose_p: 0.2487
+      root:
+      - Trevor over Shawnee
+      - Dillon over Jono
+      note: '6th seed: 7.4 ahead of Shawnee'
       settled: null
     - fid: purpsworth
       owner: Trevor
@@ -980,7 +555,7 @@
       win_p: null
       lose_p: null
       root: []
-      note: Play spoiler against Jack
+      note: Play spoiler against Shawnee
       settled: Out of the playoffs, clear of the Sacko bye
     - fid: shawne2520997
       owner: Shawnee
@@ -988,14 +563,16 @@
       logo: https://g.espncdn.com/lm-static/logo-packs/ffl/Talent-ChipWass/talent-russini_2.svg
       goal: playoffs
       label: A playoff spot
-      now: 40%
-      win: null
-      lose: 40%
-      now_p: 0.3957
-      win_p: null
-      lose_p: 0.3957
-      root: []
-      note: '6th seed: 4.0 behind Kevin'
+      now: 35%
+      win: 47%
+      lose: 17%
+      now_p: 0.3527
+      win_p: 0.4727
+      lose_p: 0.1724
+      root:
+      - Luke over Kevin
+      - Dillon over Jono
+      note: '6th seed: 7.4 behind Kevin'
       settled: null
     - fid: schirmerj
       owner: Jono
@@ -1003,13 +580,15 @@
       logo: http://a.espncdn.com/photo/2012/0907/simmons_iliustration_g_mp_640.jpg
       goal: playoffs
       label: A playoff spot
-      now: 9%
-      win: null
-      lose: 9%
-      now_p: 0.0881
-      win_p: null
-      lose_p: 0.0881
-      root: []
+      now: 10%
+      win: 15%
+      lose: 2%
+      now_p: 0.1006
+      win_p: 0.1473
+      lose_p: 0.017
+      root:
+      - Luke over Kevin
+      - Trevor over Shawnee
       note: '6th seed: 25.1 behind Kevin'
       settled: null
     - fid: alexandra
@@ -1025,7 +604,7 @@
       win_p: null
       lose_p: null
       root: []
-      note: Play spoiler against Jono
+      note: Play spoiler against Wade
       settled: Out of the playoffs, clear of the Sacko bye
     - fid: theoceanpulse
       owner: Dillon
@@ -1040,7 +619,7 @@
       win_p: null
       lose_p: null
       root: []
-      note: Play spoiler against Grant
+      note: Play spoiler against Jono
       settled: The Sacko bye is all but locked
     - fid: lukstein
       owner: Luke
@@ -1055,7 +634,7 @@
       win_p: null
       lose_p: null
       root: []
-      note: Play spoiler against Shawnee
+      note: Play spoiler against Kevin
       settled: The Sacko bye is all but locked
   bracket:
     shiva:
@@ -1353,36 +932,34 @@
     in_text: A route came through. He's in.
     out_text: The run is over.
     final_text: null
-    status: alive
+    status: in
     final: false
-    chance: 0.999
-    other:
-      label: 'On a tiebreaker: level on wins with a rival, ahead on points'
-      chance: 0.111
+    chance: 1.0
+    other: null
     leak: 0.0
     routes:
     - title: Lock it up
       intro: ''
-      status: alive
-      done: 0
+      status: in
+      done: 1
       total: 1
-      chance: 0.888
+      chance: 1.0
       conditions:
       - label: Jack wins one more, or Wade drops one
-        status: open
-        lean: ahead
+        status: done
+        lean: null
         detail: null
         kind: any
         options:
         - label: 'Jack wins one of his last two: Trevor, then Zach'
           status: open
           detail: null
-          chance: 0.566
+          chance: 0.558
         - label: 'Wade drops one of his last two: Kevin, then Lexi'
-          status: open
+          status: done
           detail: null
-          chance: 0.74
-        chance: 0.888
+          chance: null
+        chance: null
   - fid: zachzoske
     title: Zach's Run to a Bye
     nav: Zach
@@ -1397,10 +974,10 @@
     final_text: null
     status: alive
     final: false
-    chance: 0.413
+    chance: 0.586
     other:
       label: 'On a tiebreaker: level on wins with a rival, ahead on points'
-      chance: 0.091
+      chance: 0.143
     leak: 0.0
     routes:
     - title: Lock it up
@@ -1408,7 +985,7 @@
       status: alive
       done: 0
       total: 1
-      chance: 0.322
+      chance: 0.442
       conditions:
       - label: Any one of these three
         status: open
@@ -1417,18 +994,18 @@
         kind: any
         options:
         - label: 'Zach wins out: Nate, then Jack'
-          status: open
+          status: dead
           detail: null
-          chance: 0.0
+          chance: null
         - label: Zach wins one, and Wade drops one
           status: open
           detail: null
-          chance: 0.322
+          chance: 0.442
         - label: Wade loses out, Dillon beats Grant, and Grant beats Nate
-          status: open
+          status: dead
           detail: null
-          chance: 0.0
-        chance: 0.322
+          chance: null
+        chance: 0.442
   - fid: sturmanator15
     title: Wade's Run to a Bye
     nav: Wade
@@ -1444,39 +1021,39 @@
     final_text: null
     status: alive
     final: false
-    chance: 0.584
+    chance: 0.409
     other:
       label: 'On a tiebreaker: level on wins with a rival, ahead on points'
-      chance: 0.436
+      chance: 0.409
     leak: 0.0
     routes:
     - title: Lock it up
       intro: ''
-      status: alive
-      done: 0
+      status: dead
+      done: 1
       total: 4
-      chance: 0.148
+      chance: 0.0
       conditions:
       - label: Wade beats Kevin in Week 13
-        status: open
-        lean: behind
+        status: dead
+        lean: null
         detail: null
-        chance: 0.356
+        chance: null
       - label: Wade beats Lexi in Week 14
         status: open
         lean: null
         detail: null
-        chance: 0.732
+        chance: 0.738
       - label: Zach loses to Nate in Week 13
-        status: open
-        lean: ahead
+        status: done
+        lean: null
         detail: null
-        chance: 1.0
+        chance: null
       - label: Zach loses to Jack in Week 14
         status: open
         lean: null
         detail: null
-        chance: 0.566
+        chance: 0.558
   - fid: gganoom
     title: Grant's Run to the Playoffs
     nav: Grant
@@ -1493,31 +1070,31 @@
     chance: 1.0
     other:
       label: 'Any other way: another combination of results, or a tiebreaker on points'
-      chance: 0.395
+      chance: 0.4
     leak: 0.0
     routes:
     - title: Lock it up
       intro: ''
       status: alive
-      done: 0
+      done: 1
       total: 2
-      chance: 0.605
+      chance: 0.6
       conditions:
       - label: Grant wins one of his last two
-        status: open
-        lean: ahead
+        status: done
+        lean: null
         detail: null
         kind: any
         options:
         - label: Grant beats Dillon in Week 13
-          status: open
+          status: done
           detail: null
-          chance: 1.0
+          chance: null
         - label: Grant beats Nate in Week 14
           status: open
           detail: null
-          chance: 0.561
-        chance: 1.0
+          chance: 0.549
+        chance: null
       - label: Trevor drops one of his last two
         status: open
         lean: null
@@ -1525,14 +1102,14 @@
         kind: any
         options:
         - label: Jack beats Trevor in Week 13
-          status: open
+          status: dead
           detail: null
-          chance: 0.0
+          chance: null
         - label: Shawnee beats Trevor in Week 14
           status: open
           detail: null
-          chance: 0.605
-        chance: 0.605
+          chance: 0.6
+        chance: 0.6
     - title: 'The points route: the 6th seed'
       intro: The 6th seed goes to the team with the most points outside the top five
         by record.
@@ -1562,31 +1139,31 @@
     chance: 1.0
     other:
       label: 'Any other way: another combination of results, or a tiebreaker on points'
-      chance: 0.395
+      chance: 0.4
     leak: 0.0
     routes:
     - title: Lock it up
       intro: ''
       status: alive
-      done: 0
+      done: 1
       total: 2
-      chance: 0.605
+      chance: 0.6
       conditions:
       - label: Nate wins one of his last two
-        status: open
-        lean: ahead
+        status: done
+        lean: null
         detail: null
         kind: any
         options:
         - label: Nate beats Zach in Week 13
-          status: open
+          status: done
           detail: null
-          chance: 1.0
+          chance: null
         - label: Nate beats Grant in Week 14
           status: open
           detail: null
-          chance: 0.439
-        chance: 1.0
+          chance: 0.451
+        chance: null
       - label: Trevor drops one of his last two
         status: open
         lean: null
@@ -1594,14 +1171,14 @@
         kind: any
         options:
         - label: Jack beats Trevor in Week 13
-          status: open
+          status: dead
           detail: null
-          chance: 0.0
+          chance: null
         - label: Shawnee beats Trevor in Week 14
           status: open
           detail: null
-          chance: 0.605
-        chance: 0.605
+          chance: 0.6
+        chance: 0.6
     - title: 'The points route: the 6th seed'
       intro: The 6th seed goes to the team with the most points outside the top five
         by record.
@@ -1636,8 +1213,8 @@
       intro: Trevor wins out, and only four teams finish ahead of him. A tie at 8-6
         goes to the other team on points, so everyone else has to stay at 7 wins or
         fewer.
-      status: alive
-      done: 2
+      status: dead
+      done: 3
       total: 5
       chance: 0.0
       conditions:
@@ -1647,30 +1224,30 @@
         detail: null
         chance: null
       - label: Trevor beats Jack in Week 13
-        status: open
-        lean: ahead
+        status: done
+        lean: null
         detail: null
-        chance: 1.0
+        chance: null
       - label: Trevor beats Shawnee in Week 14
         status: open
         lean: null
         detail: null
-        chance: 0.395
+        chance: 0.4
       - label: Nate or Grant finishes 7-7
-        status: open
-        lean: behind
+        status: dead
+        lean: null
         detail: null
         kind: any
         options:
         - label: 'Nate loses his last two: Zach, then Grant'
-          status: open
+          status: dead
           detail: null
-          chance: 0.0
+          chance: null
         - label: 'Grant loses his last two: Dillon, then Nate'
-          status: open
+          status: dead
           detail: null
-          chance: 0.0
-        chance: 0.0
+          chance: null
+        chance: null
       - label: 'Jono drops at least one of three: Jack, Lexi, Dillon'
         status: done
         lean: null
@@ -1702,14 +1279,14 @@
     final_text: null
     status: alive
     final: false
-    chance: 0.515
+    chance: 0.546
     other: null
     leak: 0.0
     routes:
     - title: 'The record route: the 5th seed at 7-6-1'
       intro: Kevin wins out, and only four teams finish ahead of him.
-      status: alive
-      done: 2
+      status: dead
+      done: 3
       total: 6
       chance: 0.0
       conditions:
@@ -1719,30 +1296,30 @@
         detail: null
         chance: null
       - label: Kevin beats Wade in Week 13
-        status: open
-        lean: ahead
+        status: done
+        lean: null
         detail: null
-        chance: 0.644
+        chance: null
       - label: Kevin beats Luke in Week 14
         status: open
         lean: null
         detail: null
-        chance: 0.752
+        chance: 0.744
       - label: Nate or Grant finishes 7-7
-        status: open
-        lean: behind
+        status: dead
+        lean: null
         detail: null
         kind: any
         options:
         - label: 'Nate loses his last two: Zach, then Grant'
-          status: open
+          status: dead
           detail: null
-          chance: 0.0
+          chance: null
         - label: 'Grant loses his last two: Dillon, then Nate'
-          status: open
+          status: dead
           detail: null
-          chance: 0.0
-        chance: 0.0
+          chance: null
+        chance: null
       - label: Trevor drops one of his last two
         status: open
         lean: null
@@ -1750,14 +1327,14 @@
         kind: any
         options:
         - label: Jack beats Trevor in Week 13
-          status: open
+          status: dead
           detail: null
-          chance: 0.0
+          chance: null
         - label: Shawnee beats Trevor in Week 14
           status: open
           detail: null
-          chance: 0.605
-        chance: 0.605
+          chance: 0.6
+        chance: 0.6
       - label: 'Jono drops at least one of three: Jack, Lexi, Dillon'
         status: done
         lean: null
@@ -1769,13 +1346,13 @@
       status: alive
       done: 0
       total: 1
-      chance: 0.515
+      chance: 0.546
       conditions:
       - label: Kevin finishes with the most points of any team outside the top five
         status: open
         lean: null
         detail: Holds it by 7.4
-        chance: 0.515
+        chance: 0.546
   - fid: shawne2520997
     title: Shawnee's Run to the Playoffs
     nav: Shawnee
@@ -1790,7 +1367,7 @@
     final_text: null
     status: alive
     final: false
-    chance: 0.396
+    chance: 0.353
     other: null
     leak: 0.0
     routes:
@@ -1799,23 +1376,23 @@
       status: alive
       done: 0
       total: 7
-      chance: 0.396
+      chance: 0.353
       conditions:
       - label: More points than Kevin, unless Kevin makes the top five
         status: open
-        lean: null
+        lean: behind
         detail: Behind by 7.4
         kind: any
         options:
         - label: Shawnee outscores Kevin on the season
           status: open
           detail: Behind by 7.4
-          chance: 0.438
+          chance: 0.397
         - label: Kevin makes the top five
-          status: open
+          status: dead
           detail: null
-          chance: 0.0
-        chance: 0.438
+          chance: null
+        chance: 0.397
       - label: More points than Jono, unless Jono makes the top five
         status: open
         lean: ahead
@@ -1825,12 +1402,12 @@
         - label: Shawnee outscores Jono on the season
           status: open
           detail: Ahead by 17.7
-          chance: 0.774
+          chance: 0.741
         - label: Jono makes the top five
-          status: open
+          status: dead
           detail: null
-          chance: 0.0
-        chance: 0.774
+          chance: null
+        chance: 0.741
       - label: More points than Trevor, unless Trevor makes the top five
         status: open
         lean: ahead
@@ -1874,7 +1451,7 @@
         - label: Shawnee outscores Nate on the season
           status: open
           detail: Behind by 34.6
-          chance: 0.108
+          chance: 0.101
         chance: 1.0
       - label: Jack, Zach and Wade all finish in the top five
         status: open
@@ -1888,16 +1465,16 @@
         chance: 0.983
     - title: 'The record route: the top five'
       intro: ''
-      status: alive
+      status: dead
       done: 0
       total: 1
       chance: 0.0
       conditions:
       - label: Shawnee finishes in the top five by record
-        status: open
+        status: dead
         lean: null
         detail: null
-        chance: 0.0
+        chance: null
   - fid: schirmerj
     title: Jono's Run to the Playoffs
     nav: Jono
@@ -1912,7 +1489,7 @@
     final_text: null
     status: alive
     final: false
-    chance: 0.088
+    chance: 0.101
     other: null
     leak: 0.0
     routes:
@@ -1921,38 +1498,38 @@
       status: alive
       done: 0
       total: 7
-      chance: 0.088
+      chance: 0.101
       conditions:
       - label: More points than Shawnee, unless Shawnee makes the top five
         status: open
-        lean: null
+        lean: behind
         detail: Behind by 17.7
         kind: any
         options:
         - label: Jono outscores Shawnee on the season
           status: open
           detail: Behind by 17.7
-          chance: 0.226
+          chance: 0.259
         - label: Shawnee makes the top five
-          status: open
+          status: dead
           detail: null
-          chance: 0.0
-        chance: 0.226
+          chance: null
+        chance: 0.259
       - label: More points than Kevin, unless Kevin makes the top five
         status: open
-        lean: null
+        lean: behind
         detail: Behind by 25.1
         kind: any
         options:
         - label: Jono outscores Kevin on the season
           status: open
           detail: Behind by 25.1
-          chance: 0.18
+          chance: 0.186
         - label: Kevin makes the top five
-          status: open
+          status: dead
           detail: null
-          chance: 0.0
-        chance: 0.18
+          chance: null
+        chance: 0.186
       - label: More points than Trevor, unless Trevor makes the top five
         status: open
         lean: ahead
@@ -1996,7 +1573,7 @@
         - label: Jono outscores Nate on the season
           status: open
           detail: Behind by 52.3
-          chance: 0.021
+          chance: 0.028
         chance: 1.0
       - label: Jack, Zach and Wade all finish in the top five
         status: open
@@ -2007,19 +1584,19 @@
         status: open
         lean: ahead
         detail: Ahead by 40.1
-        chance: 0.913
+        chance: 0.93
     - title: 'The record route: the top five'
       intro: ''
-      status: alive
+      status: dead
       done: 0
       total: 1
       chance: 0.0
       conditions:
       - label: Jono finishes in the top five by record
-        status: open
+        status: dead
         lean: null
         detail: null
-        chance: 0.0
+        chance: null
   - fid: alexandra
     title: Lexi's Escape from the Sacko Bye
     nav: Lexi
@@ -2034,7 +1611,7 @@
     in_text: Both boxes checked. She's out of the Sacko bye.
     out_text: The Sacko bye is hers.
     final_text: null
-    status: alive
+    status: in
     final: false
     chance: 1.0
     other: null
@@ -2042,43 +1619,43 @@
     routes:
     - title: Finish ahead of two teams
       intro: ''
-      status: alive
-      done: 0
+      status: in
+      done: 2
       total: 2
       chance: 1.0
       conditions:
       - label: Finish ahead of Luke
-        status: open
+        status: done
         lean: null
-        detail: 2 games ahead
-        chance: 1.0
+        detail: null
+        chance: null
       - label: Finish ahead of one more team
-        status: open
+        status: done
         lean: null
-        detail: 0.5 games ahead
+        detail: null
         kind: any
         options:
         - label: Ahead of Dillon
-          status: open
-          detail: 0.5 games ahead
-          chance: 1.0
+          status: done
+          detail: null
+          chance: null
         - label: Ahead of Jono
           status: open
-          detail: 1 game back
-          chance: 0.136
+          detail: Level on wins, behind on points
+          chance: 0.129
         - label: Ahead of Shawnee
           status: open
-          detail: 1 game back
-          chance: 0.111
+          detail: Level on wins, behind on points
+          chance: 0.109
         - label: Ahead of Kevin
-          status: open
-          detail: 1.5 games back
-          chance: 0.022
+          status: dead
+          detail: null
+          chance: null
         - label: Ahead of Trevor
-          status: open
-          detail: 2 games back
-          chance: 0.0
-        chance: 1.0
+          status: dead
+          detail: null
+          chance: null
+        chance: null
   - fid: theoceanpulse
     title: Dillon's Escape from the Sacko Bye
     nav: Dillon
@@ -2093,7 +1670,7 @@
     in_text: Both boxes checked. He's out of the Sacko bye.
     out_text: The Sacko bye is his.
     final_text: null
-    status: alive
+    status: dead
     final: false
     chance: 0.0
     other: null
@@ -2101,7 +1678,7 @@
     routes:
     - title: Finish ahead of two teams
       intro: ''
-      status: alive
+      status: dead
       done: 0
       total: 2
       chance: 0.0
@@ -2109,31 +1686,31 @@
       - label: Finish ahead of Luke
         status: open
         lean: null
-        detail: 1.5 games ahead
-        chance: 0.839
+        detail: 0.5 games ahead
+        chance: 0.84
       - label: Finish ahead of one more team
-        status: open
+        status: dead
         lean: null
-        detail: 0.5 games back
+        detail: null
         kind: any
         options:
         - label: Ahead of Lexi
-          status: open
-          detail: 0.5 games back
-          chance: 0.0
+          status: dead
+          detail: null
+          chance: null
         - label: Ahead of Jono
-          status: open
-          detail: 1.5 games back
-          chance: 0.0
+          status: dead
+          detail: null
+          chance: null
         - label: Ahead of Shawnee
-          status: open
-          detail: 1.5 games back
-          chance: 0.0
+          status: dead
+          detail: null
+          chance: null
         - label: Ahead of Kevin
-          status: open
-          detail: 2 games back
-          chance: 0.0
-        chance: 0.0
+          status: dead
+          detail: null
+          chance: null
+        chance: null
   - fid: lukstein
     title: Luke's Escape from the Sacko Bye
     nav: Luke
@@ -2148,7 +1725,7 @@
     in_text: Both boxes checked. He's out of the Sacko bye. Somehow.
     out_text: The Sacko bye is his.
     final_text: null
-    status: alive
+    status: dead
     final: false
     chance: 0.0
     other: null
@@ -2156,7 +1733,7 @@
     routes:
     - title: Finish ahead of two teams
       intro: ''
-      status: alive
+      status: dead
       done: 0
       total: 2
       chance: 0.0
@@ -2164,10 +1741,10 @@
       - label: Finish ahead of Dillon
         status: open
         lean: null
-        detail: 1.5 games back
-        chance: 0.162
+        detail: 0.5 games back
+        chance: 0.16
       - label: Finish ahead of Lexi
-        status: open
+        status: dead
         lean: null
-        detail: 2 games back
-        chance: 0.0
+        detail: null
+        chance: null
