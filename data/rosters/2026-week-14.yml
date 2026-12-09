@@ -1,6 +1,6 @@
 season: 2026
 week: 14
-captured_at: '2026-12-08T22:46:59+00:00'
+captured_at: '2026-12-09T08:31:42+00:00'
 rosters:
 - manager_id: '{1C08B299-B471-49F1-88B2-99B47149F176}'
   team_id: 1
@@ -811,7 +811,7 @@ rosters:
     starter: true
     proj: 0.0
     actual: null
-    injury: ''
+    injury: QUESTIONABLE
     pro_team: DAL
     bye_week: 14
   - player: J.K. Dobbins
@@ -1048,10 +1048,10 @@ rosters:
     bye_week: 13
   - player: CeeDee Lamb
     pos: WR
-    starter: true
+    starter: false
     proj: 0.0
     actual: null
-    injury: ''
+    injury: QUESTIONABLE
     pro_team: DAL
     bye_week: 14
   - player: Davante Adams
@@ -1096,7 +1096,7 @@ rosters:
     bye_week: 7
   - player: Brandon Aubrey
     pos: K
-    starter: true
+    starter: false
     proj: 0.0
     actual: null
     injury: ''
