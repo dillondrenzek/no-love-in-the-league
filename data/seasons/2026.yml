@@ -4,7 +4,7 @@
 
 season: 2026
 source: the-league-espn-api
-updated_at: 2026-12-10T04:53:07+00:00
+updated_at: 2026-12-10T19:02:10+00:00
 weeks_in_regular_season: 14
 
 # Lifecycle state (see design/season-state.md) — the site renders off this,
@@ -170,7 +170,7 @@ matchups:
   - { week: 13, home: zachzoske, away: whowonthelastsuperbowl, home_score: 74.2, away_score: 107.0, playoff: false }
   - { week: 14, home: lukstein, away: kevbots22, playoff: false, played: false, home_proj: 107.15, away_proj: 128.16 }
   - { week: 14, home: purpsworth, away: shawne2520997, playoff: false, played: false, home_proj: 108.02, away_proj: 97.78 }
-  - { week: 14, home: schirmerj, away: theoceanpulse, playoff: false, played: false, home_proj: 110.0, away_proj: 111.61 }
+  - { week: 14, home: schirmerj, away: theoceanpulse, playoff: false, played: false, home_proj: 110.0, away_proj: 112.33 }
   - { week: 14, home: sturmanator15, away: alexandra, playoff: false, played: false, home_proj: 131.65, away_proj: 78.6 }
   - { week: 14, home: whowonthelastsuperbowl, away: gganoom, playoff: false, played: false, home_proj: 106.48, away_proj: 116.5 }
   - { week: 14, home: zachzoske, away: jackperkins74, playoff: false, played: false, home_proj: 108.94, away_proj: 114.39 }
@@ -444,7 +444,7 @@ transactions:
   schirmerj: { adds: 24, drops: 23, moves: 47 }
   shawne2520997: { adds: 35, drops: 27, moves: 62 }
   sturmanator15: { adds: 44, drops: 40, moves: 84 }
-  theoceanpulse: { adds: 44, drops: 35, moves: 79 }
+  theoceanpulse: { adds: 45, drops: 36, moves: 81 }
   whowonthelastsuperbowl: { adds: 29, drops: 15, moves: 44 }
   zachzoske: { adds: 55, drops: 38, moves: 93 }
 
@@ -2217,6 +2217,10 @@ rosters:
     via: add
     week: 13
     waiver: false
+  - player: AJ Barner
+    via: add
+    week: 14
+    waiver: true
   kevbots22:
   - player: Chase Brown
     via: draft

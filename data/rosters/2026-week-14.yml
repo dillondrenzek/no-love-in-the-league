@@ -1,6 +1,6 @@
 season: 2026
 week: 14
-captured_at: '2026-12-10T04:52:44+00:00'
+captured_at: '2026-12-10T19:02:05+00:00'
 rosters:
 - manager_id: '{1C08B299-B471-49F1-88B2-99B47149F176}'
   team_id: 1
@@ -1266,14 +1266,6 @@ rosters:
     injury: ''
     pro_team: WSH
     bye_week: 7
-  - player: Chig Okonkwo
-    pos: TE
-    starter: true
-    proj: 6.54
-    actual: null
-    injury: ''
-    pro_team: WSH
-    bye_week: 7
   - player: Buccaneers D/ST
     pos: D/ST
     starter: true
@@ -1306,6 +1298,14 @@ rosters:
     injury: ''
     pro_team: PHI
     bye_week: 10
+  - player: AJ Barner
+    pos: TE
+    starter: true
+    proj: 7.26
+    actual: null
+    injury: ''
+    pro_team: SEA
+    bye_week: 11
 - manager_id: '{B3BF20F1-A5BA-40D2-BF20-F1A5BA00D2BF}'
   team_id: 13
   team_name: One Big Beautiful Dillbot
