@@ -4,7 +4,7 @@
 
 season: 2026
 source: the-league-espn-api
-updated_at: 2026-12-09T08:31:48+00:00
+updated_at: 2026-12-10T01:57:00+00:00
 weeks_in_regular_season: 14
 
 # Lifecycle state (see design/season-state.md) — the site renders off this,
@@ -168,12 +168,12 @@ matchups:
   - { week: 13, home: sturmanator15, away: kevbots22, home_score: 108.0, away_score: 111.9, playoff: false }
   - { week: 13, home: theoceanpulse, away: gganoom, home_score: 123.5, away_score: 132.1, playoff: false }
   - { week: 13, home: zachzoske, away: whowonthelastsuperbowl, home_score: 74.2, away_score: 107.0, playoff: false }
-  - { week: 14, home: lukstein, away: kevbots22, playoff: false, played: false, home_proj: 107.06, away_proj: 128.16 }
-  - { week: 14, home: purpsworth, away: shawne2520997, playoff: false, played: false, home_proj: 108.01, away_proj: 107.94 }
-  - { week: 14, home: schirmerj, away: theoceanpulse, playoff: false, played: false, home_proj: 107.12, away_proj: 111.61 }
-  - { week: 14, home: sturmanator15, away: alexandra, playoff: false, played: false, home_proj: 121.67, away_proj: 78.6 }
-  - { week: 14, home: whowonthelastsuperbowl, away: gganoom, playoff: false, played: false, home_proj: 92.77, away_proj: 122.57 }
-  - { week: 14, home: zachzoske, away: jackperkins74, playoff: false, played: false, home_proj: 116.0, away_proj: 107.07 }
+  - { week: 14, home: lukstein, away: kevbots22, playoff: false, played: false, home_proj: 107.15, away_proj: 128.16 }
+  - { week: 14, home: purpsworth, away: shawne2520997, playoff: false, played: false, home_proj: 108.02, away_proj: 97.78 }
+  - { week: 14, home: schirmerj, away: theoceanpulse, playoff: false, played: false, home_proj: 110.0, away_proj: 111.61 }
+  - { week: 14, home: sturmanator15, away: alexandra, playoff: false, played: false, home_proj: 131.65, away_proj: 78.6 }
+  - { week: 14, home: whowonthelastsuperbowl, away: gganoom, playoff: false, played: false, home_proj: 106.48, away_proj: 116.5 }
+  - { week: 14, home: zachzoske, away: jackperkins74, playoff: false, played: false, home_proj: 108.94, away_proj: 114.39 }
 
 # Completed trades this season (franchise-keyed). ESPN reveals a trade's
 # contents only to its participants, so trades no merged account was in
@@ -436,17 +436,17 @@ keepers:
 transactions_known: true
 transactions:
   alexandra: { adds: 18, drops: 17, moves: 35 }
-  gganoom: { adds: 15, drops: 9, moves: 24 }
-  jackperkins74: { adds: 67, drops: 51, moves: 118 }
+  gganoom: { adds: 16, drops: 10, moves: 26 }
+  jackperkins74: { adds: 68, drops: 52, moves: 120 }
   kevbots22: { adds: 10, drops: 8, moves: 18 }
-  lukstein: { adds: 28, drops: 22, moves: 50 }
+  lukstein: { adds: 29, drops: 23, moves: 52 }
   purpsworth: { adds: 18, drops: 9, moves: 27 }
-  schirmerj: { adds: 22, drops: 22, moves: 44 }
-  shawne2520997: { adds: 33, drops: 25, moves: 58 }
-  sturmanator15: { adds: 43, drops: 39, moves: 82 }
+  schirmerj: { adds: 24, drops: 23, moves: 47 }
+  shawne2520997: { adds: 35, drops: 27, moves: 62 }
+  sturmanator15: { adds: 44, drops: 40, moves: 84 }
   theoceanpulse: { adds: 44, drops: 35, moves: 79 }
-  whowonthelastsuperbowl: { adds: 27, drops: 13, moves: 40 }
-  zachzoske: { adds: 51, drops: 35, moves: 86 }
+  whowonthelastsuperbowl: { adds: 29, drops: 15, moves: 44 }
+  zachzoske: { adds: 55, drops: 38, moves: 93 }
 
 # Everyone rostered this season per franchise: the union of drafted players,
 # waiver/FA adds, and trade acquisitions, deduped by player and tagged with
@@ -727,6 +727,10 @@ rosters:
     via: add
     week: 13
     waiver: true
+  - player: Tyrone Tracy Jr.
+    via: add
+    week: 14
+    waiver: true
   gganoom:
   - player: Bijan Robinson
     via: draft
@@ -834,6 +838,10 @@ rosters:
   - player: Dalton Kincaid
     via: add
     week: 13
+    waiver: true
+  - player: Pat Bryant
+    via: add
+    week: 14
     waiver: true
   alexandra:
   - player: Ja'Marr Chase
@@ -1140,6 +1148,14 @@ rosters:
     via: add
     week: 13
     waiver: true
+  - player: Audric Estime
+    via: add
+    week: 14
+    waiver: true
+  - player: Bears D/ST
+    via: add
+    week: 14
+    waiver: true
   schirmerj:
   - player: Christian McCaffrey
     via: draft
@@ -1258,6 +1274,10 @@ rosters:
     via: add
     week: 13
     waiver: false
+  - player: Sione Vaki
+    via: add
+    week: 14
+    waiver: true
   lukstein:
   - player: Saquon Barkley
     via: draft
@@ -1395,6 +1415,10 @@ rosters:
   - player: Brandon McManus
     via: add
     week: 13
+    waiver: false
+  - player: Mike Washington Jr.
+    via: add
+    week: 14
     waiver: false
   purpsworth:
   - player: Jonathan Taylor
@@ -1721,6 +1745,10 @@ rosters:
     via: add
     week: 13
     waiver: true
+  - player: Cade Otton
+    via: add
+    week: 14
+    waiver: false
   zachzoske:
   - player: Amon-Ra St. Brown
     via: draft
@@ -1945,6 +1973,14 @@ rosters:
   - player: Joe Milton III
     via: add
     week: 13
+    waiver: false
+  - player: Emanuel Wilson
+    via: add
+    week: 14
+    waiver: false
+  - player: Harrison Wallace III
+    via: add
+    week: 14
     waiver: false
   theoceanpulse:
   - player: Omarion Hampton
@@ -2413,3 +2449,11 @@ rosters:
     via: add
     week: 13
     waiver: false
+  - player: Fernando Mendoza
+    via: add
+    week: 14
+    waiver: true
+  - player: Spencer Shrader
+    via: add
+    week: 14
+    waiver: true
