@@ -14681,7 +14681,7 @@ shawne2520997:
     playoff_apps: 8
     trades: 5
     trades_known: true
-    tx_per_year: 53.0
+    tx_per_year: 53.1
     tx_known: false
     seasons: 11
     best_finish:
@@ -14705,7 +14705,7 @@ shawne2520997:
     logo: https://g.espncdn.com/lm-static/logo-packs/ffl/Talent-ChipWass/talent-russini_2.svg
     finish: 8th
     record: 5-8
-    tx: 62
+    tx: 63
     in_progress: true
     pf: 1480.4
     pa: 1540.3
@@ -15198,6 +15198,10 @@ shawne2520997:
       via: add
       week: 14
       waiver: true
+    - player: Isiah Pacheco
+      via: add
+      week: 14
+      waiver: false
   - year: 2025
     players:
     - player: Jahmyr Gibbs
@@ -16471,10 +16475,10 @@ shawne2520997:
       cost: R1
       basis: Drafted R3
       ineligible: false
-    - player: David Montgomery
+    - player: Isiah Pacheco
       pos: RB
-      cost: R2
-      basis: Drafted R4
+      cost: R10
+      basis: Drafted R12
       ineligible: false
     - player: Audric Estime
       pos: RB
@@ -18785,7 +18789,7 @@ theoceanpulse:
     playoff_apps: 8
     trades: 17
     trades_known: true
-    tx_per_year: 57.2
+    tx_per_year: 57.4
     tx_known: false
     seasons: 11
     best_finish:
@@ -18808,7 +18812,7 @@ theoceanpulse:
     logo: https://mystique-api.fantasy.espn.com/apis/v1/domains/lm/images/7062ab60-dd9b-11f1-8902-81b7ea60f4aa
     finish: 11th
     record: 3-9-1
-    tx: 81
+    tx: 83
     in_progress: true
     pf: 1292.5
     pa: 1534.0
@@ -19483,6 +19487,10 @@ theoceanpulse:
       via: add
       week: 14
       waiver: true
+    - player: Joe Milton III
+      via: add
+      week: 14
+      waiver: false
   - year: 2025
     players:
     - player: Derrick Henry
@@ -20869,6 +20877,11 @@ theoceanpulse:
       cost: R13
       basis: Undrafted
       ineligible: false
+    - player: Joe Milton III
+      pos: QB
+      cost: R13
+      basis: Undrafted
+      ineligible: false
     - player: Breece Hall
       pos: RB
       cost: Ineligible
@@ -20888,11 +20901,6 @@ theoceanpulse:
       pos: RB
       cost: R10
       basis: Drafted R12
-      ineligible: false
-    - player: Will Shipley
-      pos: RB
-      cost: R13
-      basis: Undrafted
       ineligible: false
     - player: Ladd McConkey
       pos: WR
@@ -20972,7 +20980,7 @@ lukstein:
     playoff_apps: 7
     trades: 9
     trades_known: true
-    tx_per_year: 49.8
+    tx_per_year: 50.0
     tx_known: false
     seasons: 13
     best_finish:
@@ -20995,7 +21003,7 @@ lukstein:
     logo: https://g.espncdn.com/s/ffllm/logos/TeamMascots-RobbHarskamp/Team_Mascots-08.svg
     finish: 12th
     record: 3-10
-    tx: 52
+    tx: 54
     in_progress: true
     pf: 1186.4
     pa: 1523.7
@@ -21496,6 +21504,10 @@ lukstein:
     - player: Brandon McManus
       via: add
       week: 13
+      waiver: false
+    - player: Joe Mixon
+      via: add
+      week: 14
       waiver: false
     - player: Mike Washington Jr.
       via: add
@@ -22901,7 +22913,7 @@ lukstein:
       cost: R13
       basis: Undrafted
       ineligible: false
-    - player: Kimani Vidal
+    - player: Joe Mixon
       pos: RB
       cost: R13
       basis: Undrafted

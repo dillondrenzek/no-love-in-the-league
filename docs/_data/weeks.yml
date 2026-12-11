@@ -255,7 +255,7 @@
     result: miss
     winner_id: zachzoske
   projected_at: Sep 9, 2026 · 12:14 AM PDT
-  updated_at: Dec 10, 3:16 PM PST
+  updated_at: Dec 11, 1:54 AM PST
   current: false
   power:
   - rank: 1
@@ -654,7 +654,7 @@
     result: hit
     winner_id: schirmerj
   projected_at: Sep 17, 2026 · 1:57 PM PDT
-  updated_at: Dec 10, 3:16 PM PST
+  updated_at: Dec 11, 1:54 AM PST
   current: false
   power:
   - rank: 1
@@ -1046,7 +1046,7 @@
     result: hit
     winner_id: zachzoske
   projected_at: Sep 24, 2026 · 9:10 AM PDT
-  updated_at: Dec 10, 3:16 PM PST
+  updated_at: Dec 11, 1:54 AM PST
   current: false
   power:
   - rank: 1
@@ -1445,7 +1445,7 @@
     result: hit
     winner_id: zachzoske
   projected_at: Oct 1, 2026 · 3:13 PM PDT
-  updated_at: Dec 10, 3:16 PM PST
+  updated_at: Dec 11, 1:54 AM PST
   current: false
   power:
   - rank: 1
@@ -1825,7 +1825,7 @@
     result: miss
     winner_id: theoceanpulse
   projected_at: Oct 8, 2026 · 11:06 AM PDT
-  updated_at: Dec 10, 3:16 PM PST
+  updated_at: Dec 11, 1:54 AM PST
   current: false
   power:
   - rank: 1
@@ -2205,7 +2205,7 @@
     result: miss
     winner_id: zachzoske
   projected_at: Oct 15, 2026 · 3:56 PM PDT
-  updated_at: Dec 10, 3:16 PM PST
+  updated_at: Dec 11, 1:54 AM PST
   current: false
   power:
   - rank: 1
@@ -2585,7 +2585,7 @@
     result: hit
     winner_id: zachzoske
   projected_at: Oct 22, 2026 · 11:48 AM PDT
-  updated_at: Dec 10, 3:16 PM PST
+  updated_at: Dec 11, 1:54 AM PST
   current: false
   power:
   - rank: 1
@@ -2965,7 +2965,7 @@
     result: hit
     winner_id: zachzoske
   projected_at: Oct 29, 2026 · 12:13 PM PDT
-  updated_at: Dec 10, 3:16 PM PST
+  updated_at: Dec 11, 1:54 AM PST
   current: false
   power:
   - rank: 1
@@ -3345,7 +3345,7 @@
     result: hit
     winner_id: zachzoske
   projected_at: Nov 5, 2026 · 1:24 PM PST
-  updated_at: Dec 10, 3:16 PM PST
+  updated_at: Dec 11, 1:54 AM PST
   current: false
   power:
   - rank: 1
@@ -3725,7 +3725,7 @@
     result: hit
     winner_id: zachzoske
   projected_at: Nov 12, 2026 · 1:08 PM PST
-  updated_at: Dec 10, 3:16 PM PST
+  updated_at: Dec 11, 1:54 AM PST
   current: false
   power:
   - rank: 1
@@ -4105,7 +4105,7 @@
     result: hit
     winner_id: zachzoske
   projected_at: Nov 19, 2026 · 2:01 PM PST
-  updated_at: Dec 10, 3:16 PM PST
+  updated_at: Dec 11, 1:54 AM PST
   current: false
   power:
   - rank: 1
@@ -4485,7 +4485,7 @@
     result: miss
     winner_id: kevbots22
   projected_at: Nov 26, 2026 · 6:41 PM PST
-  updated_at: Dec 10, 3:16 PM PST
+  updated_at: Dec 11, 1:54 AM PST
   current: false
   power:
   - rank: 1
@@ -4865,7 +4865,7 @@
     result: hit
     winner_id: whowonthelastsuperbowl
   projected_at: Dec 3, 2026 · 12:12 PM PST
-  updated_at: Dec 10, 3:16 PM PST
+  updated_at: Dec 11, 1:54 AM PST
   current: false
   power:
   - rank: 1
@@ -4990,7 +4990,7 @@
       the wildcard holder.
 2026-14:
   week: 14
-  state: future
+  state: in_progress
   scoreboard:
   - home_id: lukstein
     home_team: 2x Runner Up
@@ -5002,12 +5002,17 @@
     away_logo: http://news.images.itv.com/image/file/662476/stream_img.jpg
     home_record: 3-10
     away_record: 6-6-1
-    scored: false
+    scored: true
     home_yet: 10
-    away_yet: 10
+    away_yet: 8
     final: false
-    live: false
+    live: true
     playoff: false
+    home_score: 0.0
+    away_score: 17.3
+    winner_id: null
+    tie: false
+    margin: 17.3
     home_proj: 107.1
     away_proj: 128.1
   - home_id: purpsworth
@@ -5020,12 +5025,17 @@
     away_logo: https://g.espncdn.com/lm-static/logo-packs/ffl/Talent-ChipWass/talent-russini_2.svg
     home_record: 7-6
     away_record: 5-8
-    scored: false
-    home_yet: 10
-    away_yet: 8
+    scored: true
+    home_yet: 9
+    away_yet: 7
     final: false
-    live: false
+    live: true
     playoff: false
+    home_score: 4.5
+    away_score: 8.0
+    winner_id: null
+    tie: false
+    margin: 3.5
     home_proj: 95.6
     away_proj: 94.6
   - home_id: schirmerj
@@ -5056,12 +5066,17 @@
     away_logo: https://g.espncdn.com/lm-static/logo-packs/ffl/MickeyAndDonald-Disney/Disney-03.svg
     home_record: 8-5
     away_record: 5-8
-    scored: false
+    scored: true
     home_yet: 10
-    away_yet: 10
+    away_yet: 9
     final: false
-    live: false
+    live: true
     playoff: false
+    home_score: 0.0
+    away_score: 5.8
+    winner_id: null
+    tie: false
+    margin: 5.8
     home_proj: 131.7
     away_proj: 78.6
   - home_id: whowonthelastsuperbowl
@@ -5074,12 +5089,17 @@
     away_logo: https://g.espncdn.com/lm-static/logo-packs/ffl/SmackTalk-LeoEspinosa/u_mad_bro-09.svg
     home_record: 8-5
     away_record: 8-5
-    scored: false
-    home_yet: 9
+    scored: true
+    home_yet: 8
     away_yet: 9
     final: false
-    live: false
+    live: true
     playoff: false
+    home_score: 8.2
+    away_score: 0.0
+    winner_id: null
+    tie: false
+    margin: 8.2
     home_proj: 107.1
     away_proj: 116.5
   - home_id: zachzoske
@@ -5092,13 +5112,18 @@
     away_logo: https://g.espncdn.com/lm-static/logo-packs/ffl/BoneHeads-ToddDetwiler/BoneHeads-07a.svg
     home_record: 9-4
     away_record: 10-3
-    scored: false
-    home_yet: 9
-    away_yet: 10
+    scored: true
+    home_yet: 10
+    away_yet: 7
     final: false
-    live: false
+    live: true
     playoff: false
-    home_proj: 108.9
+    home_score: 0.0
+    away_score: 26.4
+    winner_id: null
+    tie: false
+    margin: 26.4
+    home_proj: 116.8
     away_proj: 114.5
   highlights: []
   projections:
@@ -5193,7 +5218,7 @@
     decided: false
     result: null
   projected_at: Dec 10, 2026 · 3:16 PM PST
-  updated_at: Dec 10, 3:16 PM PST
+  updated_at: Dec 11, 1:54 AM PST
   current: true
   power:
   - rank: 1
