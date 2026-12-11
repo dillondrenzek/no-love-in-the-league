@@ -1,6 +1,6 @@
 season: 2026
 week: 14
-captured_at: '2026-12-11T09:54:43+00:00'
+captured_at: '2026-12-11T15:09:53+00:00'
 rosters:
 - manager_id: '{1C08B299-B471-49F1-88B2-99B47149F176}'
   team_id: 1
@@ -641,7 +641,7 @@ rosters:
   - player: Romeo Doubs
     pos: WR
     starter: true
-    proj: 7.68
+    proj: 7.74
     actual: 7.4
     injury: ''
     pro_team: NE
@@ -701,7 +701,7 @@ rosters:
   - player: Rhamondre Stevenson
     pos: RB
     starter: true
-    proj: 14.57
+    proj: 14.6
     actual: 5.5
     injury: ''
     pro_team: NE
@@ -857,7 +857,7 @@ rosters:
   - player: DeMario Douglas
     pos: WR
     starter: false
-    proj: 6.61
+    proj: 6.66
     actual: 6.6
     injury: QUESTIONABLE
     pro_team: NE
@@ -889,7 +889,7 @@ rosters:
   - player: Mack Hollins
     pos: WR
     starter: false
-    proj: 6.89
+    proj: 6.93
     actual: 2.4
     injury: ''
     pro_team: NE
@@ -905,7 +905,7 @@ rosters:
   - player: Hunter Henry
     pos: TE
     starter: true
-    proj: 5.37
+    proj: 5.4
     actual: 5.8
     injury: ''
     pro_team: NE
