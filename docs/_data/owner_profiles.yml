@@ -9624,7 +9624,7 @@ whowonthelastsuperbowl:
     playoff_apps: 4
     trades: 4
     trades_known: true
-    tx_per_year: 37.8
+    tx_per_year: 37.9
     tx_known: false
     seasons: 13
     best_finish:
@@ -9648,7 +9648,7 @@ whowonthelastsuperbowl:
     logo: http://orig09.deviantart.net/9f0a/f/2009/034/b/b/michael_vick__pokemon_trainer_by_o12t14a86.jpg
     finish: 5th
     record: 8-5
-    tx: 44
+    tx: 45
     in_progress: true
     pf: 1515.0
     pa: 1446.9
@@ -10103,6 +10103,10 @@ whowonthelastsuperbowl:
       via: add
       week: 14
       waiver: true
+    - player: Josh Cameron
+      via: add
+      week: 14
+      waiver: false
     - player: Spencer Shrader
       via: add
       week: 14
@@ -11444,6 +11448,11 @@ whowonthelastsuperbowl:
       pos: WR
       cost: R7
       basis: Drafted R9
+      ineligible: false
+    - player: Josh Cameron
+      pos: WR
+      cost: R13
+      basis: Undrafted
       ineligible: false
     - player: Sam LaPorta
       pos: TE

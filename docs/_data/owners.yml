@@ -1873,8 +1873,8 @@ tx_heatmap:
       color: '#fcdeae'
   - id: whowonthelastsuperbowl
     name: Nate
-    total: 340
-    tx_per_year: 37.8
+    total: 341
+    tx_per_year: 37.9
     cells:
     - year: 2018
       count: 18
@@ -1901,8 +1901,8 @@ tx_heatmap:
       count: 31
       color: '#fbdba7'
     - year: 2026
-      count: 44
-      color: '#fbd18f'
+      count: 45
+      color: '#fbd18d'
   - id: alexandra
     name: Lexi
     total: 35
