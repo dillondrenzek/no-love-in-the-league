@@ -1649,8 +1649,8 @@ tx_heatmap:
       color: '#f49044'
   - id: zachzoske
     name: Zach
-    total: 1007
-    tx_per_year: 111.9
+    total: 1009
+    tx_per_year: 112.1
     cells:
     - year: 2018
       count: 130
@@ -1677,8 +1677,8 @@ tx_heatmap:
       count: 110
       color: '#f59a46'
     - year: 2026
-      count: 93
-      color: '#f7aa4a'
+      count: 95
+      color: '#f7a84a'
   - id: sturmanator15
     name: Wade
     total: 861
@@ -1777,8 +1777,8 @@ tx_heatmap:
       color: '#fbcf8a'
   - id: shawne2520997
     name: Shawnee
-    total: 478
-    tx_per_year: 53.1
+    total: 482
+    tx_per_year: 53.6
     cells:
     - year: 2018
       count: 52
@@ -1805,8 +1805,8 @@ tx_heatmap:
       count: 101
       color: '#f6a248'
     - year: 2026
-      count: 63
-      color: '#fac36c'
+      count: 67
+      color: '#fac065'
   - id: lukstein
     name: Luke
     total: 450
