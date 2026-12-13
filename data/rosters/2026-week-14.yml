@@ -1,6 +1,6 @@
 season: 2026
 week: 14
-captured_at: '2026-12-12T23:29:42+00:00'
+captured_at: '2026-12-13T10:45:09+00:00'
 rosters:
 - manager_id: '{1C08B299-B471-49F1-88B2-99B47149F176}'
   team_id: 1
@@ -121,7 +121,7 @@ rosters:
   - player: Cade Otton
     pos: TE
     starter: true
-    proj: 6.19
+    proj: 6.18
     actual: null
     injury: ''
     pro_team: TB
@@ -165,7 +165,7 @@ rosters:
   - player: Garrett Wilson
     pos: WR
     starter: true
-    proj: 10.54
+    proj: 10.53
     actual: null
     injury: ''
     pro_team: NYJ
@@ -234,14 +234,6 @@ rosters:
     injury: ''
     pro_team: CIN
     bye_week: 6
-  - player: Emanuel Wilson
-    pos: RB
-    starter: false
-    proj: 7.46
-    actual: null
-    injury: QUESTIONABLE
-    pro_team: SEA
-    bye_week: 11
   - player: Xavier Hutchinson
     pos: WR
     starter: false
@@ -258,6 +250,14 @@ rosters:
     injury: ''
     pro_team: HOU
     bye_week: 8
+  - player: Harrison Wallace III
+    pos: WR
+    starter: false
+    proj: 0.0
+    actual: null
+    injury: ''
+    pro_team: ARI
+    bye_week: 14
 - manager_id: '{D92FE464-BE9C-482A-AFE4-64BE9C882A83}'
   team_id: 3
   team_name: Return of the IDP
@@ -313,7 +313,7 @@ rosters:
   - player: Rachaad White
     pos: RB
     starter: false
-    proj: 2.48
+    proj: 2.49
     actual: null
     injury: ''
     pro_team: WSH
@@ -369,7 +369,7 @@ rosters:
   - player: Packers D/ST
     pos: D/ST
     starter: false
-    proj: 3.95
+    proj: 3.94
     actual: null
     injury: ''
     pro_team: GB
@@ -485,7 +485,7 @@ rosters:
   - player: Austin Ekeler
     pos: RB
     starter: true
-    proj: 7.86
+    proj: 7.35
     actual: null
     injury: ''
     pro_team: WSH
@@ -553,7 +553,7 @@ rosters:
   - player: Braelon Allen
     pos: RB
     starter: false
-    proj: 8.44
+    proj: 8.43
     actual: null
     injury: ''
     pro_team: NYJ
@@ -949,14 +949,14 @@ rosters:
   - player: Harold Fannin Jr.
     pos: TE
     starter: true
-    proj: 8.96
+    proj: 8.97
     actual: null
     injury: QUESTIONABLE
     pro_team: CLE
     bye_week: 11
   - player: Rico Dowdle
     pos: RB
-    starter: false
+    starter: true
     proj: 6.12
     actual: null
     injury: QUESTIONABLE
@@ -1004,7 +1004,7 @@ rosters:
     bye_week: 9
   - player: Ollie Gordon II
     pos: RB
-    starter: true
+    starter: false
     proj: 0.0
     actual: null
     injury: DOUBTFUL
@@ -1261,7 +1261,7 @@ rosters:
   - player: Adonai Mitchell
     pos: WR
     starter: false
-    proj: 8.32
+    proj: 8.31
     actual: null
     injury: ''
     pro_team: NYJ
@@ -1321,7 +1321,7 @@ rosters:
   - player: Malik Nabers
     pos: WR
     starter: true
-    proj: 11.04
+    proj: 11.05
     actual: null
     injury: QUESTIONABLE
     pro_team: NYG

@@ -3,7 +3,7 @@
   live_week: 14
   now_week: 14
   now_projected: true
-  updated_at: Dec 12, 3:29 PM PST
+  updated_at: Dec 13, 2:45 AM PST
   sims: 10000
   rows:
   - fid: jackperkins74
@@ -152,7 +152,7 @@
     logo: http://orig09.deviantart.net/9f0a/f/2009/034/b/b/michael_vick__pokemon_trainer_by_o12t14a86.jpg
     record: 8-6
     pf: '1629.1'
-    pf_color: '#f7a549'
+    pf_color: '#f6a549'
     rating: 116.1
     proj_wins: 8.3
     cells:
@@ -222,10 +222,10 @@
     owner: Trevor
     logo: https://i.pinimg.com/564x/0b/e6/03/0be603a7f804d6d4b34b6f09510859ce.jpg
     record: 7-7
-    pf: '1452.1'
-    pf_color: '#fbd08b'
-    rating: 106.6
-    proj_wins: 7.1
+    pf: '1458.3'
+    pf_color: '#fbce88'
+    rating: 106.7
+    proj_wins: 7.2
     cells:
       sacko_bye:
         text: ✕
@@ -258,7 +258,7 @@
     pf: '1592.2'
     pf_color: '#f8af4b'
     rating: 113.9
-    proj_wins: 5.9
+    proj_wins: 5.8
     cells:
       sacko_bye:
         text: ✕
@@ -387,7 +387,7 @@
     owner: Luke
     logo: https://g.espncdn.com/s/ffllm/logos/TeamMascots-RobbHarskamp/Team_Mascots-08.svg
     record: 3-11
-    pf: '1295.1'
+    pf: '1294.6'
     pf_color: '#fdf3e0'
     rating: 95.3
     proj_wins: 3.4
@@ -880,7 +880,7 @@
       now: 74%
       win: '>99%'
       lose: 2%
-      now_p: 0.7379
+      now_p: 0.7378
       win_p: 1.0
       lose_p: 0.0209
       root:
@@ -896,8 +896,8 @@
       now: 26%
       win: 27%
       lose: <1%
-      now_p: 0.2613
-      win_p: 0.2683
+      now_p: 0.2614
+      win_p: 0.2684
       lose_p: 0.0
       root:
       - Jack over Zach
@@ -940,11 +940,11 @@
       goal: playoffs
       label: A playoff spot
       now: 60%
-      win: 73%
+      win: 72%
       lose: 42%
       now_p: 0.5991
-      win_p: 0.7276
-      lose_p: 0.4178
+      win_p: 0.7249
+      lose_p: 0.416
       root:
       - Trevor over Shawnee
       - Dillon over Jono
@@ -972,11 +972,11 @@
       goal: playoffs
       label: A playoff spot
       now: 32%
-      win: 36%
-      lose: 6%
+      win: 38%
+      lose: 8%
       now_p: 0.3194
-      win_p: 0.3621
-      lose_p: 0.0578
+      win_p: 0.3785
+      lose_p: 0.0774
       root:
       - Luke over Kevin
       - Dillon over Jono
@@ -1478,7 +1478,7 @@
     chance: 1.0
     other:
       label: 'Any other way: another combination of results, or a tiebreaker on points'
-      chance: 0.14
+      chance: 0.196
     leak: 0.0
     routes:
     - title: Lock it up
@@ -1486,7 +1486,7 @@
       status: alive
       done: 1
       total: 2
-      chance: 0.86
+      chance: 0.804
       conditions:
       - label: Grant wins one of his last two
         status: done
@@ -1516,8 +1516,8 @@
         - label: Shawnee beats Trevor in Week 14
           status: open
           detail: null
-          chance: 0.86
-        chance: 0.86
+          chance: 0.804
+        chance: 0.804
     - title: 'The points route: the 6th seed'
       intro: The 6th seed goes to the team with the most points outside the top five
         by record.
@@ -1547,7 +1547,7 @@
     chance: 1.0
     other:
       label: 'Any other way: another combination of results, or a tiebreaker on points'
-      chance: 0.14
+      chance: 0.196
     leak: 0.0
     routes:
     - title: Lock it up
@@ -1555,7 +1555,7 @@
       status: alive
       done: 1
       total: 2
-      chance: 0.86
+      chance: 0.804
       conditions:
       - label: Nate wins one of his last two
         status: done
@@ -1585,8 +1585,8 @@
         - label: Shawnee beats Trevor in Week 14
           status: open
           detail: null
-          chance: 0.86
-        chance: 0.86
+          chance: 0.804
+        chance: 0.804
     - title: 'The points route: the 6th seed'
       intro: The 6th seed goes to the team with the most points outside the top five
         by record.
@@ -1640,7 +1640,7 @@
         status: open
         lean: behind
         detail: null
-        chance: 0.14
+        chance: 0.196
       - label: Nate or Grant finishes 7-7
         status: dead
         lean: null
@@ -1712,7 +1712,7 @@
         status: open
         lean: ahead
         detail: null
-        chance: 0.585
+        chance: 0.593
       - label: Nate or Grant finishes 7-7
         status: dead
         lean: null
@@ -1741,8 +1741,8 @@
         - label: Shawnee beats Trevor in Week 14
           status: open
           detail: null
-          chance: 0.86
-        chance: 0.86
+          chance: 0.804
+        chance: 0.804
       - label: 'Jono drops at least one of three: Jack, Lexi, Dillon'
         status: done
         lean: null
@@ -2054,7 +2054,7 @@
         - label: Ahead of Shawnee
           status: open
           detail: Level on wins, behind on points
-          chance: 0.005
+          chance: 0.006
         - label: Ahead of Kevin
           status: dead
           detail: null
@@ -2095,7 +2095,7 @@
         status: open
         lean: null
         detail: 0.5 games ahead
-        chance: 0.808
+        chance: 0.812
       - label: Finish ahead of one more team
         status: dead
         lean: null
@@ -2150,7 +2150,7 @@
         status: open
         lean: null
         detail: 0.5 games back
-        chance: 0.192
+        chance: 0.188
       - label: Finish ahead of Lexi
         status: dead
         lean: null

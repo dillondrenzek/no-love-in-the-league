@@ -4,7 +4,7 @@
 
 season: 2026
 source: the-league-espn-api
-updated_at: 2026-12-12T23:29:47+00:00
+updated_at: 2026-12-13T10:45:14+00:00
 weeks_in_regular_season: 14
 
 # Lifecycle state (see design/season-state.md) — the site renders off this,
@@ -168,12 +168,12 @@ matchups:
   - { week: 13, home: sturmanator15, away: kevbots22, home_score: 108.0, away_score: 111.9, playoff: false }
   - { week: 13, home: theoceanpulse, away: gganoom, home_score: 123.5, away_score: 132.1, playoff: false }
   - { week: 13, home: zachzoske, away: whowonthelastsuperbowl, home_score: 74.2, away_score: 107.0, playoff: false }
-  - { week: 14, home: lukstein, away: kevbots22, home_score: 0.0, away_score: 17.3, playoff: false, final: false, home_proj: 108.69, away_proj: 128.13 }
-  - { week: 14, home: purpsworth, away: shawne2520997, home_score: 4.5, away_score: 8.0, playoff: false, final: false, home_proj: 95.97, away_proj: 111.83 }
+  - { week: 14, home: lukstein, away: kevbots22, home_score: 0.0, away_score: 17.3, playoff: false, final: false, home_proj: 108.18, away_proj: 128.13 }
+  - { week: 14, home: purpsworth, away: shawne2520997, home_score: 4.5, away_score: 8.0, playoff: false, final: false, home_proj: 102.1, away_proj: 111.83 }
   - { week: 14, home: schirmerj, away: theoceanpulse, playoff: false, played: false, home_proj: 110.04, away_proj: 112.28 }
-  - { week: 14, home: sturmanator15, away: alexandra, home_score: 0.0, away_score: 5.8, playoff: false, final: false, home_proj: 131.5, away_proj: 78.67 }
-  - { week: 14, home: whowonthelastsuperbowl, away: gganoom, home_score: 8.2, away_score: 0.0, playoff: false, final: false, home_proj: 115.54, away_proj: 125.1 }
-  - { week: 14, home: zachzoske, away: jackperkins74, home_score: 0.0, away_score: 26.4, playoff: false, final: false, home_proj: 119.38, away_proj: 101.38 }
+  - { week: 14, home: sturmanator15, away: alexandra, home_score: 0.0, away_score: 5.8, playoff: false, final: false, home_proj: 131.49, away_proj: 78.67 }
+  - { week: 14, home: whowonthelastsuperbowl, away: gganoom, home_score: 8.2, away_score: 0.0, playoff: false, final: false, home_proj: 115.54, away_proj: 125.11 }
+  - { week: 14, home: zachzoske, away: jackperkins74, home_score: 0.0, away_score: 26.4, playoff: false, final: false, home_proj: 119.37, away_proj: 101.38 }
 
 # Completed trades this season (franchise-keyed). ESPN reveals a trade's
 # contents only to its participants, so trades no merged account was in
@@ -446,7 +446,7 @@ transactions:
   sturmanator15: { adds: 44, drops: 40, moves: 84 }
   theoceanpulse: { adds: 46, drops: 37, moves: 83 }
   whowonthelastsuperbowl: { adds: 30, drops: 15, moves: 45 }
-  zachzoske: { adds: 56, drops: 39, moves: 95 }
+  zachzoske: { adds: 57, drops: 40, moves: 97 }
 
 # Everyone rostered this season per franchise: the union of drafted players,
 # waiver/FA adds, and trade acquisitions, deduped by player and tagged with
@@ -1997,7 +1997,7 @@ rosters:
   - player: Harrison Wallace III
     via: add
     week: 14
-    waiver: false
+    waiver: true
   theoceanpulse:
   - player: Omarion Hampton
     via: draft
