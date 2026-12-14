@@ -1649,8 +1649,8 @@ tx_heatmap:
       color: '#f49044'
   - id: zachzoske
     name: Zach
-    total: 1011
-    tx_per_year: 112.3
+    total: 1013
+    tx_per_year: 112.6
     cells:
     - year: 2018
       count: 130
@@ -1677,8 +1677,8 @@ tx_heatmap:
       count: 110
       color: '#f59a46'
     - year: 2026
-      count: 97
-      color: '#f7a649'
+      count: 99
+      color: '#f6a449'
   - id: sturmanator15
     name: Wade
     total: 861

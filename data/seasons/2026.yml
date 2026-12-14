@@ -4,7 +4,7 @@
 
 season: 2026
 source: the-league-espn-api
-updated_at: 2026-12-14T13:56:32+00:00
+updated_at: 2026-12-14T20:12:14+00:00
 weeks_in_regular_season: 14
 
 # Lifecycle state (see design/season-state.md) — the site renders off this,
@@ -446,7 +446,7 @@ transactions:
   sturmanator15: { adds: 44, drops: 40, moves: 84 }
   theoceanpulse: { adds: 46, drops: 37, moves: 83 }
   whowonthelastsuperbowl: { adds: 30, drops: 15, moves: 45 }
-  zachzoske: { adds: 57, drops: 40, moves: 97 }
+  zachzoske: { adds: 58, drops: 41, moves: 99 }
 
 # Everyone rostered this season per franchise: the union of drafted players,
 # waiver/FA adds, and trade acquisitions, deduped by player and tagged with
