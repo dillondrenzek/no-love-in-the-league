@@ -14690,7 +14690,7 @@ shawne2520997:
     playoff_apps: 8
     trades: 5
     trades_known: true
-    tx_per_year: 53.6
+    tx_per_year: 53.8
     tx_known: false
     seasons: 11
     best_finish:
@@ -14714,7 +14714,7 @@ shawne2520997:
     logo: https://g.espncdn.com/lm-static/logo-packs/ffl/Talent-ChipWass/talent-russini_2.svg
     finish: 8th
     record: 5-8
-    tx: 67
+    tx: 69
     in_progress: true
     pf: 1480.4
     pa: 1540.3
@@ -15216,6 +15216,10 @@ shawne2520997:
       week: 14
       waiver: false
     - player: Jaylen Wright
+      via: add
+      week: 14
+      waiver: false
+    - player: Matt Gay
       via: add
       week: 14
       waiver: false
@@ -16527,11 +16531,6 @@ shawne2520997:
       cost: R7
       basis: Drafted R9
       ineligible: false
-    - player: Antonio Williams
-      pos: WR
-      cost: R13
-      basis: Undrafted
-      ineligible: false
     - player: Brenton Strange
       pos: TE
       cost: R13
@@ -16539,6 +16538,11 @@ shawne2520997:
       ineligible: false
     - player: Chig Okonkwo
       pos: TE
+      cost: R13
+      basis: Undrafted
+      ineligible: false
+    - player: Matt Gay
+      pos: K
       cost: R13
       basis: Undrafted
       ineligible: false
