@@ -255,7 +255,7 @@
     result: miss
     winner_id: zachzoske
   projected_at: Sep 9, 2026 · 12:14 AM PDT
-  updated_at: Dec 14, 8:11 PM PST
+  updated_at: Dec 15, 9:35 AM PST
   current: false
   power:
   - rank: 1
@@ -654,7 +654,7 @@
     result: hit
     winner_id: schirmerj
   projected_at: Sep 17, 2026 · 1:57 PM PDT
-  updated_at: Dec 14, 8:11 PM PST
+  updated_at: Dec 15, 9:35 AM PST
   current: false
   power:
   - rank: 1
@@ -1046,7 +1046,7 @@
     result: hit
     winner_id: zachzoske
   projected_at: Sep 24, 2026 · 9:10 AM PDT
-  updated_at: Dec 14, 8:11 PM PST
+  updated_at: Dec 15, 9:35 AM PST
   current: false
   power:
   - rank: 1
@@ -1445,7 +1445,7 @@
     result: hit
     winner_id: zachzoske
   projected_at: Oct 1, 2026 · 3:13 PM PDT
-  updated_at: Dec 14, 8:11 PM PST
+  updated_at: Dec 15, 9:35 AM PST
   current: false
   power:
   - rank: 1
@@ -1825,7 +1825,7 @@
     result: miss
     winner_id: theoceanpulse
   projected_at: Oct 8, 2026 · 11:06 AM PDT
-  updated_at: Dec 14, 8:11 PM PST
+  updated_at: Dec 15, 9:35 AM PST
   current: false
   power:
   - rank: 1
@@ -2205,7 +2205,7 @@
     result: miss
     winner_id: zachzoske
   projected_at: Oct 15, 2026 · 3:56 PM PDT
-  updated_at: Dec 14, 8:11 PM PST
+  updated_at: Dec 15, 9:35 AM PST
   current: false
   power:
   - rank: 1
@@ -2585,7 +2585,7 @@
     result: hit
     winner_id: zachzoske
   projected_at: Oct 22, 2026 · 11:48 AM PDT
-  updated_at: Dec 14, 8:11 PM PST
+  updated_at: Dec 15, 9:35 AM PST
   current: false
   power:
   - rank: 1
@@ -2965,7 +2965,7 @@
     result: hit
     winner_id: zachzoske
   projected_at: Oct 29, 2026 · 12:13 PM PDT
-  updated_at: Dec 14, 8:11 PM PST
+  updated_at: Dec 15, 9:35 AM PST
   current: false
   power:
   - rank: 1
@@ -3345,7 +3345,7 @@
     result: hit
     winner_id: zachzoske
   projected_at: Nov 5, 2026 · 1:24 PM PST
-  updated_at: Dec 14, 8:11 PM PST
+  updated_at: Dec 15, 9:35 AM PST
   current: false
   power:
   - rank: 1
@@ -3725,7 +3725,7 @@
     result: hit
     winner_id: zachzoske
   projected_at: Nov 12, 2026 · 1:08 PM PST
-  updated_at: Dec 14, 8:11 PM PST
+  updated_at: Dec 15, 9:35 AM PST
   current: false
   power:
   - rank: 1
@@ -4105,7 +4105,7 @@
     result: hit
     winner_id: zachzoske
   projected_at: Nov 19, 2026 · 2:01 PM PST
-  updated_at: Dec 14, 8:11 PM PST
+  updated_at: Dec 15, 9:35 AM PST
   current: false
   power:
   - rank: 1
@@ -4485,7 +4485,7 @@
     result: miss
     winner_id: kevbots22
   projected_at: Nov 26, 2026 · 6:41 PM PST
-  updated_at: Dec 14, 8:11 PM PST
+  updated_at: Dec 15, 9:35 AM PST
   current: false
   power:
   - rank: 1
@@ -4865,7 +4865,7 @@
     result: hit
     winner_id: whowonthelastsuperbowl
   projected_at: Dec 3, 2026 · 12:12 PM PST
-  updated_at: Dec 14, 8:11 PM PST
+  updated_at: Dec 15, 9:35 AM PST
   current: false
   power:
   - rank: 1
@@ -5013,8 +5013,6 @@
     winner_id: kevbots22
     tie: false
     margin: 59.8
-    home_proj: 108.2
-    away_proj: 128.3
   - home_id: purpsworth
     home_team: I am dead inside
     home_owner: Trevor
@@ -5036,8 +5034,6 @@
     winner_id: purpsworth
     tie: false
     margin: 2.2
-    home_proj: 102.1
-    away_proj: 98.5
   - home_id: schirmerj
     home_team: Return of the IDP
     home_owner: Jono
@@ -5059,8 +5055,6 @@
     winner_id: schirmerj
     tie: false
     margin: 26.3
-    home_proj: 110.7
-    away_proj: 114.1
   - home_id: sturmanator15
     home_team: The People's Commissioner
     home_owner: Wade
@@ -5082,8 +5076,6 @@
     winner_id: sturmanator15
     tie: false
     margin: 44.2
-    home_proj: 131.4
-    away_proj: 88.7
   - home_id: whowonthelastsuperbowl
     home_team: Trick or Trick It’s Mike Vick
     home_owner: Nate
@@ -5105,8 +5097,6 @@
     winner_id: gganoom
     tie: false
     margin: 41.6
-    home_proj: 116.5
-    away_proj: 126.7
   - home_id: zachzoske
     home_team: Tuten Your Mother, Respectfully
     home_owner: Zach
@@ -5128,8 +5118,6 @@
     winner_id: zachzoske
     tie: false
     margin: 19.1
-    home_proj: 120.3
-    away_proj: 102.2
   highlights:
   - key: top
     label: Top Score
@@ -5257,7 +5245,7 @@
     result: miss
     winner_id: zachzoske
   projected_at: Dec 10, 2026 · 3:16 PM PST
-  updated_at: Dec 14, 8:11 PM PST
+  updated_at: Dec 15, 9:35 AM PST
   current: false
   power:
   - rank: 1

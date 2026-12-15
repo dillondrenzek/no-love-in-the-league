@@ -1,7 +1,7 @@
 list:
 - year: 2026
   season_no: 13
-  state: season
+  state: playoffs
 - year: 2025
   season_no: 12
   state: complete
@@ -42,7 +42,7 @@ detail:
   2026:
     year: 2026
     season_no: 13
-    state: season
+    state: playoffs
     points: true
     rows:
     - &id001
@@ -157,22 +157,6 @@ detail:
       pa: 1701.6
       pa_color: '#ee6c3b'
       all_play: 90-63-1
-    - &id009
-      finish: 9
-      team: Swift kick in the Dak
-      logo: https://g.espncdn.com/lm-static/logo-packs/ffl/Talent-ChipWass/talent-russini_2.svg
-      owner_id: shawne2520997
-      owner_name: Shawnee
-      record: 5-9
-      pct: 0.35714285714285715
-      tag: null
-      gb: '5'
-      pct_str: '.357'
-      pf: 1574.6
-      pf_color: '#f9b74e'
-      pa: 1636.7
-      pa_color: '#f38d43'
-      all_play: 69-85
     - &id008
       finish: 8
       team: Return of the IDP
@@ -189,6 +173,22 @@ detail:
       pa: 1704.3
       pa_color: '#ee6b3b'
       all_play: 75-79
+    - &id009
+      finish: 9
+      team: Swift kick in the Dak
+      logo: https://g.espncdn.com/lm-static/logo-packs/ffl/Talent-ChipWass/talent-russini_2.svg
+      owner_id: shawne2520997
+      owner_name: Shawnee
+      record: 5-9
+      pct: 0.35714285714285715
+      tag: null
+      gb: '5'
+      pct_str: '.357'
+      pf: 1574.6
+      pf_color: '#f9b74e'
+      pa: 1636.7
+      pa_color: '#f38d43'
+      all_play: 69-85
     - &id010
       finish: 10
       team: Cornstar
