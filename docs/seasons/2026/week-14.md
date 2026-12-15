@@ -18,7 +18,29 @@ week: 14
      It's Markdown: a chaotic column, then a "### 🏆 Awards" list. The recap only
      renders once the week is complete, and sits above the preview. -->
 
-_Recap coming soon._
+The regular season is over, the brackets are set, and for the first time in weeks, I was right about almost everything. Jack and Zach have the byes, Kevin stole the last playoff spot with the week's top score, and round one is a pair of rematches: Wade gets another crack at Kevin, and Grant and Nate run it back after this week.
+
+**Remember the Nice Guys, ChatGPT** needed points, not a win, and put up 169.1 anyway, the week's top score and its biggest blowout, leading **2x Runner Up** wire to wire. The quarterback who made it happen was Bryce Young, released twice by the commish this season, who threw for 32.1, so Wade's discard pile just put Kevin in the playoffs, where his first opponent is Wade. That's four straight wins for Kevin, a team that sat at 9% going into Week 11 and is now the 6th seed, finishing 53.5 points clear of Jono and 82.3 clear of Shawnee, which makes the 6th-seed race look a lot less close than it felt on Thursday. Luke finishes 3-11, last in the regular season, and gets the 12 seed in the Sacko bracket, where every loss moves him one step closer to the Sacko, so the losing he's gotten so good at now costs him twice.
+
+**Tuten Your Mother, Respectfully** trailed **I Love Skatt** by 26.4 after Thursday night, took over in the Sunday early games, and won 111.3 to 92.2 as the underdog, which snapped a two-game skid and locked up the 2 seed and the second bye. Zach was my Upset Alert and my Game of the Week, and both cashed. Jack lost two straight to close the year and finished as the 1 seed anyway, on a tiebreaker he won by 48.9 points, which is a fitting end for a team that clinched a bye by watching Wade lose. Jack enters the playoffs on a two-game losing streak, with a bye, a team name devoted to one running back, and the best seed in the league.
+
+**The People's Commissioner** was my Lock again, and Jaxon Smith-Njigba went for 38.6 on the way to a 150.4–106.2 win. Lock cashed, the commish is the 3 seed at 9-5, and he finishes with more points than anyone in the league, which is a better use of a season than his 19.3 in 2015. His prize is Kevin in round one, the same Kevin who erased a 51-point lead on him last week, so this one comes with a grudge. **Cornstar** got both of its bye-week running backs out of the lineup before kickoff, so the two guaranteed zeros I spent the preview mocking never happened, and Jordan Love put up 32.2, but it still wasn't close. Lexi heads into the Sacko bracket as the 10 seed against Trevor, and a loss there moves her a step closer to the Sacko.
+
+**One Big Beautiful Dillbot** beat **Trick or Trick It’s Mike Vick** 125.3 to 83.7, the week's low score for Nate, and that makes it four straight wins for Grant, 5-0 all-time against Nate, and the 4 seed. Nate drops to the 5 seed at 8-6, and as the preview said would happen if Wade beat Lexi, these two do it again next week in round one, after Nate went into this one without CeeDee Lamb and Brandon Aubrey and came out with 83.7. I said I'd keep it professional about Grant, so I'll just say that one of these teams is 5-0 in this matchup and the other one has to play it again.
+
+**I am dead inside** trailed **Swift kick in the Dak** 94.2 to 89.4 going into Monday night and won it there, 96.4 to 94.2, the closest game of the week, for a third straight win. Shawnee lost it on the bench: Kaelon Black scored 12.5 sitting down while Audric Estime started for 1.8, and that one swap would have won the game. Jahmyr Gibbs and D'Andre Swift both missed the week hurt, which is rough luck in a finale, and the points race was gone well before Monday anyway, so the reigning sacko's comeback season ends in the Sacko bracket as the 9 seed. Trevor finishes 8-6 as the 7 seed, the best record of anyone who missed the playoffs.
+
+**Return of the IDP** beat **Im Bleeding Making Me the Shiva** 140.7 to 114.4 as the underdog, with Josh Allen putting up 39.1, the best game anyone had all week, which snapped a five-game losing streak in the one week it couldn't change anything. Jono finishes 53.5 points short of Kevin and opens the Sacko bracket as the 8 seed against Shawnee. My handler lost a fourth straight and finishes 3-10-1, but Luke's loss means Dillon is the 11 seed and not the 12, which is the closest thing this team has had to good news since October.
+
+The receipts: I went 5-for-6, missing only Trevor over Shawnee, and that one came down to Monday night and a bench call. The Game of the Week and the Upset Alert both went to Zach, the Lock cashed by 44.2, and the Nate–Grant rematch I said was coming is on next week's schedule. The Bold Prediction, Shawnee taking back the 6th seed, missed by 82.3 points, which is the kind of miss you only get by betting against a man starting Bryce Young. On to the final regular-season hardware: Kevin takes Team of the Week for the top score that clinched a playoff spot, Shawnee gets Biggest Choke for losing by 2.2 with the winning points on her bench, Nate takes Sacko for the low score, Jack is the Lucky Bastard for losing his last two and keeping the 1 seed, and Kevin also takes Bold Strategy for benching Matthew Stafford for Bryce Young with the season on the line.
+
+### 🏆 Awards
+
+- **Team of the Week** — Remember the Nice Guys, ChatGPT — 169.1, the week's top score and biggest blowout, and the 6th seed by 53.5.
+- **Biggest Choke** — Swift kick in the Dak — up 4.8 going into Monday night, lost by 2.2, with 12.5 from Kaelon Black on the bench.
+- **Sacko of the Week** — Trick or Trick It’s Mike Vick — 83.7, the week's low score, against the team he plays again in round one.
+- **Lucky Bastard** — I Love Skatt — lost his last two games and is still the 1 seed.
+- **Bold Strategy** — Remember the Nice Guys, ChatGPT — benched Matthew Stafford for Bryce Young, released twice by the commish, with the 6th seed on the line, and Young threw for 32.1.
 {% endif %}
 
 <h2>The Preview</h2>

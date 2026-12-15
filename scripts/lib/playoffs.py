@@ -16,8 +16,8 @@ lays out the same shape from a set of seeds before the playoffs start (the
 forecast's "if the season ended today"). Pure — no network.
 """
 
-from .data import regular_season_matchups, short_name_of
-from .playoff_order import six_team_playoff
+from .data import game_final, regular_season_matchups, short_name_of
+from .playoff_order import _league_seeds, six_team_playoff
 
 
 def _reg_stats(season):
@@ -348,3 +348,34 @@ def projected_bracket(season, franchises, seeds):
     return {"shiva": {"title": "Shiva Bracket", "rounds": shiva},
             "sacko": {"title": "Sacko Bracket", "rounds": sacko},
             "seeds": dict(seeds)}
+
+
+def regular_season_done(season):
+    """True once every regular-season game has a final score."""
+    reg = season.get("weeks_in_regular_season") or 14
+    games = [m for m in season.get("matchups") or []
+             if 1 <= (m.get("week") or 0) <= reg and not m.get("playoff")]
+    return bool(games) and all(m.get("home_score") is not None and game_final(m)
+                               for m in games)
+
+
+def season_bracket(season, franchises, state):
+    """The bracket a season page shows, or None.
+
+    In the playoffs (or once complete), the real one (playoff_bracket), built from
+    the playoff games. Before those games are played (or when they can't be read
+    yet), and as soon as the regular season is over, the bracket as the final
+    standings seed it (projected_bracket on the league's seeding), marked
+    `seeded: True` so the page can say so."""
+    if state in ("playoffs", "complete"):
+        real = playoff_bracket(season, franchises)
+        if real:
+            return real
+    if regular_season_done(season):
+        seeds = _league_seeds(season)
+        if seeds:
+            b = projected_bracket(season, franchises, seeds)
+            if b:
+                b["seeded"] = True
+                return b
+    return None
