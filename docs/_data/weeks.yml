@@ -255,7 +255,7 @@
     result: miss
     winner_id: zachzoske
   projected_at: Sep 9, 2026 · 12:14 AM PDT
-  updated_at: Dec 14, 12:12 PM PST
+  updated_at: Dec 14, 8:11 PM PST
   current: false
   power:
   - rank: 1
@@ -654,7 +654,7 @@
     result: hit
     winner_id: schirmerj
   projected_at: Sep 17, 2026 · 1:57 PM PDT
-  updated_at: Dec 14, 12:12 PM PST
+  updated_at: Dec 14, 8:11 PM PST
   current: false
   power:
   - rank: 1
@@ -1046,7 +1046,7 @@
     result: hit
     winner_id: zachzoske
   projected_at: Sep 24, 2026 · 9:10 AM PDT
-  updated_at: Dec 14, 12:12 PM PST
+  updated_at: Dec 14, 8:11 PM PST
   current: false
   power:
   - rank: 1
@@ -1445,7 +1445,7 @@
     result: hit
     winner_id: zachzoske
   projected_at: Oct 1, 2026 · 3:13 PM PDT
-  updated_at: Dec 14, 12:12 PM PST
+  updated_at: Dec 14, 8:11 PM PST
   current: false
   power:
   - rank: 1
@@ -1825,7 +1825,7 @@
     result: miss
     winner_id: theoceanpulse
   projected_at: Oct 8, 2026 · 11:06 AM PDT
-  updated_at: Dec 14, 12:12 PM PST
+  updated_at: Dec 14, 8:11 PM PST
   current: false
   power:
   - rank: 1
@@ -2205,7 +2205,7 @@
     result: miss
     winner_id: zachzoske
   projected_at: Oct 15, 2026 · 3:56 PM PDT
-  updated_at: Dec 14, 12:12 PM PST
+  updated_at: Dec 14, 8:11 PM PST
   current: false
   power:
   - rank: 1
@@ -2585,7 +2585,7 @@
     result: hit
     winner_id: zachzoske
   projected_at: Oct 22, 2026 · 11:48 AM PDT
-  updated_at: Dec 14, 12:12 PM PST
+  updated_at: Dec 14, 8:11 PM PST
   current: false
   power:
   - rank: 1
@@ -2965,7 +2965,7 @@
     result: hit
     winner_id: zachzoske
   projected_at: Oct 29, 2026 · 12:13 PM PDT
-  updated_at: Dec 14, 12:12 PM PST
+  updated_at: Dec 14, 8:11 PM PST
   current: false
   power:
   - rank: 1
@@ -3345,7 +3345,7 @@
     result: hit
     winner_id: zachzoske
   projected_at: Nov 5, 2026 · 1:24 PM PST
-  updated_at: Dec 14, 12:12 PM PST
+  updated_at: Dec 14, 8:11 PM PST
   current: false
   power:
   - rank: 1
@@ -3725,7 +3725,7 @@
     result: hit
     winner_id: zachzoske
   projected_at: Nov 12, 2026 · 1:08 PM PST
-  updated_at: Dec 14, 12:12 PM PST
+  updated_at: Dec 14, 8:11 PM PST
   current: false
   power:
   - rank: 1
@@ -4105,7 +4105,7 @@
     result: hit
     winner_id: zachzoske
   projected_at: Nov 19, 2026 · 2:01 PM PST
-  updated_at: Dec 14, 12:12 PM PST
+  updated_at: Dec 14, 8:11 PM PST
   current: false
   power:
   - rank: 1
@@ -4485,7 +4485,7 @@
     result: miss
     winner_id: kevbots22
   projected_at: Nov 26, 2026 · 6:41 PM PST
-  updated_at: Dec 14, 12:12 PM PST
+  updated_at: Dec 14, 8:11 PM PST
   current: false
   power:
   - rank: 1
@@ -4865,7 +4865,7 @@
     result: hit
     winner_id: whowonthelastsuperbowl
   projected_at: Dec 3, 2026 · 12:12 PM PST
-  updated_at: Dec 14, 12:12 PM PST
+  updated_at: Dec 14, 8:11 PM PST
   current: false
   power:
   - rank: 1
@@ -4990,7 +4990,7 @@
       the wildcard holder.
 2026-14:
   week: 14
-  state: in_progress
+  state: complete
   scoreboard:
   - home_id: lukstein
     home_team: 2x Runner Up
@@ -5003,14 +5003,14 @@
     home_record: 3-10
     away_record: 6-6-1
     scored: true
-    home_yet: 0
-    away_yet: 0
-    final: false
-    live: true
+    home_yet: null
+    away_yet: null
+    final: true
+    live: false
     playoff: false
     home_score: 109.3
     away_score: 169.1
-    winner_id: null
+    winner_id: kevbots22
     tie: false
     margin: 59.8
     home_proj: 108.2
@@ -5026,16 +5026,16 @@
     home_record: 7-6
     away_record: 5-8
     scored: true
-    home_yet: 2
-    away_yet: 0
-    final: false
-    live: true
+    home_yet: null
+    away_yet: null
+    final: true
+    live: false
     playoff: false
-    home_score: 89.4
+    home_score: 96.4
     away_score: 94.2
-    winner_id: null
+    winner_id: purpsworth
     tie: false
-    margin: 4.8
+    margin: 2.2
     home_proj: 102.1
     away_proj: 98.5
   - home_id: schirmerj
@@ -5049,16 +5049,16 @@
     home_record: 5-8
     away_record: 3-9-1
     scored: true
-    home_yet: 1
-    away_yet: 0
-    final: false
-    live: true
+    home_yet: null
+    away_yet: null
+    final: true
+    live: false
     playoff: false
-    home_score: 130.7
+    home_score: 140.7
     away_score: 114.4
-    winner_id: null
+    winner_id: schirmerj
     tie: false
-    margin: 16.3
+    margin: 26.3
     home_proj: 110.7
     away_proj: 114.1
   - home_id: sturmanator15
@@ -5072,16 +5072,16 @@
     home_record: 8-5
     away_record: 5-8
     scored: true
-    home_yet: 1
-    away_yet: 1
-    final: false
-    live: true
+    home_yet: null
+    away_yet: null
+    final: true
+    live: false
     playoff: false
-    home_score: 139.4
-    away_score: 95.5
-    winner_id: null
+    home_score: 150.4
+    away_score: 106.2
+    winner_id: sturmanator15
     tie: false
-    margin: 43.9
+    margin: 44.2
     home_proj: 131.4
     away_proj: 88.7
   - home_id: whowonthelastsuperbowl
@@ -5095,16 +5095,16 @@
     home_record: 8-5
     away_record: 8-5
     scored: true
-    home_yet: 1
-    away_yet: 1
-    final: false
-    live: true
+    home_yet: null
+    away_yet: null
+    final: true
+    live: false
     playoff: false
-    home_score: 76.3
-    away_score: 117.4
-    winner_id: null
+    home_score: 83.7
+    away_score: 125.3
+    winner_id: gganoom
     tie: false
-    margin: 41.1
+    margin: 41.6
     home_proj: 116.5
     away_proj: 126.7
   - home_id: zachzoske
@@ -5118,19 +5118,47 @@
     home_record: 9-4
     away_record: 10-3
     scored: true
-    home_yet: 2
-    away_yet: 1
-    final: false
-    live: true
+    home_yet: null
+    away_yet: null
+    final: true
+    live: false
     playoff: false
-    home_score: 88.4
-    away_score: 84.0
-    winner_id: null
+    home_score: 111.3
+    away_score: 92.2
+    winner_id: zachzoske
     tie: false
-    margin: 4.4
-    home_proj: 119.4
+    margin: 19.1
+    home_proj: 120.3
     away_proj: 102.2
-  highlights: []
+  highlights:
+  - key: top
+    label: Top Score
+    value: '169.10'
+    sub: vs 2x Runner Up
+    owner_id: kevbots22
+    owner_name: Kevin
+    team: Remember the Nice Guys, ChatGPT
+  - key: low
+    label: Low Score
+    value: '83.70'
+    sub: vs One Big Beautiful Dillbot
+    owner_id: whowonthelastsuperbowl
+    owner_name: Nate
+    team: Trick or Trick It’s Mike Vick
+  - key: blowout
+    label: Biggest Blowout
+    value: '+59.80'
+    sub: 169.1–109.3 over 2x Runner Up
+    owner_id: kevbots22
+    owner_name: Kevin
+    team: Remember the Nice Guys, ChatGPT
+  - key: closest
+    label: Closest Call
+    value: '2.20'
+    sub: 96.4–94.2
+    owner_id: null
+    owner_name: null
+    team: null
   projections:
   - home_id: lukstein
     away_id: kevbots22
@@ -5145,8 +5173,9 @@
     fav_proj: 128.1
     dog_proj: 107.1
     spread: 21.0
-    decided: false
-    result: null
+    decided: true
+    result: hit
+    winner_id: kevbots22
   - home_id: purpsworth
     away_id: shawne2520997
     home_team: I am dead inside
@@ -5160,8 +5189,9 @@
     fav_proj: 95.6
     dog_proj: 94.6
     spread: 1.0
-    decided: false
-    result: null
+    decided: true
+    result: hit
+    winner_id: purpsworth
   - home_id: schirmerj
     away_id: theoceanpulse
     home_team: Return of the IDP
@@ -5175,8 +5205,9 @@
     fav_proj: 112.4
     dog_proj: 110.0
     spread: 2.4
-    decided: false
-    result: null
+    decided: true
+    result: miss
+    winner_id: schirmerj
   - home_id: sturmanator15
     away_id: alexandra
     home_team: The People's Commissioner
@@ -5190,8 +5221,9 @@
     fav_proj: 131.7
     dog_proj: 78.6
     spread: 53.1
-    decided: false
-    result: null
+    decided: true
+    result: hit
+    winner_id: sturmanator15
   - home_id: whowonthelastsuperbowl
     away_id: gganoom
     home_team: Trick or Trick It’s Mike Vick
@@ -5205,8 +5237,9 @@
     fav_proj: 116.5
     dog_proj: 107.1
     spread: 9.4
-    decided: false
-    result: null
+    decided: true
+    result: hit
+    winner_id: gganoom
   - home_id: zachzoske
     away_id: jackperkins74
     home_team: Tuten Your Mother, Respectfully
@@ -5220,11 +5253,12 @@
     fav_proj: 114.5
     dog_proj: 108.9
     spread: 5.6
-    decided: false
-    result: null
+    decided: true
+    result: miss
+    winner_id: zachzoske
   projected_at: Dec 10, 2026 · 3:16 PM PST
-  updated_at: Dec 14, 12:12 PM PST
-  current: true
+  updated_at: Dec 14, 8:11 PM PST
+  current: false
   power:
   - rank: 1
     fid: sturmanator15

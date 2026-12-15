@@ -2372,6 +2372,27 @@ def test_projected_bracket_from_seeds():
     assert projected_bracket(season, {}, {"t00": 1}) is None
 
 
+def test_season_bracket_seeded_once_regular_season_ends():
+    from lib.playoffs import regular_season_done, season_bracket
+    # A week left to play: no bracket yet.
+    assert not regular_season_done(_odds_season(13))
+    assert season_bracket(_odds_season(13), {}, "season") is None
+    # Regular season over, no playoff games yet: seeded from the final standings,
+    # even while the season's state still reads "season".
+    done = _odds_season(14)
+    assert regular_season_done(done)
+    b = season_bracket(done, {}, "season")
+    assert b["seeded"] is True
+    pair = lambda g: (g["home"]["seed"], g["away"]["seed"] if g["away"] else None)
+    assert [pair(g) for g in b["shiva"]["rounds"][0]["games"]] == [
+        (1, None), (4, 5), (3, 6), (2, None)]
+    assert b["shiva"]["rounds"][0]["games"][0]["home"]["fid"] == "t11"    # best record
+    assert [pair(g) for g in b["sacko"]["rounds"][0]["games"]] == [
+        (11, None), (7, 10), (8, 9), (12, None)]
+    # In the playoffs with no playoff scores yet: still the seeded bracket.
+    assert season_bracket(done, {}, "playoffs")["seeded"] is True
+
+
 def test_odds_rooting_goal_picks_the_open_question():
     from lib.odds import rooting_goal
     assert rooting_goal(1.0, 0.96, 0.0) == "bye"             # in, bye still open
