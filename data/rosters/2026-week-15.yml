@@ -1,6 +1,6 @@
 season: 2026
 week: 15
-captured_at: '2026-12-15T19:31:55+00:00'
+captured_at: '2026-12-16T09:01:35+00:00'
 rosters:
 - manager_id: '{1C08B299-B471-49F1-88B2-99B47149F176}'
   team_id: 1
@@ -110,14 +110,6 @@ rosters:
     injury: ''
     pro_team: CLE
     bye_week: 11
-  - player: Eagles D/ST
-    pos: D/ST
-    starter: true
-    proj: 4.9
-    actual: null
-    injury: ''
-    pro_team: PHI
-    bye_week: 10
   - player: Cade Otton
     pos: TE
     starter: false
@@ -126,6 +118,14 @@ rosters:
     injury: ''
     pro_team: TB
     bye_week: 10
+  - player: Chiefs D/ST
+    pos: D/ST
+    starter: true
+    proj: 8.34
+    actual: null
+    injury: ''
+    pro_team: KC
+    bye_week: 5
 - manager_id: '{CE078498-3784-4866-8784-983784A866C4}'
   team_id: 2
   team_name: Tuten Your Mother, Respectfully
@@ -140,7 +140,7 @@ rosters:
     bye_week: 6
   - player: Bhayshul Tuten
     pos: RB
-    starter: false
+    starter: true
     proj: 14.05
     actual: null
     injury: ''
@@ -164,7 +164,7 @@ rosters:
     bye_week: 13
   - player: Garrett Wilson
     pos: WR
-    starter: true
+    starter: false
     proj: 11.04
     actual: null
     injury: ''
@@ -592,7 +592,7 @@ rosters:
     bye_week: 8
   - player: George Pickens
     pos: WR
-    starter: false
+    starter: true
     proj: 11.41
     actual: null
     injury: ''
@@ -608,7 +608,7 @@ rosters:
     bye_week: 7
   - player: Parker Washington
     pos: WR
-    starter: false
+    starter: true
     proj: 12.61
     actual: null
     injury: QUESTIONABLE
@@ -632,20 +632,20 @@ rosters:
     bye_week: null
   - player: Romeo Doubs
     pos: WR
-    starter: true
+    starter: false
     proj: 7.75
     actual: null
     injury: ''
     pro_team: NE
     bye_week: 11
-  - player: Tyrone Tracy Jr.
+  - player: Sean Tucker
     pos: RB
     starter: false
-    proj: 5.85
+    proj: 3.96
     actual: null
     injury: ''
-    pro_team: NYG
-    bye_week: 8
+    pro_team: TB
+    bye_week: 10
 - manager_id: '{F2121BF6-458B-47A2-921B-F6458BC7A227}'
   team_id: 7
   team_name: Remember the Nice Guys, ChatGPT
@@ -835,7 +835,7 @@ rosters:
     starter: true
     proj: 6.45
     actual: null
-    injury: ''
+    injury: QUESTIONABLE
     pro_team: SEA
     bye_week: 11
   - player: Jordan Love
@@ -1134,13 +1134,21 @@ rosters:
     injury: ''
     pro_team: HOU
     bye_week: 8
-  - player: Josh Cameron
-    pos: WR
-    starter: false
-    proj: 4.43
+  - player: Anthony Richardson Sr.
+    pos: QB
+    starter: true
+    proj: 21.12
     actual: null
     injury: ''
-    pro_team: JAX
+    pro_team: IND
+    bye_week: 13
+  - player: Quentin Johnston
+    pos: WR
+    starter: false
+    proj: 6.91
+    actual: null
+    injury: ''
+    pro_team: LAC
     bye_week: 7
 - manager_id: '{A07D41FF-2713-4306-883E-959C2C6F8F1E}'
   team_id: 12
@@ -1412,7 +1420,7 @@ rosters:
   players:
   - player: D'Andre Swift
     pos: RB
-    starter: false
+    starter: true
     proj: 12.84
     actual: null
     injury: QUESTIONABLE
@@ -1490,14 +1498,6 @@ rosters:
     injury: ''
     pro_team: TEN
     bye_week: 9
-  - player: Audric Estime
-    pos: RB
-    starter: true
-    proj: 5.9
-    actual: null
-    injury: ''
-    pro_team: 'NO'
-    bye_week: 8
   - player: Bears D/ST
     pos: D/ST
     starter: true
@@ -1530,11 +1530,19 @@ rosters:
     injury: ''
     pro_team: WSH
     bye_week: 7
-  - player: Matt Gay
-    pos: K
-    starter: true
-    proj: 9.1
+  - player: Ted Hurst III
+    pos: WR
+    starter: false
+    proj: 7.92
     actual: null
     injury: ''
-    pro_team: LV
+    pro_team: TB
+    bye_week: 10
+  - player: Jason Sanders
+    pos: K
+    starter: true
+    proj: 12.91
+    actual: null
+    injury: ''
+    pro_team: NYJ
     bye_week: 13
