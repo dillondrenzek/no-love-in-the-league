@@ -4,7 +4,7 @@
 
 season: 2026
 source: the-league-espn-api
-updated_at: 2026-12-16T09:01:41+00:00
+updated_at: 2026-12-16T20:34:13+00:00
 weeks_in_regular_season: 14
 
 # Lifecycle state (see design/season-state.md) — the site renders off this,
@@ -174,11 +174,11 @@ matchups:
   - { week: 14, home: sturmanator15, away: alexandra, home_score: 150.4, away_score: 106.2, playoff: false }
   - { week: 14, home: whowonthelastsuperbowl, away: gganoom, home_score: 83.7, away_score: 125.3, playoff: false }
   - { week: 14, home: zachzoske, away: jackperkins74, home_score: 111.3, away_score: 92.2, playoff: false }
-  - { week: 15, home: alexandra, away: purpsworth, playoff: true, played: false, home_proj: 96.64, away_proj: 117.61 }
+  - { week: 15, home: alexandra, away: purpsworth, playoff: true, played: false, home_proj: 96.65, away_proj: 117.59 }
   - { week: 15, home: lukstein, away: theoceanpulse, playoff: true, played: false, home_proj: 103.95, away_proj: 116.04 }
-  - { week: 15, home: schirmerj, away: shawne2520997, playoff: true, played: false, home_proj: 107.84, away_proj: 92.03 }
-  - { week: 15, home: sturmanator15, away: kevbots22, playoff: true, played: false, home_proj: 147.18, away_proj: 130.0 }
-  - { week: 15, home: whowonthelastsuperbowl, away: gganoom, playoff: true, played: false, home_proj: 121.68, away_proj: 129.07 }
+  - { week: 15, home: schirmerj, away: shawne2520997, playoff: true, played: false, home_proj: 107.84, away_proj: 95.5 }
+  - { week: 15, home: sturmanator15, away: kevbots22, playoff: true, played: false, home_proj: 147.21, away_proj: 130.0 }
+  - { week: 15, home: whowonthelastsuperbowl, away: gganoom, playoff: true, played: false, home_proj: 108.23, away_proj: 131.57 }
 
 # Completed trades this season (franchise-keyed). ESPN reveals a trade's
 # contents only to its participants, so trades no merged account was in
@@ -445,13 +445,13 @@ transactions:
   jackperkins74: { adds: 69, drops: 53, moves: 122 }
   kevbots22: { adds: 10, drops: 8, moves: 18 }
   lukstein: { adds: 30, drops: 24, moves: 54 }
-  purpsworth: { adds: 18, drops: 9, moves: 27 }
+  purpsworth: { adds: 19, drops: 10, moves: 29 }
   schirmerj: { adds: 24, drops: 23, moves: 47 }
-  shawne2520997: { adds: 41, drops: 32, moves: 73 }
-  sturmanator15: { adds: 45, drops: 41, moves: 86 }
+  shawne2520997: { adds: 42, drops: 33, moves: 75 }
+  sturmanator15: { adds: 46, drops: 42, moves: 88 }
   theoceanpulse: { adds: 46, drops: 37, moves: 83 }
   whowonthelastsuperbowl: { adds: 32, drops: 16, moves: 48 }
-  zachzoske: { adds: 58, drops: 41, moves: 99 }
+  zachzoske: { adds: 61, drops: 43, moves: 104 }
 
 # Everyone rostered this season per franchise: the union of drafted players,
 # waiver/FA adds, and trade acquisitions, deduped by player and tagged with
@@ -1574,6 +1574,10 @@ rosters:
     via: add
     week: 13
     waiver: false
+  - player: Raheim Sanders
+    via: add
+    week: 15
+    waiver: false
   sturmanator15:
   - player: Jaxon Smith-Njigba
     via: draft
@@ -1790,6 +1794,10 @@ rosters:
     via: add
     week: 15
     waiver: true
+  - player: Shedeur Sanders
+    via: add
+    week: 15
+    waiver: false
   zachzoske:
   - player: Amon-Ra St. Brown
     via: draft
@@ -2023,6 +2031,10 @@ rosters:
     via: add
     week: 14
     waiver: true
+  - player: De'Zhaun Stribling
+    via: add
+    week: 15
+    waiver: false
   theoceanpulse:
   - player: Omarion Hampton
     via: draft
