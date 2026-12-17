@@ -1745,8 +1745,8 @@ tx_heatmap:
       color: '#f9b34c'
   - id: schirmerj
     name: Jono
-    total: 503
-    tx_per_year: 55.9
+    total: 505
+    tx_per_year: 56.1
     cells:
     - year: 2018
       count: 78
@@ -1773,8 +1773,8 @@ tx_heatmap:
       count: 61
       color: '#fac470'
     - year: 2026
-      count: 47
-      color: '#fbcf8a'
+      count: 49
+      color: '#fbce86'
   - id: shawne2520997
     name: Shawnee
     total: 490

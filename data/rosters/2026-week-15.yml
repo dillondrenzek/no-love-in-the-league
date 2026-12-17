@@ -1,6 +1,6 @@
 season: 2026
 week: 15
-captured_at: '2026-12-17T03:52:47+00:00'
+captured_at: '2026-12-17T10:41:18+00:00'
 rosters:
 - manager_id: '{1C08B299-B471-49F1-88B2-99B47149F176}'
   team_id: 1
@@ -358,17 +358,9 @@ rosters:
     injury: INJURY_RESERVE
     pro_team: TEN
     bye_week: 9
-  - player: Jake Bates
-    pos: K
-    starter: true
-    proj: 8.31
-    actual: null
-    injury: ''
-    pro_team: DET
-    bye_week: 6
   - player: Packers D/ST
     pos: D/ST
-    starter: false
+    starter: true
     proj: 6.94
     actual: null
     injury: ''
@@ -384,12 +376,20 @@ rosters:
     bye_week: 6
   - player: Jaguars D/ST
     pos: D/ST
-    starter: true
+    starter: false
     proj: 6.41
     actual: null
     injury: ''
     pro_team: JAX
     bye_week: 7
+  - player: Jason Myers
+    pos: K
+    starter: true
+    proj: 8.51
+    actual: null
+    injury: ''
+    pro_team: SEA
+    bye_week: 11
 - manager_id: '{5100ADE9-CC6D-4D39-80AD-E9CC6D0D39A4}'
   team_id: 4
   team_name: 2x Runner Up

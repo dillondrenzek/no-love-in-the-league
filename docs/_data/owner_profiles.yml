@@ -14703,7 +14703,7 @@ schirmerj:
     playoff_apps: 9
     trades: 2
     trades_known: true
-    tx_per_year: 55.9
+    tx_per_year: 56.1
     tx_known: false
     seasons: 13
     best_finish:
@@ -14726,7 +14726,7 @@ schirmerj:
     logo: http://a.espncdn.com/photo/2012/0907/simmons_iliustration_g_mp_640.jpg
     finish: 8th
     record: 6-8
-    tx: 47
+    tx: 49
     in_progress: true
     pf: 1603.4
     pa: 1704.3
@@ -16552,10 +16552,10 @@ schirmerj:
       cost: R4
       basis: Drafted R6
       ineligible: false
-    - player: Jake Bates
+    - player: Jason Myers
       pos: K
-      cost: R12
-      basis: Drafted R14
+      cost: R8
+      basis: Drafted R10
       ineligible: false
     - player: Jaguars D/ST
       pos: D/ST

@@ -4,7 +4,7 @@
 
 season: 2026
 source: the-league-espn-api
-updated_at: 2026-12-17T03:52:52+00:00
+updated_at: 2026-12-17T10:41:24+00:00
 weeks_in_regular_season: 14
 
 # Lifecycle state (see design/season-state.md) — the site renders off this,
@@ -176,7 +176,7 @@ matchups:
   - { week: 14, home: zachzoske, away: jackperkins74, home_score: 111.3, away_score: 92.2, playoff: false }
   - { week: 15, home: alexandra, away: purpsworth, playoff: true, played: false, home_proj: 96.65, away_proj: 117.59 }
   - { week: 15, home: lukstein, away: theoceanpulse, playoff: true, played: false, home_proj: 103.95, away_proj: 116.04 }
-  - { week: 15, home: schirmerj, away: shawne2520997, playoff: true, played: false, home_proj: 107.84, away_proj: 95.5 }
+  - { week: 15, home: schirmerj, away: shawne2520997, playoff: true, played: false, home_proj: 108.57, away_proj: 95.5 }
   - { week: 15, home: sturmanator15, away: kevbots22, playoff: true, played: false, home_proj: 147.21, away_proj: 130.0 }
   - { week: 15, home: whowonthelastsuperbowl, away: gganoom, playoff: true, played: false, home_proj: 108.23, away_proj: 131.57 }
 
@@ -446,7 +446,7 @@ transactions:
   kevbots22: { adds: 10, drops: 8, moves: 18 }
   lukstein: { adds: 30, drops: 24, moves: 54 }
   purpsworth: { adds: 19, drops: 10, moves: 29 }
-  schirmerj: { adds: 24, drops: 23, moves: 47 }
+  schirmerj: { adds: 25, drops: 24, moves: 49 }
   shawne2520997: { adds: 42, drops: 33, moves: 75 }
   sturmanator15: { adds: 46, drops: 42, moves: 88 }
   theoceanpulse: { adds: 46, drops: 37, moves: 83 }
