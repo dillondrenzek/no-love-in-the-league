@@ -1,6 +1,6 @@
 season: 2026
 week: 15
-captured_at: '2026-12-17T10:41:18+00:00'
+captured_at: '2026-12-17T17:26:00+00:00'
 rosters:
 - manager_id: '{1C08B299-B471-49F1-88B2-99B47149F176}'
   team_id: 1
@@ -149,7 +149,7 @@ rosters:
   - player: Isaiah Likely
     pos: TE
     starter: true
-    proj: 10.07
+    proj: 10.06
     actual: null
     injury: ''
     pro_team: NYG
@@ -189,7 +189,7 @@ rosters:
   - player: Browns D/ST
     pos: D/ST
     starter: true
-    proj: 7.5
+    proj: 7.44
     actual: null
     injury: ''
     pro_team: CLE
@@ -337,7 +337,7 @@ rosters:
   - player: Keaton Mitchell
     pos: RB
     starter: false
-    proj: 2.71
+    proj: 3.65
     actual: null
     injury: ''
     pro_team: LAC
@@ -469,7 +469,7 @@ rosters:
   - player: 49ers D/ST
     pos: D/ST
     starter: true
-    proj: 8.89
+    proj: 8.85
     actual: null
     injury: ''
     pro_team: SF
@@ -561,7 +561,7 @@ rosters:
   - player: Omarion Hampton
     pos: RB
     starter: false
-    proj: 10.37
+    proj: 10.87
     actual: null
     injury: ''
     pro_team: LAC
@@ -593,7 +593,7 @@ rosters:
   - player: Cam Skattebo
     pos: RB
     starter: false
-    proj: 9.36
+    proj: 9.38
     actual: null
     injury: ''
     pro_team: NYG
@@ -625,7 +625,7 @@ rosters:
   - player: Jeremiyah Love
     pos: RB
     starter: true
-    proj: 10.03
+    proj: 10.02
     actual: null
     injury: INJURY_RESERVE
     pro_team: ARI
@@ -817,7 +817,7 @@ rosters:
   - player: Tyler Warren
     pos: TE
     starter: false
-    proj: 8.19
+    proj: 8.18
     actual: null
     injury: ''
     pro_team: IND
@@ -925,7 +925,7 @@ rosters:
   - player: Jonathan Taylor
     pos: RB
     starter: true
-    proj: 18.12
+    proj: 19.18
     actual: null
     injury: ''
     pro_team: IND
@@ -949,7 +949,7 @@ rosters:
   - player: Harold Fannin Jr.
     pos: TE
     starter: true
-    proj: 9.26
+    proj: 9.27
     actual: null
     injury: QUESTIONABLE
     pro_team: CLE
@@ -1145,7 +1145,7 @@ rosters:
   - player: Anthony Richardson Sr.
     pos: QB
     starter: true
-    proj: 21.12
+    proj: 21.15
     actual: null
     injury: ''
     pro_team: IND
@@ -1153,7 +1153,7 @@ rosters:
   - player: Quentin Johnston
     pos: WR
     starter: true
-    proj: 6.91
+    proj: 7.32
     actual: null
     injury: ''
     pro_team: LAC
@@ -1229,7 +1229,7 @@ rosters:
   - player: Ladd McConkey
     pos: WR
     starter: true
-    proj: 10.47
+    proj: 10.41
     actual: null
     injury: ''
     pro_team: LAC
@@ -1297,7 +1297,7 @@ rosters:
   - player: Malik Nabers
     pos: WR
     starter: true
-    proj: 11.13
+    proj: 11.12
     actual: null
     injury: ''
     pro_team: NYG
@@ -1305,7 +1305,7 @@ rosters:
   - player: Quinshon Judkins
     pos: RB
     starter: false
-    proj: 13.21
+    proj: 13.2
     actual: null
     injury: QUESTIONABLE
     pro_team: CLE
@@ -1385,7 +1385,7 @@ rosters:
   - player: Malachi Fields
     pos: WR
     starter: false
-    proj: 7.12
+    proj: 7.11
     actual: null
     injury: ''
     pro_team: NYG
