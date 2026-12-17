@@ -10,7 +10,7 @@ Param: d (a site.data.seasons.detail record); reads d.bracket (lib/playoffs).
 <section id="playoffs" class="season-section">
   <h2>Playoffs</h2>
   {%- if b.seeded %}
-  <p class="forecast__note">Set by the final regular-season standings: seeds 1-5 by record, the 6th to the most points outside the top five, then 7-12 by record. Seeds 1 and 2 get a first-round bye in the Shiva bracket, and seeds 11 and 12 in the Sacko bracket. The bracket with results replaces this one once all three playoff weeks have been played.</p>
+  <p class="forecast__note">Set by the final regular-season standings: seeds 1-5 by record, the 6th to the most points outside the top five, then 7-12 by record. Seeds 1 and 2 get a first-round bye in the Shiva bracket, and seeds 11 and 12 in the Sacko bracket. Scores fill in as the playoff games are played.</p>
   {%- endif %}
   {% include bits/brackets.html b=b %}
 </section>

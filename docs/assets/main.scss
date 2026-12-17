@@ -409,12 +409,12 @@ td.tile-cell > span {
 // screens, two-up (half width) on larger ones.
 .scoreboard {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);   // let long team names truncate, not widen the page
   gap: 12px;
   margin: 1.1em 0 1.8em;
 }
 @media (min-width: 640px) {
-  .scoreboard { grid-template-columns: 1fr 1fr; }
+  .scoreboard { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .matchup {
   display: flex;
@@ -507,6 +507,11 @@ td.tile-cell > span {
   font-size: 0.66rem;
   color: var(--faint);
   margin-top: 3px;
+}
+// On a phone the "to play" count drops to its own line, leaving room for names.
+@media (max-width: 480px) {
+  .matchup__dash { display: none; }
+  .matchup__yet { display: block; }
 }
 .scoreboard__live {
   font-family: var(--mono);
@@ -1494,6 +1499,15 @@ h4:hover > .heading-anchor,
   font-weight: 700;
 }
 .bracket-col__wk { color: var(--faint); font-weight: 400; }
+.bracket-col--now .bracket-col__head { color: var(--brand); }
+.bracket-col--now .bgame { border-color: var(--brand-tint-border); }
+// A playoff week's page: seeds and placement labels on the scoreboard, byes below.
+.matchup__seed { font-family: var(--mono); font-size: 0.7rem; font-weight: 400;
+  color: var(--faint); margin-right: 0.45em; }
+.matchup__label { font-size: 0.6rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.05em; text-align: center; color: var(--muted); padding: 4px 6px 0; }
+.scoreboard__byes { font-size: 0.85rem; color: var(--muted); margin: 0.2em 0 1.4em; }
+.week-bracket { margin-top: 2em; }
 .bgame {
   border: 1px solid var(--rule);
   border-radius: 8px;

@@ -21,9 +21,19 @@ except Exception:                                # pragma: no cover - missing tz
     _PACIFIC = None
 
 from .data import short_name_of, game_final, game_has_score, complete_weeks
+from .playoffs import bracket_byes, bracket_matchups, title_for
+
+PLAYOFF_ROUNDS = 3
 
 
 def _games_in_week(season, week):
+    """The week's games. A playoff week's come from the league's bracket
+    (lib.playoffs.bracket_matchups), not ESPN's schedule, which also pairs up
+    teams that have a bye."""
+    if week > (season.get("weeks_in_regular_season") or week):
+        bracket = bracket_matchups(season, week)
+        if bracket:
+            return bracket
     return [m for m in (season.get("matchups") or []) if m.get("week") == week]
 
 
@@ -38,14 +48,28 @@ def week_state(season, week):
 
 
 def current_week(season):
-    """The week the league is on: the first regular-season week that isn't
-    complete (live, or next up once the prior week is final). None once the whole
-    regular season is complete. Drives the bold week in the week navigation."""
+    """The week the league is on: the first week that isn't complete (live, or next
+    up once the prior week is final), playoff weeks included once their games are
+    set. None when there's nothing left to play. Drives the bold week in the week
+    navigation."""
     reg = season.get("weeks_in_regular_season") or 0
-    for w in range(1, reg + 1):
+    for w in [*range(1, reg + 1), *playoff_weeks(season)]:
         if week_state(season, w) != "complete":
             return w
     return None
+
+
+def playoff_weeks(season):
+    """The playoff weeks whose games are set, in order: the first round once the
+    regular season is over, each later round once the one before it is final."""
+    reg = season.get("weeks_in_regular_season") or 0
+    out = []
+    for w in range(reg + 1, reg + 1 + PLAYOFF_ROUNDS) if reg else ():
+        # One bracket can finish a round before the other; the next week waits for both.
+        if not bracket_matchups(season, w) or (out and week_state(season, w - 1) != "complete"):
+            break
+        out.append(w)
+    return out
 
 
 def _records_before(season, week):
@@ -111,6 +135,9 @@ def _scoreboard(season, franchises, games, week_rosters=None):
             "live": scored and not final,
             "playoff": bool(m.get("playoff")),
         }
+        if m.get("bracket"):        # a playoff game: which bracket, seeds, placement
+            entry.update(bracket=m["bracket"], label=m.get("label"),
+                         home_seed=m["home_seed"], away_seed=m["away_seed"])
         if scored:
             entry["home_score"] = round(float(hs), 2)
             entry["away_score"] = round(float(as_), 2)
@@ -184,7 +211,7 @@ def _highlights(season, franchises, games):
 
 
 def _projection_report(season, week, franchises, week_proj):
-    """One row per regular-season matchup that has a pre-game projection for both
+    """One row per matchup that has a pre-game projection for both
     teams: the projected line (favorite + spread) and, once the game is final,
     whether the projection called the winner ('hit'/'miss'/'push').
 
@@ -197,8 +224,6 @@ def _projection_report(season, week, franchises, week_proj):
     teams = season.get("teams", {})
     rows = []
     for m in _games_in_week(season, week):
-        if m.get("playoff"):
-            continue
         h, a = m["home"], m["away"]
         hp, ap = week_proj.get(h), week_proj.get(a)
         if hp is None or ap is None:
@@ -291,20 +316,46 @@ def _fmt_updated(iso):
     return f"{dt.strftime('%b')} {dt.day}, {hour}:{dt.minute:02d} {ampm} {tz_abbr}"
 
 
+def _playoff_groups(season, week, franchises, board):
+    """For a playoff week, its scoreboard split by bracket, with who has a bye:
+    {'round': 1..3, 'groups': [{'key', 'title', 'games', 'byes': [{fid, team,
+    owner, seed}]}]}. None for a regular-season week."""
+    if not any(g.get("bracket") for g in board):
+        return None
+    reg = season.get("weeks_in_regular_season") or 0
+    teams = season.get("teams", {})
+    byes = bracket_byes(season, week)
+    # Round-one byes: seeds 1-2 in the Shiva, 11-12 in the Sacko, in that order.
+    first_seed = {"shiva": 1, "sacko": 11}
+    groups = []
+    for key in ("shiva", "sacko"):
+        groups.append({
+            "key": key, "title": title_for(key),
+            "games": [g for g in board if g.get("bracket") == key],
+            "byes": [{"fid": f, "team": teams.get(f) or short_name_of(f, franchises),
+                      "owner": short_name_of(f, franchises), "seed": first_seed[key] + i}
+                     for i, f in enumerate(byes[key])],
+        })
+    return {"round": week - reg, "groups": groups}
+
+
 def week_summary(season, week, franchises, week_proj=None, week_rosters=None):
     """{'week', 'state', 'scoreboard', 'highlights', 'projections', 'projected_at'}
     for one week. Highlights are populated only for a complete week; projections
     come from the week's snapshot (see _projection_report) and are empty when none
     was taken. `week_proj` is that week's load_projections entry
     ({'captured_at', 'proj'}) or None. `week_rosters` is load_week_rosters output
-    ({fid: [players]}) used for the live 'yet to play' count."""
+    ({fid: [players]}) used for the live 'yet to play' count. A playoff week also
+    gets `playoff`: {'round', 'groups'} (see _playoff_groups)."""
     games = _games_in_week(season, week)
     state = week_state(season, week)
     highlights = _highlights(season, franchises, games) if state == "complete" else []
     proj_map = (week_proj or {}).get("proj")
     rows = _projection_report(season, week, franchises, proj_map)
+    board = _scoreboard(season, franchises, games, week_rosters)
     return {"week": week, "state": state,
-            "scoreboard": _scoreboard(season, franchises, games, week_rosters),
+            "scoreboard": board,
+            "playoff": _playoff_groups(season, week, franchises, board),
             "highlights": highlights,
             "projections": rows,
             "projected_at": _fmt_captured((week_proj or {}).get("captured_at")) if rows else None,

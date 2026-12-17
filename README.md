@@ -262,7 +262,13 @@ The scoreboard/highlights and each week's state are always regenerated from the
 imported matchups (`scripts/generate_weeks.py` → `docs/_data/weeks.yml`); only the
 preview/recap prose is hand-pasted, and each shows only in the right state, so a
 re-import that corrects a score or flips a week to complete just needs a rebuild.
-Playoff weeks are handled separately (not yet built).
+
+**Playoff weeks** (15-17) work the same way and get the same scripts. A playoff
+week's page appears once its games are set: round one when the regular season is
+over, each later round when the one before it is final. Its games come from the
+league's own bracket rules (`lib/playoffs.py`), not ESPN's schedule, which also
+pairs up teams that have a bye; ESPN only supplies the scores. The page groups the
+games by bracket, names the byes, and shows the full bracket filling in.
 
 ## The Halfway page (once a season)
 

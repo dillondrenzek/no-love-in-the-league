@@ -11,9 +11,11 @@ final standings — the authoritative placement — so the bracket always agrees
 how the season actually finished.
 
 `playoff_bracket(season, franchises)` returns the two brackets as nested game
-dicts, or None when the season has no usable playoff data. `projected_bracket`
-lays out the same shape from a set of seeds before the playoffs start (the
-forecast's "if the season ended today"). Pure — no network.
+dicts, or None when the season has no usable playoff data. `rule_bracket` walks
+the same shape forward from a set of seeds by the league's rules, as far as the
+scores go: `projected_bracket` (no scores: the forecast's "if the season ended
+today") and `live_bracket` (a season in its playoffs) are built on it, and
+`bracket_matchups` lists a playoff week's real games. Pure — no network.
 """
 
 from .data import game_final, regular_season_matchups, short_name_of
@@ -279,16 +281,36 @@ def playoff_bracket(season, franchises):
     return {"shiva": shiva_b, "sacko": sacko_b, "seeds": seeds}
 
 
-def projected_bracket(season, franchises, seeds):
-    """The six-team bracket as it would be seeded from `seeds` ({fid: 1..12},
-    e.g. the forecast table's seeds for the standings today), in the same display
-    shape as playoff_bracket. Round one has every team in place; later rounds
-    follow the league's rules (from 2025 the second round reseeds: the 1 seed
-    draws the weakest survivor, the 2 seed the strongest; in the Sacko, 12 meets
-    the higher-seeded first-round loser and 11 the other) with each open slot
-    described ("Lowest seed left"). None unless all twelve seeds are given."""
+def week_results(season, week):
+    """{fid: (score, final)} for every team with a score in `week`, whoever ESPN
+    had them playing. The league's bracket pairs teams by its own rules, so only
+    each team's score is taken from ESPN's schedule, never the pairing."""
+    out = {}
+    for m in season.get("matchups") or []:
+        if m.get("week") != week:
+            continue
+        for side in ("home", "away"):
+            if m.get(side + "_score") is not None:
+                out[m[side]] = (m[side + "_score"], game_final(m))
+    return out
+
+
+def rule_bracket(season, franchises, seeds, results=None):
+    """The six-team bracket walked by the league's rules from `seeds`
+    ({fid: 1..12}), as far as `results` ({week: week_results}) take it, in the
+    same display shape as playoff_bracket.
+
+    A game whose teams are both known shows their scores as they come in and is
+    `decided` (with a winner) once both are final; it feeds the next round only
+    then. A slot that isn't known yet is described instead ({"tbd": "Lowest seed
+    left"}). From 2025 the second round reseeds: the 1 seed draws the weakest
+    survivor, the 2 seed the strongest; in the Sacko, 12 meets the higher-seeded
+    first-round loser and 11 the other. The pairings match
+    playoff_order.six_team_playoff, which settles the finished season. None unless
+    all twelve seeds are given."""
     if sorted(seeds.values()) != list(range(1, 13)):
         return None
+    results = results or {}
     S = {n: f for f, n in seeds.items()}
     reg = season.get("weeks_in_regular_season") or 14
     w1, w2, w3 = reg + 1, reg + 2, reg + 3
@@ -296,58 +318,100 @@ def projected_bracket(season, franchises, seeds):
     teams = season.get("teams", {})
     reseed = (season.get("season") or 0) >= 2025
 
-    def side(n):
-        f = S[n]
-        return {"seed": n, "fid": f, "name": teams.get(f) or short_name_of(f, franchises),
-                "logo": logos.get(f, ""), "score": None}
+    def side(slot, score=None):
+        """A slot is a franchise id, or a ("tbd", text) placeholder."""
+        if isinstance(slot, tuple):
+            return {"tbd": slot[1]}
+        return {"seed": seeds[slot], "fid": slot,
+                "name": teams.get(slot) or short_name_of(slot, franchises),
+                "logo": logos.get(slot, ""), "score": score}
 
     def tbd(text):
-        return {"tbd": text}
+        return ("tbd", text)
 
     def game(week, home, away, label=None):
-        return {"label": label, "week": week, "decided": False, "bye": False,
-                "home": home, "away": away, "winner_fid": None, "loser_fid": None}
+        g = {"label": label, "week": week, "decided": False, "live": False, "bye": False,
+             "winner_fid": None, "loser_fid": None}
+        known = not isinstance(home, tuple) and not isinstance(away, tuple)
+        scores = results.get(week) or {}
+        hs, hf = scores.get(home, (None, False)) if known else (None, False)
+        as_, af = scores.get(away, (None, False)) if known else (None, False)
+        g["home"], g["away"] = side(home, hs), side(away, as_)
+        if hs is not None and as_ is not None and hf and af:
+            g["decided"] = True
+            g["winner_fid"], g["loser_fid"] = (home, away) if hs >= as_ else (away, home)
+        elif hs is not None or as_ is not None:
+            g["live"] = True
+        return g
 
     def bye(week, n):
-        return {"label": None, "week": week, "decided": False, "bye": True,
-                "home": side(n), "away": None, "winner_fid": None, "loser_fid": None}
+        return {"label": None, "week": week, "decided": False, "live": False, "bye": True,
+                "home": side(S[n]), "away": None, "winner_fid": None, "loser_fid": None}
 
+    def won(g, text):
+        return g["winner_fid"] or tbd(text)
+
+    def lost(g, text):
+        return g["loser_fid"] or tbd(text)
+
+    # ---- Shiva (win to advance) ----
+    g45 = game(w1, S[4], S[5])
+    g36 = game(w1, S[3], S[6])
     if reseed:
-        semis = [game(w2, side(1), tbd("Lowest seed left")),
-                 game(w2, side(2), tbd("Highest seed left"))]
-        sinks = [game(w2, side(12), tbd("Higher-seeded loser")),
-                 game(w2, side(11), tbd("Lower-seeded loser"))]
+        if g45["decided"] and g36["decided"]:
+            strong, weak = sorted((g45["winner_fid"], g36["winner_fid"]), key=seeds.get)
+        else:
+            strong, weak = tbd("Highest seed left"), tbd("Lowest seed left")
     else:
-        semis = [game(w2, side(1), tbd("Winner of 4 vs 5")),
-                 game(w2, side(2), tbd("Winner of 3 vs 6"))]
-        sinks = [game(w2, side(12), tbd("Loser of 7 vs 10")),
-                 game(w2, side(11), tbd("Loser of 8 vs 9"))]
-    shiva = [
-        {"label": "Round 1", "week": w1, "consolation": [],
-         "games": [bye(w1, 1), game(w1, side(4), side(5)), game(w1, side(3), side(6)),
-                   bye(w1, 2)]},
-        {"label": "Round 2", "week": w2, "consolation": [],
-         "games": semis + [game(w2, tbd("Loser of 4 vs 5"), tbd("Loser of 3 vs 6"),
-                                "5th Place")]},
-        {"label": "Round 3", "week": w3, "consolation": [],
-         "games": [game(w3, tbd("Semifinal winner"), tbd("Semifinal winner"), "Shiva"),
-                   game(w3, tbd("Semifinal loser"), tbd("Semifinal loser"), "3rd Place")]},
-    ]
-    sacko = [
-        {"label": "Round 1", "week": w1, "consolation": [],
-         "games": [bye(w1, 11), game(w1, side(7), side(10)), game(w1, side(8), side(9)),
-                   bye(w1, 12)]},
-        {"label": "Round 2", "week": w2, "consolation": [],
-         "games": [game(w2, tbd("Winner of 7 vs 10"), tbd("Winner of 8 vs 9"), "7th Place")]
-                  + sinks},
-        {"label": "Round 3", "week": w3, "consolation": [],
-         "games": [game(w3, tbd("Loser of 12's game"), tbd("Loser of 11's game"), "Sacko"),
-                   game(w3, tbd("Winner of 12's game"), tbd("Winner of 11's game"),
-                        "9th Place")]},
-    ]
-    return {"shiva": {"title": "Shiva Bracket", "rounds": shiva},
-            "sacko": {"title": "Sacko Bracket", "rounds": sacko},
-            "seeds": dict(seeds)}
+        weak, strong = won(g45, "Winner of 4 vs 5"), won(g36, "Winner of 3 vs 6")
+    semi1 = game(w2, S[1], weak)
+    semi2 = game(w2, S[2], strong)
+    fifth = game(w2, lost(g45, "Loser of 4 vs 5"), lost(g36, "Loser of 3 vs 6"), "5th Place")
+    final = game(w3, won(semi1, "Semifinal winner"), won(semi2, "Semifinal winner"), "Shiva")
+    third = game(w3, lost(semi1, "Semifinal loser"), lost(semi2, "Semifinal loser"),
+                 "3rd Place")
+
+    # ---- Sacko (lose to sink toward last) ----
+    g710 = game(w1, S[7], S[10])
+    g89 = game(w1, S[8], S[9])
+    if reseed:
+        if g710["decided"] and g89["decided"]:
+            high, low = sorted((g710["loser_fid"], g89["loser_fid"]), key=seeds.get)
+        else:
+            high, low = tbd("Higher-seeded loser"), tbd("Lower-seeded loser")
+    else:
+        high, low = lost(g710, "Loser of 7 vs 10"), lost(g89, "Loser of 8 vs 9")
+    seventh = game(w2, won(g710, "Winner of 7 vs 10"), won(g89, "Winner of 8 vs 9"),
+                   "7th Place")
+    sink12 = game(w2, S[12], high)
+    sink11 = game(w2, S[11], low)
+    sacko_final = game(w3, lost(sink12, "Loser of 12's game"),
+                       lost(sink11, "Loser of 11's game"), "Sacko")
+    ninth = game(w3, won(sink12, "Winner of 12's game"),
+                 won(sink11, "Winner of 11's game"), "9th Place")
+
+    def rounds(*columns):
+        return [{"label": "Round %d" % n, "week": w, "games": games, "consolation": []}
+                for n, (w, games) in enumerate(columns, 1)]
+
+    return {
+        "shiva": {"title": "Shiva Bracket", "rounds": rounds(
+            (w1, [bye(w1, 1), g45, g36, bye(w1, 2)]),
+            (w2, [semi1, semi2, fifth]),
+            (w3, [final, third]))},
+        "sacko": {"title": "Sacko Bracket", "rounds": rounds(
+            (w1, [bye(w1, 11), g710, g89, bye(w1, 12)]),
+            (w2, [seventh, sink12, sink11]),
+            (w3, [sacko_final, ninth]))},
+        "seeds": dict(seeds),
+    }
+
+
+def projected_bracket(season, franchises, seeds):
+    """The bracket as it would be seeded from `seeds`, before any playoff game:
+    round one filled in, later rounds described (e.g. from the forecast table's
+    seeds, "if the season ended today")."""
+    return rule_bracket(season, franchises, seeds)
 
 
 def regular_season_done(season):
@@ -359,23 +423,73 @@ def regular_season_done(season):
                                for m in games)
 
 
-def season_bracket(season, franchises, state):
-    """The bracket a season page shows, or None.
+def live_bracket(season, franchises):
+    """The bracket as it stands: seeded from the final standings as soon as the
+    regular season is over, then filled in with each playoff week's scores as they
+    arrive. `seeded` is True while no playoff game has a score. None before the
+    regular season ends, or for a format the rules don't cover (before 2024)."""
+    if (season.get("season") or 0) < 2024 or not regular_season_done(season):
+        return None
+    seeds = _league_seeds(season)
+    if not seeds:
+        return None
+    reg = season.get("weeks_in_regular_season") or 14
+    results = {w: week_results(season, w) for w in range(reg + 1, reg + 4)}
+    b = rule_bracket(season, franchises, seeds, results)
+    if b:
+        b["seeded"] = not any(results.values())
+    return b
 
-    In the playoffs (or once complete), the real one (playoff_bracket), built from
-    the playoff games. Before those games are played (or when they can't be read
-    yet), and as soon as the regular season is over, the bracket as the final
-    standings seed it (projected_bracket on the league's seeding), marked
-    `seeded: True` so the page can say so."""
-    if state in ("playoffs", "complete"):
-        real = playoff_bracket(season, franchises)
-        if real:
-            return real
-    if regular_season_done(season):
-        seeds = _league_seeds(season)
-        if seeds:
-            b = projected_bracket(season, franchises, seeds)
-            if b:
-                b["seeded"] = True
-                return b
-    return None
+
+def season_bracket(season, franchises, state):
+    """The bracket a season page shows, or None: the settled one for a complete
+    season (playoff_bracket), otherwise the bracket as it stands (live_bracket)."""
+    if state == "complete":
+        return playoff_bracket(season, franchises)
+    return live_bracket(season, franchises)
+
+
+def bracket_matchups(season, week):
+    """A playoff week's real games, by the league's bracket: matchup rows like the
+    season file's, plus `bracket` ("shiva" / "sacko"), `label` and the two
+    `*_seed`s, better seed (listed) first. ESPN schedules a game for every team
+    every week, so its extra ones (two teams that both have a bye) aren't here.
+    Only games whose teams are both known; [] when there's no bracket yet."""
+    b = live_bracket(season, {})
+    if not b:
+        return []
+    proj, scored = {}, week_results(season, week)
+    for m in season.get("matchups") or []:
+        if m.get("week") == week:
+            for side in ("home", "away"):
+                if m.get(side + "_proj") is not None:
+                    proj[m[side]] = m[side + "_proj"]
+    out = []
+    for kind in ("shiva", "sacko"):
+        for g in (g for r in b[kind]["rounds"] if r["week"] == week for g in r["games"]):
+            if g["bye"] or "fid" not in g["home"] or "fid" not in g["away"]:
+                continue
+            h, a = g["home"]["fid"], g["away"]["fid"]
+            row = {"week": week, "home": h, "away": a, "playoff": True,
+                   "bracket": kind, "label": g["label"],
+                   "home_seed": g["home"]["seed"], "away_seed": g["away"]["seed"]}
+            if h in scored or a in scored:
+                row["home_score"] = scored.get(h, (0.0, False))[0]
+                row["away_score"] = scored.get(a, (0.0, False))[0]
+                if not g["decided"]:
+                    row["final"] = False
+            else:
+                row["played"] = False
+            for side, f in (("home", h), ("away", a)):
+                if f in proj and not g["decided"]:
+                    row[side + "_proj"] = proj[f]
+            out.append(row)
+    return out
+
+
+def bracket_byes(season, week):
+    """{"shiva": [fid, ...], "sacko": [...]}: the teams with a bye in `week`."""
+    b = live_bracket(season, {})
+    return {kind: [g["home"]["fid"] for r in b[kind]["rounds"] if r["week"] == week
+                   for g in r["games"] if g["bye"]] if b else []
+            for kind in ("shiva", "sacko")}

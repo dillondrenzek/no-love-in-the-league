@@ -4,7 +4,9 @@ site.data.weeks["<year>-<n>"] record {state, scoreboard, highlights}. The
 scoreboard renders in every state — future fixtures show no scores, live/final
 games show scores, a final game marks the winner. Below it, the "What to Root
 For" guide shows on the current week's page until the week is complete.
-Highlights appear only for a complete week. The AI recap lives on the page, below this include.
+Highlights appear only for a complete week. A playoff week (wk.playoff) splits its
+games by bracket, names the teams on a bye, and shows the full bracket as it
+stands, with this week's round marked. The AI recap lives on the page, below this include.
 {%- endcomment -%}
 {%- assign wk = include.wk -%}
 {% include bits/week_nav.html year=page.season_year active=page.week home=true %}
@@ -13,38 +15,30 @@ Highlights appear only for a complete week. The AI recap lives on the page, belo
 until the last game finals — roughly Thu–Mon), so the Live badge and the "updated"
 import stamp show the entire time, not just while a game is mid-play. {%- endcomment -%}
 {%- if wk.state == "in_progress" %}<div class="scoreboard__status"><span class="scoreboard__live">live</span>{% if wk.updated_at %}<span class="scoreboard__updated">updated {{ wk.updated_at }}</span>{% endif %}</div>{% endif -%}
+{%- if wk.playoff %}
+{%- for grp in wk.playoff.groups %}
+<h3 class="bracket__title">{{ grp.title }} · Round {{ wk.playoff.round }}</h3>
 <div class="scoreboard">
-  {%- for g in wk.scoreboard %}
-  <div class="matchup{% if g.final %} matchup--final{% endif %}">
-    <div class="matchup__side{% if g.winner_id and g.winner_id == g.home_id %} matchup__side--win{% endif %}">
-      <div class="matchup__who">
-        {% include bits/team_logo.html src=g.home_logo class="team-logo--row" px=40 %}
-        <div class="matchup__id">
-          <div class="matchup__team">{%- if g.home_id -%}<a href="{{ '/teams/' | append: g.home_id | append: '/' | relative_url }}">{{ g.home_team }}</a>{%- else -%}{{ g.home_team }}{%- endif -%}</div>
-          <div class="matchup__owner owner-name">{{ g.home_owner }}{%- if g.home_record %} <span class="matchup__record">({{ g.home_record }})</span>{% endif -%}</div>
-        </div>
-      </div>
-      <div class="matchup__pts">
-        <div class="matchup__score">{% if g.scored %}{{ g.home_score }}{% else %}0.0{% endif %}</div>
-        {%- if g.home_proj or g.home_yet %}<div class="matchup__proj">{% if g.home_proj %}proj {{ g.home_proj }}{% endif %}{% if g.home_yet %}{% if g.home_proj %} - {% endif %}{{ g.home_yet }} to play{% endif %}</div>{% endif -%}
-      </div>
-    </div>
-    <div class="matchup__side{% if g.winner_id and g.winner_id == g.away_id %} matchup__side--win{% endif %}">
-      <div class="matchup__who">
-        {% include bits/team_logo.html src=g.away_logo class="team-logo--row" px=40 %}
-        <div class="matchup__id">
-          <div class="matchup__team">{%- if g.away_id -%}<a href="{{ '/teams/' | append: g.away_id | append: '/' | relative_url }}">{{ g.away_team }}</a>{%- else -%}{{ g.away_team }}{%- endif -%}</div>
-          <div class="matchup__owner owner-name">{{ g.away_owner }}{%- if g.away_record %} <span class="matchup__record">({{ g.away_record }})</span>{% endif -%}</div>
-        </div>
-      </div>
-      <div class="matchup__pts">
-        <div class="matchup__score">{% if g.scored %}{{ g.away_score }}{% else %}0.0{% endif %}</div>
-        {%- if g.away_proj or g.away_yet %}<div class="matchup__proj">{% if g.away_proj %}proj {{ g.away_proj }}{% endif %}{% if g.away_yet %}{% if g.away_proj %} - {% endif %}{{ g.away_yet }} to play{% endif %}</div>{% endif -%}
-      </div>
-    </div>
-  </div>
-  {%- endfor %}
+  {%- for g in grp.games %}{% include bits/matchup_card.html g=g %}{% endfor %}
 </div>
+{%- if grp.byes.size > 0 %}
+<div class="scoreboard__byes">On a bye:
+  {%- for b in grp.byes %} <span class="matchup__seed" title="Seed">{{ b.seed }}</span><a href="{{ '/teams/' | append: b.fid | append: '/' | relative_url }}">{{ b.team }}</a> ({{ b.owner }}){% unless forloop.last %},{% endunless %}{% endfor %}
+</div>
+{%- endif %}
+{%- endfor %}
+{%- assign bracket = site.data.seasons.detail[page.season_year].bracket -%}
+{%- if bracket %}
+<section class="season-section week-bracket" id="bracket">
+<h2>The Bracket</h2>
+{% include bits/brackets.html b=bracket week=wk.week %}
+</section>
+{%- endif %}
+{%- else %}
+<div class="scoreboard">
+  {%- for g in wk.scoreboard %}{% include bits/matchup_card.html g=g %}{% endfor %}
+</div>
+{%- endif %}
 
 {%- comment -%} ESPN projection line + accuracy (below the scoreboard). Green
 when the projection called the winner, red on an upset; neutral until the week
