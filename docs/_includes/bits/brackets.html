@@ -1,7 +1,7 @@
 {%- comment -%}
 The Shiva and Sacko brackets, each laid out as round columns of games
-(bits/bracket_game.html). Param: b (lib.playoffs playoff_bracket or
-projected_bracket output: {shiva, sacko}).
+(bits/bracket_game.html). Params: b (a lib.playoffs bracket: {shiva, sacko});
+week (optional: marks that week's round, on a playoff week's page).
 {%- endcomment -%}
 {%- assign b = include.b -%}
 {%- assign brackets = "shiva,sacko" | split: "," -%}
@@ -11,7 +11,7 @@ projected_bracket output: {shiva, sacko}).
 <div class="table-scroll">
 <div class="bracket{% if key == 'sacko' %} bracket--sacko{% endif %}">
   {%- for rnd in br.rounds -%}
-  <div class="bracket-col">
+  <div class="bracket-col{% if include.week and rnd.week == include.week %} bracket-col--now{% endif %}">
     <div class="bracket-col__head">{{ rnd.label }}<span class="bracket-col__wk"> · Wk {{ rnd.week }}</span></div>
     {%- assign is_sacko = false -%}{% if key == 'sacko' %}{% assign is_sacko = true %}{% endif -%}
     {%- for g in rnd.games -%}{% include bits/bracket_game.html g=g sacko=is_sacko %}{%- endfor -%}

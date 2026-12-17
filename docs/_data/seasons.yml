@@ -583,11 +583,11 @@ detail:
         rounds:
         - label: Round 1
           week: 15
-          consolation: []
           games:
           - label: null
             week: 15
             decided: false
+            live: false
             bye: true
             home:
               seed: 1
@@ -601,7 +601,10 @@ detail:
           - label: null
             week: 15
             decided: false
+            live: false
             bye: false
+            winner_fid: null
+            loser_fid: null
             home:
               seed: 4
               fid: gganoom
@@ -614,12 +617,13 @@ detail:
               name: Trick or Trick It’s Mike Vick
               logo: http://orig09.deviantart.net/9f0a/f/2009/034/b/b/michael_vick__pokemon_trainer_by_o12t14a86.jpg
               score: null
-            winner_fid: null
-            loser_fid: null
           - label: null
             week: 15
             decided: false
+            live: false
             bye: false
+            winner_fid: null
+            loser_fid: null
             home:
               seed: 3
               fid: sturmanator15
@@ -632,11 +636,10 @@ detail:
               name: Remember the Nice Guys, ChatGPT
               logo: http://news.images.itv.com/image/file/662476/stream_img.jpg
               score: null
-            winner_fid: null
-            loser_fid: null
           - label: null
             week: 15
             decided: false
+            live: false
             bye: true
             home:
               seed: 2
@@ -647,14 +650,17 @@ detail:
             away: null
             winner_fid: null
             loser_fid: null
+          consolation: []
         - label: Round 2
           week: 16
-          consolation: []
           games:
           - label: null
             week: 16
             decided: false
+            live: false
             bye: false
+            winner_fid: null
+            loser_fid: null
             home:
               seed: 1
               fid: jackperkins74
@@ -663,12 +669,13 @@ detail:
               score: null
             away:
               tbd: Lowest seed left
-            winner_fid: null
-            loser_fid: null
           - label: null
             week: 16
             decided: false
+            live: false
             bye: false
+            winner_fid: null
+            loser_fid: null
             home:
               seed: 2
               fid: zachzoske
@@ -677,52 +684,54 @@ detail:
               score: null
             away:
               tbd: Highest seed left
-            winner_fid: null
-            loser_fid: null
           - label: 5th Place
             week: 16
             decided: false
+            live: false
             bye: false
+            winner_fid: null
+            loser_fid: null
             home:
               tbd: Loser of 4 vs 5
             away:
               tbd: Loser of 3 vs 6
-            winner_fid: null
-            loser_fid: null
+          consolation: []
         - label: Round 3
           week: 17
-          consolation: []
           games:
           - label: Shiva
             week: 17
             decided: false
+            live: false
             bye: false
+            winner_fid: null
+            loser_fid: null
             home:
               tbd: Semifinal winner
             away:
               tbd: Semifinal winner
-            winner_fid: null
-            loser_fid: null
           - label: 3rd Place
             week: 17
             decided: false
+            live: false
             bye: false
+            winner_fid: null
+            loser_fid: null
             home:
               tbd: Semifinal loser
             away:
               tbd: Semifinal loser
-            winner_fid: null
-            loser_fid: null
+          consolation: []
       sacko:
         title: Sacko Bracket
         rounds:
         - label: Round 1
           week: 15
-          consolation: []
           games:
           - label: null
             week: 15
             decided: false
+            live: false
             bye: true
             home:
               seed: 11
@@ -736,7 +745,10 @@ detail:
           - label: null
             week: 15
             decided: false
+            live: false
             bye: false
+            winner_fid: null
+            loser_fid: null
             home:
               seed: 7
               fid: purpsworth
@@ -749,12 +761,13 @@ detail:
               name: Cornstar
               logo: https://g.espncdn.com/lm-static/logo-packs/ffl/MickeyAndDonald-Disney/Disney-03.svg
               score: null
-            winner_fid: null
-            loser_fid: null
           - label: null
             week: 15
             decided: false
+            live: false
             bye: false
+            winner_fid: null
+            loser_fid: null
             home:
               seed: 8
               fid: schirmerj
@@ -767,11 +780,10 @@ detail:
               name: Swift kick in the Dak
               logo: https://g.espncdn.com/lm-static/logo-packs/ffl/Talent-ChipWass/talent-russini_2.svg
               score: null
-            winner_fid: null
-            loser_fid: null
           - label: null
             week: 15
             decided: false
+            live: false
             bye: true
             home:
               seed: 12
@@ -782,24 +794,28 @@ detail:
             away: null
             winner_fid: null
             loser_fid: null
+          consolation: []
         - label: Round 2
           week: 16
-          consolation: []
           games:
           - label: 7th Place
             week: 16
             decided: false
+            live: false
             bye: false
+            winner_fid: null
+            loser_fid: null
             home:
               tbd: Winner of 7 vs 10
             away:
               tbd: Winner of 8 vs 9
-            winner_fid: null
-            loser_fid: null
           - label: null
             week: 16
             decided: false
+            live: false
             bye: false
+            winner_fid: null
+            loser_fid: null
             home:
               seed: 12
               fid: lukstein
@@ -808,12 +824,13 @@ detail:
               score: null
             away:
               tbd: Higher-seeded loser
-            winner_fid: null
-            loser_fid: null
           - label: null
             week: 16
             decided: false
+            live: false
             bye: false
+            winner_fid: null
+            loser_fid: null
             home:
               seed: 11
               fid: theoceanpulse
@@ -822,32 +839,33 @@ detail:
               score: null
             away:
               tbd: Lower-seeded loser
-            winner_fid: null
-            loser_fid: null
+          consolation: []
         - label: Round 3
           week: 17
-          consolation: []
           games:
           - label: Sacko
             week: 17
             decided: false
+            live: false
             bye: false
+            winner_fid: null
+            loser_fid: null
             home:
               tbd: Loser of 12's game
             away:
               tbd: Loser of 11's game
-            winner_fid: null
-            loser_fid: null
           - label: 9th Place
             week: 17
             decided: false
+            live: false
             bye: false
+            winner_fid: null
+            loser_fid: null
             home:
               tbd: Winner of 12's game
             away:
               tbd: Winner of 11's game
-            winner_fid: null
-            loser_fid: null
+          consolation: []
       seeds:
         jackperkins74: 1
         zachzoske: 2

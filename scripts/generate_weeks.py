@@ -7,8 +7,11 @@ season), every regular-season week gets a page and a data entry keyed
 "<year>-<week>", carrying the week's state (future / in_progress / complete), its
 scoreboard, and — only for a complete week — the computed highlights. The AI
 recap is hand-written into the page markdown; this generator provides the factual
-layer, refreshed from imported matchups each build. Playoff weeks are handled
-separately (a later pass).
+layer, refreshed from imported matchups each build.
+
+A playoff week joins in once its games are set: the first round when the regular
+season is over, each later round when the one before it is final. Its games come
+from the league's own bracket (lib.playoffs), grouped by bracket with the byes.
 
     .venv/bin/python scripts/generate_weeks.py
 """
@@ -21,7 +24,8 @@ from lib.data import (load_franchises, load_seasons, load_projections,
                       load_week_rosters, power_generated)
 from lib.power import week_power_rankings
 from lib.state import state_at_least
-from lib.weeks import week_summary, current_week, _records_before, _rec_str
+from lib.weeks import (week_summary, current_week, playoff_weeks, _records_before,
+                       _rec_str)
 from weekly_recap import scaffold_page
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -41,7 +45,8 @@ def main():
             continue
         projections = load_projections(year, franchises)   # {week: {fid: proj}}
         cur = current_week(season)
-        for wk in range(1, (season.get("weeks_in_regular_season") or 0) + 1):
+        reg = season.get("weeks_in_regular_season") or 0
+        for wk in [*range(1, reg + 1), *playoff_weeks(season)]:
             summary = week_summary(
                 season, wk, franchises, week_proj=projections.get(wk),
                 week_rosters=load_week_rosters(year, wk, franchises))

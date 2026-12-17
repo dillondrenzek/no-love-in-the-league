@@ -1,6 +1,6 @@
 season: 2026
 week: 15
-captured_at: '2026-12-17T17:26:00+00:00'
+captured_at: '2026-12-17T22:15:12+00:00'
 rosters:
 - manager_id: '{1C08B299-B471-49F1-88B2-99B47149F176}'
   team_id: 1
@@ -135,7 +135,7 @@ rosters:
     starter: true
     proj: 24.02
     actual: null
-    injury: ''
+    injury: QUESTIONABLE
     pro_team: CIN
     bye_week: 6
   - player: Bhayshul Tuten
@@ -479,7 +479,7 @@ rosters:
     starter: false
     proj: 5.8
     actual: null
-    injury: QUESTIONABLE
+    injury: DOUBTFUL
     pro_team: CAR
     bye_week: 5
   - player: Austin Ekeler
@@ -703,7 +703,7 @@ rosters:
     starter: true
     proj: 11.58
     actual: null
-    injury: ''
+    injury: QUESTIONABLE
     pro_team: NE
     bye_week: 11
   - player: Travis Kelce
@@ -859,7 +859,7 @@ rosters:
     starter: false
     proj: 5.81
     actual: null
-    injury: ''
+    injury: QUESTIONABLE
     pro_team: NE
     bye_week: 11
   - player: Keenan Allen
@@ -1395,7 +1395,7 @@ rosters:
     starter: true
     proj: 18.75
     actual: null
-    injury: ''
+    injury: QUESTIONABLE
     pro_team: SEA
     bye_week: 11
   - player: Amon-Ra St. Brown
@@ -1411,7 +1411,7 @@ rosters:
     starter: false
     proj: 8.11
     actual: null
-    injury: ''
+    injury: QUESTIONABLE
     pro_team: CIN
     bye_week: 6
   - player: Pat Bryant
@@ -1511,7 +1511,7 @@ rosters:
     starter: true
     proj: 2.69
     actual: null
-    injury: ''
+    injury: QUESTIONABLE
     pro_team: DET
     bye_week: 6
   - player: Jaylen Wright

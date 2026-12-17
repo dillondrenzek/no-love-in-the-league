@@ -817,11 +817,12 @@ def test_projection_report_pickem_missing_and_playoff():
     assert len(pk) == 1 and pk[0]["pickem"] is True and pk[0]["result"] is None
     # A matchup missing one team's projection is skipped entirely.
     assert _projection_report(s, 1, {}, {"a": 120.0}) == []
-    # Playoff games never get a projection row.
+    # A playoff game gets its line too.
     po = {"season": 2026, "teams": {"a": "A", "b": "B"},
           "matchups": [{"week": 1, "home": "a", "away": "b",
                         "home_score": 100, "away_score": 90, "playoff": True}]}
-    assert _projection_report(po, 1, {}, {"a": 120.0, "b": 110.0}) == []
+    rows = _projection_report(po, 1, {}, {"a": 120.0, "b": 110.0})
+    assert len(rows) == 1 and (rows[0]["fav_team"], rows[0]["spread"]) == ("A", 10.0)
 
 
 def test_projection_report_pending_before_final():
@@ -1163,6 +1164,38 @@ def test_berths_fallback_without_seed_list():
     s = matchup_season(2025)              # no playoff_teams -> fallback counts the
     profiles = compute_profiles([s], {}, {})  # one post-season game's participants
     assert profiles["a"]["berths"] == 1 and profiles["d"]["berths"] == 1
+
+
+def test_berths_follow_the_sixth_seed_points_rule():
+    """From 2024 the 6th seed is the most points for outside the top five, not
+    ESPN's 6th by record. In _odds_season higher tNN always wins, so by record
+    it's t11..t06; give t05 extra points in a game it wins anyway and the points
+    rule seeds t05 6th instead."""
+    from lib.playoff_order import shiva_teams
+    s = _odds_season(14)
+    s["state"] = "playoffs"
+    s["playoff_teams"] = ["t11", "t10", "t09", "t08", "t07", "t06"]   # ESPN's list
+    assert shiva_teams(s)[5] == "t06"
+    m = next(m for m in s["matchups"] if {m["home"], m["away"]} == {"t05", "t00"})
+    m["home_score" if m["home"] == "t05" else "away_score"] += 500
+    assert shiva_teams(s) == ["t11", "t10", "t09", "t08", "t07", "t05"]
+    profs = compute_profiles([s], {})
+    assert profs["t05"]["berths"] == 1 and profs["t06"]["berths"] == 0
+    # Before 2024, ESPN's list stands.
+    s["season"] = 2023
+    assert shiva_teams(s)[5] == "t06"
+
+
+def test_berths_real_seasons():
+    """ESPN listed Luke (2025) and Trevor (2026) in the Shiva bracket; by the
+    league's rules it was Trevor (2025) and Kevin (2026)."""
+    from lib.data import load_seasons
+    from lib.playoff_order import shiva_teams
+    got = {s["season"]: shiva_teams(s) for s in load_seasons(include_in_progress=True)}
+    assert "purpsworth" in got[2025] and "lukstein" not in got[2025]
+    assert "kevbots22" in got[2026] and "purpsworth" not in got[2026]
+    assert set(got[2024]) == {"lukstein", "schirmerj", "henpen28", "theoceanpulse",
+                              "sturmanator15", "jackperkins74"}
 
 
 def test_sacko_counts_last_place():
@@ -2391,6 +2424,100 @@ def test_season_bracket_seeded_once_regular_season_ends():
         (11, None), (7, 10), (8, 9), (12, None)]
     # In the playoffs with no playoff scores yet: still the seeded bracket.
     assert season_bracket(done, {}, "playoffs")["seeded"] is True
+
+
+def _playoff_season(scores, live=()):
+    """_odds_season, regular season done (t11 = 1 seed ... t00 = 12), plus playoff
+    weeks from `scores` {week: {fid: score}}. Teams are paired the way ESPN might,
+    not by our bracket: in fid order, so every pairing on file is wrong."""
+    s = _odds_season(14)
+    s["state"] = "playoffs"
+    for wk, sc in scores.items():
+        fids = sorted(sc)
+        for h, a in zip(fids[::2], fids[1::2]):
+            m = {"week": wk, "home": h, "away": a, "playoff": True,
+                 "home_score": sc[h], "away_score": sc[a]}
+            if h in live or a in live:
+                m["final"] = False
+            s["matchups"].append(m)
+    return s
+
+
+def test_live_bracket_fills_in_by_our_rules():
+    from lib.playoffs import bracket_matchups, live_bracket
+    fids = lambda g: (g["home"].get("fid"), g["away"].get("fid"))
+    r = lambda b, kind, n: b[kind]["rounds"][n - 1]["games"]
+    # Round 1 final. Seeds: t11=1, t10=2, t09=3, t08=4, t07=5, t06=6, t05=7 ... t00=12.
+    wk15 = {f"t{i:02d}": 100.0 for i in range(12)}
+    wk15.update(t06=150.0, t08=140.0, t02=130.0)     # 6 beats 3, 4 beats 5, 10 beats 7
+    b = live_bracket(_playoff_season({15: wk15}), {})
+    assert b["seeded"] is False
+    g45, g36 = r(b, "shiva", 1)[1:3]
+    assert (g45["winner_fid"], g36["winner_fid"]) == ("t08", "t06")
+    assert (g45["home"]["score"], g45["away"]["score"]) == (140.0, 100.0)
+    # Reseed: the 1 seed draws the 6, the 2 seed the 4; the losers play for 5th.
+    assert [fids(g) for g in r(b, "shiva", 2)] == [("t11", "t06"), ("t10", "t08"),
+                                                  ("t07", "t09")]
+    # Sacko: 10 and 8 advance to 7th place; 12 meets the better-seeded loser (7), 11 the 9.
+    assert [fids(g) for g in r(b, "sacko", 2)] == [("t02", "t04"), ("t00", "t05"),
+                                                  ("t01", "t03")]
+    assert r(b, "shiva", 3)[0]["home"] == {"tbd": "Semifinal winner"}
+    # One game still live: scores show, nobody has won it, and nobody is seeded on.
+    b = live_bracket(_playoff_season({15: wk15}, live=("t08",)), {})
+    g45 = r(b, "shiva", 1)[1]
+    assert g45["live"] and not g45["decided"] and g45["home"]["score"] == 140.0
+    assert r(b, "shiva", 2)[0]["away"] == {"tbd": "Lowest seed left"}
+    # The Sacko side of Week 16 is already set, but the week waits for both brackets.
+    from lib.weeks import playoff_weeks
+    partial = _playoff_season({15: wk15}, live=("t08",))
+    assert bracket_matchups(partial, 16) and playoff_weeks(partial) == [15]
+    # No bracket before the regular season is over.
+    assert live_bracket(_odds_season(13), {}) is None
+
+
+def test_live_bracket_matches_settled_seasons():
+    """Walked forward, the finished 2024 and 2025 playoffs come out exactly as
+    playoff_order settles them: the same pairings and winners in every round."""
+    from lib.data import load_seasons
+    from lib.playoffs import live_bracket, playoff_bracket
+
+    def key(b):
+        return {k: [sorted((g["label"] or "", sorted((g["home"]["fid"],
+                                                      (g["away"] or {}).get("fid") or "bye")),
+                            "" if g.get("bye") else g["winner_fid"]) for g in r["games"])
+                    for r in b[k]["rounds"]] for k in ("shiva", "sacko")}
+    for s in load_seasons():
+        if s["season"] in (2024, 2025):
+            assert key(live_bracket(s, {})) == key(playoff_bracket(s, {}))
+
+
+def test_playoff_week_summary_groups_by_bracket():
+    from lib.weeks import current_week, playoff_weeks, week_summary
+    s = _playoff_season({})
+    # ESPN schedules the two Sacko byes against each other; it isn't a real game.
+    s["matchups"] += [{"week": 15, "home": h, "away": a, "playoff": True, "played": False,
+                       "home_proj": 110.0, "away_proj": 99.5}
+                      for h, a in (("t00", "t01"), ("t07", "t08"), ("t06", "t09"),
+                                   ("t02", "t05"), ("t03", "t04"))]
+    assert playoff_weeks(s) == [15] and current_week(s) == 15
+    w = week_summary(s, 15, {})
+    assert w["state"] == "future" and w["playoff"]["round"] == 1
+    shiva, sacko = w["playoff"]["groups"]
+    ids = lambda grp: [(g["home_seed"], g["away_seed"]) for g in grp["games"]]
+    assert ids(shiva) == [(4, 5), (3, 6)] and ids(sacko) == [(7, 10), (8, 9)]
+    assert [(b["fid"], b["seed"]) for b in shiva["byes"]] == [("t11", 1), ("t10", 2)]
+    assert [(b["fid"], b["seed"]) for b in sacko["byes"]] == [("t01", 11), ("t00", 12)]
+    # Projections follow the team, not ESPN's home/away.
+    assert (shiva["games"][0]["home_proj"], shiva["games"][0]["away_proj"]) == (99.5, 110.0)
+    assert week_summary(s, 14, {})["playoff"] is None
+    # Round 1 final: highlights cover the bracket's games, and Week 16 opens.
+    wk15 = {f"t{i:02d}": 100.0 + i for i in range(12)}
+    wk15["t00"] = 5.0                                  # a bye team's score doesn't count
+    s = _playoff_season({15: wk15})
+    w = week_summary(s, 15, {})
+    assert w["state"] == "complete" and len(w["scoreboard"]) == 4
+    assert next(h for h in w["highlights"] if h["key"] == "low")["value"] == "102.00"
+    assert playoff_weeks(s) == [15, 16] and current_week(s) == 16
 
 
 def test_odds_rooting_goal_picks_the_open_question():

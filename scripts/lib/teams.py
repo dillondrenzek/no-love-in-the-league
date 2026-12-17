@@ -12,6 +12,7 @@ from .data import (name_of, short_name_of, season_trades_complete,
 from .standings import get_standings, provisional_standings
 from .state import is_in_progress, state_of, state_at_least
 from .overrides import co_champions, meaningless_keys, matchup_key
+from .playoff_order import shiva_teams
 
 
 def _blank(fid, franchises):
@@ -137,8 +138,10 @@ def compute_profiles(seasons, franchises, overrides=None, trade_seasons=None):
         # A "playoff appearance" means the winners bracket (top seeds), and only
         # counts once the season has actually reached the playoffs — ESPN pre-fills
         # `playoff_teams` well before then, so gate on state, not its presence.
+        # The teams come from the league's own seeding where it applies (ESPN's
+        # list ignores the 6th-seed points rule).
         if state_at_least(season, "playoffs"):
-            seeded = season.get("playoff_teams")
+            seeded = shiva_teams(season)
             for fid in (seeded if seeded is not None else in_playoffs):
                 prof(fid)["berths"] += 1
 

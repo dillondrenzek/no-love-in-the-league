@@ -24,6 +24,7 @@ import yaml
 from lib.data import (load_franchises, load_seasons, short_name_of,
                       load_week_rosters, load_projections, load_nfl_schedule,
                       load_settings)
+from lib.playoffs import bracket_byes, title_for
 from lib.weeks import week_state, _games_in_week
 from lib.context import (standings_snapshot, recent_moves, league_bests,
                          week_roster_context, perceived_strength, team_form,
@@ -158,10 +159,25 @@ def data_block(year, week, games, season, franchises, profiles, ctx):
         return teams.get(fid) or short_name_of(fid, franchises)
 
     lines = [f"## Preview: {year}, Week {week}", "", "Upcoming matchups:"]
+    rnd = week - (season.get("weeks_in_regular_season") or week)
+    if any(m.get("bracket") for m in games):
+        byes = bracket_byes(season, week)
+        lines[1:2] = ["", f"PLAYOFFS, round {rnd} of 3. These are the only games that count: "
+                      "ESPN also pairs up teams with a bye. Shiva bracket: win to advance. "
+                      "Sacko bracket: a loss sinks a team toward the Sacko (last place)."]
+        for kind in ("shiva", "sacko"):
+            if byes[kind]:
+                lines.insert(-1, f"{title_for(kind)} byes: " + ", ".join(
+                    f"{team_name(f)} ({short_name_of(f, franchises)})" for f in byes[kind]))
+        lines.insert(-1, "")
     for m in games:
         h, a = m["home"], m["away"]
         hn, an = short_name_of(h, franchises), short_name_of(a, franchises)
         lines.append(f"- {team_name(h)} ({hn}) vs {team_name(a)} ({an})")
+        if m.get("bracket"):
+            place = f", {m['label']} game" if m.get("label") else ""
+            lines.append(f"    {title_for(m['bracket'])}, round {rnd}{place}: "
+                         f"{hn} is the {m['home_seed']} seed, {an} the {m['away_seed']} seed")
         if m.get("home_proj") is not None and m.get("away_proj") is not None:
             lines.append(f"    ESPN projection: {team_name(h)} {m['home_proj']:.1f} "
                          f"– {team_name(a)} {m['away_proj']:.1f}")
