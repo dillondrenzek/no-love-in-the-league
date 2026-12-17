@@ -1166,6 +1166,38 @@ def test_berths_fallback_without_seed_list():
     assert profiles["a"]["berths"] == 1 and profiles["d"]["berths"] == 1
 
 
+def test_berths_follow_the_sixth_seed_points_rule():
+    """From 2024 the 6th seed is the most points for outside the top five, not
+    ESPN's 6th by record. In _odds_season higher tNN always wins, so by record
+    it's t11..t06; give t05 extra points in a game it wins anyway and the points
+    rule seeds t05 6th instead."""
+    from lib.playoff_order import shiva_teams
+    s = _odds_season(14)
+    s["state"] = "playoffs"
+    s["playoff_teams"] = ["t11", "t10", "t09", "t08", "t07", "t06"]   # ESPN's list
+    assert shiva_teams(s)[5] == "t06"
+    m = next(m for m in s["matchups"] if {m["home"], m["away"]} == {"t05", "t00"})
+    m["home_score" if m["home"] == "t05" else "away_score"] += 500
+    assert shiva_teams(s) == ["t11", "t10", "t09", "t08", "t07", "t05"]
+    profs = compute_profiles([s], {})
+    assert profs["t05"]["berths"] == 1 and profs["t06"]["berths"] == 0
+    # Before 2024, ESPN's list stands.
+    s["season"] = 2023
+    assert shiva_teams(s)[5] == "t06"
+
+
+def test_berths_real_seasons():
+    """ESPN listed Luke (2025) and Trevor (2026) in the Shiva bracket; by the
+    league's rules it was Trevor (2025) and Kevin (2026)."""
+    from lib.data import load_seasons
+    from lib.playoff_order import shiva_teams
+    got = {s["season"]: shiva_teams(s) for s in load_seasons(include_in_progress=True)}
+    assert "purpsworth" in got[2025] and "lukstein" not in got[2025]
+    assert "kevbots22" in got[2026] and "purpsworth" not in got[2026]
+    assert set(got[2024]) == {"lukstein", "schirmerj", "henpen28", "theoceanpulse",
+                              "sturmanator15", "jackperkins74"}
+
+
 def test_sacko_counts_last_place():
     # 4-team season; whoever finishes last (finish == team_count) gets a Sacko.
     profiles = compute_profiles([matchup_season(2025)], {}, {})

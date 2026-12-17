@@ -81,6 +81,24 @@ def _league_seeds(season):
     return seed
 
 
+FIRST_RULE_SEASON = 2024     # first season these rules (6th seed on points) cover
+
+
+def shiva_teams(season):
+    """The teams in the winners (Shiva) bracket. From 2024 on that's the league's
+    seeds 1-6, where the 6th seed goes on points for: ESPN's `playoff_teams` is
+    just the top six by record, so it names the wrong 6th seed whenever those
+    differ (2025: Luke for Trevor). Earlier seasons, ESPN's list is right.
+    None when it can't be told."""
+    pt = season.get("playoff_teams")
+    if pt is not None and len(pt) == 6 and \
+            (season.get("season") or 0) >= FIRST_RULE_SEASON:
+        seed = _league_seeds(season)
+        if seed:
+            return [f for f, s in sorted(seed.items(), key=lambda x: x[1]) if s <= 6]
+    return pt
+
+
 def six_team_playoff(season):
     """Rule-based reconstruction of a 2024+ six-team-playoff season. Returns
     {'seeds', 'order', 'shiva', 'sacko'} or None when it doesn't apply.
