@@ -1,6 +1,6 @@
 season: 2026
 week: 15
-captured_at: '2026-12-18T10:11:08+00:00'
+captured_at: '2026-12-18T17:04:43+00:00'
 rosters:
 - manager_id: '{1C08B299-B471-49F1-88B2-99B47149F176}'
   team_id: 1
@@ -250,14 +250,14 @@ rosters:
     injury: INJURY_RESERVE
     pro_team: SF
     bye_week: 8
-  - player: Emanuel Wilson
+  - player: Josh Williams
     pos: RB
     starter: false
-    proj: 7.18
+    proj: 5.89
     actual: null
     injury: ''
-    pro_team: SEA
-    bye_week: 11
+    pro_team: TB
+    bye_week: 10
 - manager_id: '{D92FE464-BE9C-482A-AFE4-64BE9C882A83}'
   team_id: 3
   team_name: Return of the IDP
@@ -337,7 +337,7 @@ rosters:
   - player: Keaton Mitchell
     pos: RB
     starter: false
-    proj: 3.65
+    proj: 3.62
     actual: 2.4
     injury: ''
     pro_team: LAC
@@ -397,7 +397,7 @@ rosters:
   - player: Saquon Barkley
     pos: RB
     starter: true
-    proj: 7.86
+    proj: 7.92
     actual: null
     injury: ''
     pro_team: PHI
@@ -405,7 +405,7 @@ rosters:
   - player: DeVonta Smith
     pos: WR
     starter: true
-    proj: 11.28
+    proj: 12.02
     actual: null
     injury: ''
     pro_team: PHI
@@ -461,7 +461,7 @@ rosters:
   - player: Makai Lemon
     pos: WR
     starter: false
-    proj: 5.3
+    proj: 5.63
     actual: null
     injury: ''
     pro_team: PHI
@@ -493,7 +493,7 @@ rosters:
   - player: Tank Bigsby
     pos: RB
     starter: false
-    proj: 1.15
+    proj: 1.16
     actual: null
     injury: ''
     pro_team: PHI
@@ -531,7 +531,7 @@ rosters:
     starter: true
     proj: 17.86
     actual: null
-    injury: QUESTIONABLE
+    injury: OUT
     pro_team: JAX
     bye_week: 7
   - player: Puka Nacua
@@ -956,7 +956,7 @@ rosters:
     bye_week: 11
   - player: Rico Dowdle
     pos: RB
-    starter: true
+    starter: false
     proj: 6.82
     actual: null
     injury: ''
@@ -1044,7 +1044,7 @@ rosters:
     bye_week: 7
   - player: Raheim Sanders
     pos: RB
-    starter: false
+    starter: true
     proj: 11.72
     actual: null
     injury: ''
@@ -1083,7 +1083,7 @@ rosters:
     starter: false
     proj: 0.0
     actual: null
-    injury: QUESTIONABLE
+    injury: OUT
     pro_team: TB
     bye_week: 10
   - player: Sam LaPorta
@@ -1129,7 +1129,7 @@ rosters:
   - player: Seahawks D/ST
     pos: D/ST
     starter: true
-    proj: 9.3
+    proj: 9.19
     actual: null
     injury: ''
     pro_team: SEA
@@ -1153,7 +1153,7 @@ rosters:
   - player: Quentin Johnston
     pos: WR
     starter: true
-    proj: 7.32
+    proj: 7.7
     actual: 9.2
     injury: ''
     pro_team: LAC
@@ -1229,7 +1229,7 @@ rosters:
   - player: Ladd McConkey
     pos: WR
     starter: true
-    proj: 10.39
+    proj: 10.24
     actual: 2.8
     injury: ''
     pro_team: LAC

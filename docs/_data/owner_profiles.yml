@@ -3302,7 +3302,7 @@ zachzoske:
     playoff_apps: 6
     trades: 23
     trades_known: true
-    tx_per_year: 113.1
+    tx_per_year: 113.3
     tx_known: false
     seasons: 13
     best_finish:
@@ -3325,7 +3325,7 @@ zachzoske:
     logo: https://www.thedrawplay.com/wp-content/uploads/2021/08/Dolphins-3.png
     finish: 2nd
     record: 10-4
-    tx: 104
+    tx: 106
     in_progress: true
     pf: 1741.6
     pa: 1484.8
@@ -4091,6 +4091,10 @@ zachzoske:
       week: 14
       waiver: true
     - player: De'Zhaun Stribling
+      via: add
+      week: 15
+      waiver: false
+    - player: Josh Williams
       via: add
       week: 15
       waiver: false
@@ -6288,7 +6292,7 @@ zachzoske:
       cost: R7
       basis: Drafted R9
       ineligible: false
-    - player: Emanuel Wilson
+    - player: Josh Williams
       pos: RB
       cost: R13
       basis: Undrafted
