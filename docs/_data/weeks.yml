@@ -256,7 +256,7 @@
     result: miss
     winner_id: zachzoske
   projected_at: Sep 9, 2026 · 12:14 AM PDT
-  updated_at: Dec 17, 3:15 PM PST
+  updated_at: Dec 17, 7:09 PM PST
   current: false
   power:
   - rank: 1
@@ -656,7 +656,7 @@
     result: hit
     winner_id: schirmerj
   projected_at: Sep 17, 2026 · 1:57 PM PDT
-  updated_at: Dec 17, 3:15 PM PST
+  updated_at: Dec 17, 7:09 PM PST
   current: false
   power:
   - rank: 1
@@ -1049,7 +1049,7 @@
     result: hit
     winner_id: zachzoske
   projected_at: Sep 24, 2026 · 9:10 AM PDT
-  updated_at: Dec 17, 3:15 PM PST
+  updated_at: Dec 17, 7:09 PM PST
   current: false
   power:
   - rank: 1
@@ -1449,7 +1449,7 @@
     result: hit
     winner_id: zachzoske
   projected_at: Oct 1, 2026 · 3:13 PM PDT
-  updated_at: Dec 17, 3:15 PM PST
+  updated_at: Dec 17, 7:09 PM PST
   current: false
   power:
   - rank: 1
@@ -1830,7 +1830,7 @@
     result: miss
     winner_id: theoceanpulse
   projected_at: Oct 8, 2026 · 11:06 AM PDT
-  updated_at: Dec 17, 3:15 PM PST
+  updated_at: Dec 17, 7:09 PM PST
   current: false
   power:
   - rank: 1
@@ -2211,7 +2211,7 @@
     result: miss
     winner_id: zachzoske
   projected_at: Oct 15, 2026 · 3:56 PM PDT
-  updated_at: Dec 17, 3:15 PM PST
+  updated_at: Dec 17, 7:09 PM PST
   current: false
   power:
   - rank: 1
@@ -2592,7 +2592,7 @@
     result: hit
     winner_id: zachzoske
   projected_at: Oct 22, 2026 · 11:48 AM PDT
-  updated_at: Dec 17, 3:15 PM PST
+  updated_at: Dec 17, 7:09 PM PST
   current: false
   power:
   - rank: 1
@@ -2973,7 +2973,7 @@
     result: hit
     winner_id: zachzoske
   projected_at: Oct 29, 2026 · 12:13 PM PDT
-  updated_at: Dec 17, 3:15 PM PST
+  updated_at: Dec 17, 7:09 PM PST
   current: false
   power:
   - rank: 1
@@ -3354,7 +3354,7 @@
     result: hit
     winner_id: zachzoske
   projected_at: Nov 5, 2026 · 1:24 PM PST
-  updated_at: Dec 17, 3:15 PM PST
+  updated_at: Dec 17, 7:09 PM PST
   current: false
   power:
   - rank: 1
@@ -3735,7 +3735,7 @@
     result: hit
     winner_id: zachzoske
   projected_at: Nov 12, 2026 · 1:08 PM PST
-  updated_at: Dec 17, 3:15 PM PST
+  updated_at: Dec 17, 7:09 PM PST
   current: false
   power:
   - rank: 1
@@ -4116,7 +4116,7 @@
     result: hit
     winner_id: zachzoske
   projected_at: Nov 19, 2026 · 2:01 PM PST
-  updated_at: Dec 17, 3:15 PM PST
+  updated_at: Dec 17, 7:09 PM PST
   current: false
   power:
   - rank: 1
@@ -4497,7 +4497,7 @@
     result: miss
     winner_id: kevbots22
   projected_at: Nov 26, 2026 · 6:41 PM PST
-  updated_at: Dec 17, 3:15 PM PST
+  updated_at: Dec 17, 7:09 PM PST
   current: false
   power:
   - rank: 1
@@ -4878,7 +4878,7 @@
     result: hit
     winner_id: whowonthelastsuperbowl
   projected_at: Dec 3, 2026 · 12:12 PM PST
-  updated_at: Dec 17, 3:15 PM PST
+  updated_at: Dec 17, 7:09 PM PST
   current: false
   power:
   - rank: 1
@@ -5259,7 +5259,7 @@
     result: miss
     winner_id: zachzoske
   projected_at: Dec 10, 2026 · 3:16 PM PST
-  updated_at: Dec 17, 3:15 PM PST
+  updated_at: Dec 17, 7:09 PM PST
   current: false
   power:
   - rank: 1
@@ -5386,7 +5386,7 @@
       blowout, and Kevin's 6th-seed lead is his next target.
 2026-15:
   week: 15
-  state: future
+  state: in_progress
   scoreboard:
   - &id001
     home_id: gganoom
@@ -5399,16 +5399,21 @@
     away_logo: http://orig09.deviantart.net/9f0a/f/2009/034/b/b/michael_vick__pokemon_trainer_by_o12t14a86.jpg
     home_record: 9-5
     away_record: 8-6
-    scored: false
-    home_yet: 10
-    away_yet: 10
+    scored: true
+    home_yet: 9
+    away_yet: 9
     final: false
-    live: false
+    live: true
     playoff: true
     bracket: shiva
     label: null
     home_seed: 4
     away_seed: 5
+    home_score: 24.8
+    away_score: 3.7
+    winner_id: null
+    tie: false
+    margin: 21.1
     home_proj: 132.9
     away_proj: 108.6
   - &id002
@@ -5422,16 +5427,21 @@
     away_logo: http://news.images.itv.com/image/file/662476/stream_img.jpg
     home_record: 9-5
     away_record: 7-6-1
-    scored: false
-    home_yet: 10
+    scored: true
+    home_yet: 9
     away_yet: 10
     final: false
-    live: false
+    live: true
     playoff: true
     bracket: shiva
     label: null
     home_seed: 3
     away_seed: 6
+    home_score: 13.1
+    away_score: 0.0
+    winner_id: null
+    tie: false
+    margin: 13.1
     home_proj: 147.2
     away_proj: 130.1
   - &id003
@@ -5445,16 +5455,21 @@
     away_logo: https://g.espncdn.com/lm-static/logo-packs/ffl/MickeyAndDonald-Disney/Disney-03.svg
     home_record: 8-6
     away_record: 5-9
-    scored: false
-    home_yet: 10
-    away_yet: 10
+    scored: true
+    home_yet: 9
+    away_yet: 9
     final: false
-    live: false
+    live: true
     playoff: true
     bracket: sacko
     label: null
     home_seed: 7
     away_seed: 10
+    home_score: 4.7
+    away_score: 1.0
+    winner_id: null
+    tie: false
+    margin: 3.7
     home_proj: 119.6
     away_proj: 96.6
   - &id004
@@ -5468,18 +5483,23 @@
     away_logo: https://g.espncdn.com/lm-static/logo-packs/ffl/Talent-ChipWass/talent-russini_2.svg
     home_record: 6-8
     away_record: 5-9
-    scored: false
-    home_yet: 10
+    scored: true
+    home_yet: 9
     away_yet: 10
     final: false
-    live: false
+    live: true
     playoff: true
     bracket: sacko
     label: null
     home_seed: 8
     away_seed: 9
+    home_score: 21.2
+    away_score: 0.0
+    winner_id: null
+    tie: false
+    margin: 21.2
     home_proj: 108.6
-    away_proj: 97.9
+    away_proj: 100.8
   playoff:
     round: 1
     groups:
@@ -5574,7 +5594,7 @@
     decided: false
     result: null
   projected_at: Dec 17, 2026 · 2:16 PM PST
-  updated_at: Dec 17, 3:15 PM PST
+  updated_at: Dec 17, 7:09 PM PST
   current: true
   power:
   - rank: 1

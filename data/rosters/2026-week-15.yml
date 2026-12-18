@@ -1,6 +1,6 @@
 season: 2026
 week: 15
-captured_at: '2026-12-17T23:15:48+00:00'
+captured_at: '2026-12-18T03:09:47+00:00'
 rosters:
 - manager_id: '{1C08B299-B471-49F1-88B2-99B47149F176}'
   team_id: 1
@@ -34,7 +34,7 @@ rosters:
     pos: WR
     starter: true
     proj: 12.26
-    actual: null
+    actual: 13.1
     injury: QUESTIONABLE
     pro_team: SF
     bye_week: 8
@@ -246,7 +246,7 @@ rosters:
     pos: WR
     starter: false
     proj: 0.0
-    actual: null
+    actual: 0.0
     injury: INJURY_RESERVE
     pro_team: SF
     bye_week: 8
@@ -266,7 +266,7 @@ rosters:
     pos: RB
     starter: true
     proj: 19.33
-    actual: null
+    actual: 21.2
     injury: ''
     pro_team: SF
     bye_week: 8
@@ -338,7 +338,7 @@ rosters:
     pos: RB
     starter: false
     proj: 3.65
-    actual: null
+    actual: 0.5
     injury: ''
     pro_team: LAC
     bye_week: 7
@@ -470,7 +470,7 @@ rosters:
     pos: D/ST
     starter: true
     proj: 8.85
-    actual: null
+    actual: 12.0
     injury: ''
     pro_team: SF
     bye_week: 8
@@ -562,7 +562,7 @@ rosters:
     pos: RB
     starter: false
     proj: 10.86
-    actual: null
+    actual: 2.1
     injury: ''
     pro_team: LAC
     bye_week: 7
@@ -570,7 +570,7 @@ rosters:
     pos: TE
     starter: true
     proj: 11.87
-    actual: null
+    actual: 9.4
     injury: ''
     pro_team: SF
     bye_week: 8
@@ -866,7 +866,7 @@ rosters:
     pos: WR
     starter: true
     proj: 6.16
-    actual: null
+    actual: 1.0
     injury: ''
     pro_team: SF
     bye_week: 8
@@ -982,7 +982,7 @@ rosters:
     pos: WR
     starter: true
     proj: 12.28
-    actual: null
+    actual: 4.7
     injury: QUESTIONABLE
     pro_team: SF
     bye_week: 8
@@ -1154,7 +1154,7 @@ rosters:
     pos: WR
     starter: true
     proj: 7.32
-    actual: null
+    actual: 3.7
     injury: ''
     pro_team: LAC
     bye_week: 7
@@ -1230,7 +1230,7 @@ rosters:
     pos: WR
     starter: true
     proj: 10.39
-    actual: null
+    actual: 0.5
     injury: ''
     pro_team: LAC
     bye_week: 7
@@ -1262,7 +1262,7 @@ rosters:
     pos: K
     starter: true
     proj: 8.38
-    actual: null
+    actual: 0.0
     injury: ''
     pro_team: LAC
     bye_week: 7
@@ -1330,7 +1330,7 @@ rosters:
     pos: QB
     starter: true
     proj: 25.35
-    actual: null
+    actual: 24.8
     injury: ''
     pro_team: SF
     bye_week: 8
@@ -1470,7 +1470,7 @@ rosters:
     pos: RB
     starter: false
     proj: 5.64
-    actual: null
+    actual: 7.3
     injury: ''
     pro_team: SF
     bye_week: 8
@@ -1508,7 +1508,7 @@ rosters:
     bye_week: 9
   - player: Isiah Pacheco
     pos: RB
-    starter: true
+    starter: false
     proj: 4.97
     actual: null
     injury: QUESTIONABLE
@@ -1532,7 +1532,7 @@ rosters:
     bye_week: 7
   - player: Ted Hurst III
     pos: WR
-    starter: false
+    starter: true
     proj: 7.91
     actual: null
     injury: ''
