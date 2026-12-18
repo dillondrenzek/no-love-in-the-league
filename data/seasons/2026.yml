@@ -4,7 +4,7 @@
 
 season: 2026
 source: the-league-espn-api
-updated_at: 2026-12-18T03:09:52+00:00
+updated_at: 2026-12-18T05:26:03+00:00
 weeks_in_regular_season: 14
 
 # Lifecycle state (see design/season-state.md) — the site renders off this,
@@ -174,11 +174,11 @@ matchups:
   - { week: 14, home: sturmanator15, away: alexandra, home_score: 150.4, away_score: 106.2, playoff: false }
   - { week: 14, home: whowonthelastsuperbowl, away: gganoom, home_score: 83.7, away_score: 125.3, playoff: false }
   - { week: 14, home: zachzoske, away: jackperkins74, home_score: 111.3, away_score: 92.2, playoff: false }
-  - { week: 15, home: alexandra, away: purpsworth, home_score: 1.0, away_score: 4.7, playoff: true, final: false, home_proj: 96.64, away_proj: 119.64 }
-  - { week: 15, home: lukstein, away: theoceanpulse, home_score: 12.0, away_score: 0.5, playoff: true, final: false, home_proj: 103.9, away_proj: 116.62 }
-  - { week: 15, home: schirmerj, away: shawne2520997, home_score: 21.2, away_score: 0.0, playoff: true, final: false, home_proj: 108.56, away_proj: 100.81 }
+  - { week: 15, home: alexandra, away: purpsworth, home_score: 2.3, away_score: 7.5, playoff: true, final: false, home_proj: 96.64, away_proj: 119.64 }
+  - { week: 15, home: lukstein, away: theoceanpulse, home_score: 8.0, away_score: 2.8, playoff: true, final: false, home_proj: 103.9, away_proj: 116.62 }
+  - { week: 15, home: schirmerj, away: shawne2520997, home_score: 24.7, away_score: 0.0, playoff: true, final: false, home_proj: 108.56, away_proj: 100.81 }
   - { week: 15, home: sturmanator15, away: kevbots22, home_score: 13.1, away_score: 0.0, playoff: true, final: false, home_proj: 147.2, away_proj: 130.14 }
-  - { week: 15, home: whowonthelastsuperbowl, away: gganoom, home_score: 3.7, away_score: 24.8, playoff: true, final: false, home_proj: 108.62, away_proj: 132.95 }
+  - { week: 15, home: whowonthelastsuperbowl, away: gganoom, home_score: 9.2, away_score: 25.5, playoff: true, final: false, home_proj: 108.62, away_proj: 132.95 }
 
 # Completed trades this season (franchise-keyed). ESPN reveals a trade's
 # contents only to its participants, so trades no merged account was in
