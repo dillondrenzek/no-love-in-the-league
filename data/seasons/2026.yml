@@ -4,7 +4,7 @@
 
 season: 2026
 source: the-league-espn-api
-updated_at: 2026-12-19T03:03:08+00:00
+updated_at: 2026-12-19T09:44:34+00:00
 weeks_in_regular_season: 14
 
 # Lifecycle state (see design/season-state.md) — the site renders off this,
@@ -175,7 +175,7 @@ matchups:
   - { week: 14, home: whowonthelastsuperbowl, away: gganoom, home_score: 83.7, away_score: 125.3, playoff: false }
   - { week: 14, home: zachzoske, away: jackperkins74, home_score: 111.3, away_score: 92.2, playoff: false }
   - { week: 15, home: alexandra, away: purpsworth, home_score: 2.3, away_score: 7.5, playoff: true, final: false, home_proj: 96.55, away_proj: 124.54 }
-  - { week: 15, home: lukstein, away: theoceanpulse, home_score: 8.0, away_score: 2.8, playoff: true, final: false, home_proj: 104.75, away_proj: 116.51 }
+  - { week: 15, home: lukstein, away: theoceanpulse, home_score: 8.0, away_score: 2.8, playoff: true, final: false, home_proj: 104.75, away_proj: 115.65 }
   - { week: 15, home: schirmerj, away: shawne2520997, home_score: 24.7, away_score: 0.0, playoff: true, final: false, home_proj: 108.56, away_proj: 115.68 }
   - { week: 15, home: sturmanator15, away: kevbots22, home_score: 13.1, away_score: 0.0, playoff: true, final: false, home_proj: 147.2, away_proj: 130.14 }
   - { week: 15, home: whowonthelastsuperbowl, away: gganoom, home_score: 9.2, away_score: 25.5, playoff: true, final: false, home_proj: 108.93, away_proj: 132.96 }
@@ -449,7 +449,7 @@ transactions:
   schirmerj: { adds: 25, drops: 24, moves: 49 }
   shawne2520997: { adds: 42, drops: 33, moves: 75 }
   sturmanator15: { adds: 46, drops: 42, moves: 88 }
-  theoceanpulse: { adds: 47, drops: 38, moves: 85 }
+  theoceanpulse: { adds: 49, drops: 40, moves: 89 }
   whowonthelastsuperbowl: { adds: 32, drops: 16, moves: 48 }
   zachzoske: { adds: 62, drops: 44, moves: 106 }
 
@@ -2281,6 +2281,14 @@ rosters:
   - player: Joe Milton III
     via: add
     week: 14
+    waiver: false
+  - player: Pat Freiermuth
+    via: add
+    week: 15
+    waiver: false
+  - player: Tommy Tremble
+    via: add
+    week: 15
     waiver: false
   kevbots22:
   - player: Chase Brown
