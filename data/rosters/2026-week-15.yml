@@ -1,6 +1,6 @@
 season: 2026
 week: 15
-captured_at: '2026-12-19T22:39:10+00:00'
+captured_at: '2026-12-20T02:48:23+00:00'
 rosters:
 - manager_id: '{1C08B299-B471-49F1-88B2-99B47149F176}'
   team_id: 1
@@ -10,7 +10,7 @@ rosters:
     pos: WR
     starter: true
     proj: 17.98
-    actual: 1.6
+    actual: 15.0
     injury: ''
     pro_team: SEA
     bye_week: 11
@@ -25,7 +25,7 @@ rosters:
   - player: Zay Flowers
     pos: WR
     starter: true
-    proj: 11.08
+    proj: 11.07
     actual: null
     injury: QUESTIONABLE
     pro_team: BAL
@@ -57,7 +57,7 @@ rosters:
   - player: Trey McBride
     pos: TE
     starter: true
-    proj: 12.08
+    proj: 12.05
     actual: null
     injury: ''
     pro_team: ARI
@@ -66,7 +66,7 @@ rosters:
     pos: RB
     starter: false
     proj: 9.06
-    actual: null
+    actual: 12.0
     injury: ''
     pro_team: CHI
     bye_week: 10
@@ -81,7 +81,7 @@ rosters:
   - player: Chris Boswell
     pos: K
     starter: true
-    proj: 9.74
+    proj: 0.0
     actual: null
     injury: QUESTIONABLE
     pro_team: PIT
@@ -90,7 +90,7 @@ rosters:
     pos: QB
     starter: true
     proj: 18.18
-    actual: null
+    actual: 18.5
     injury: ''
     pro_team: CHI
     bye_week: 10
@@ -174,14 +174,14 @@ rosters:
     pos: WR
     starter: true
     proj: 10.12
-    actual: null
+    actual: 3.8
     injury: ''
     pro_team: CHI
     bye_week: 10
   - player: Cam Little
     pos: K
     starter: true
-    proj: 9.54
+    proj: 9.55
     actual: null
     injury: ''
     pro_team: JAX
@@ -237,7 +237,7 @@ rosters:
   - player: Harrison Wallace III
     pos: WR
     starter: false
-    proj: 7.44
+    proj: 7.41
     actual: null
     injury: ''
     pro_team: ARI
@@ -253,7 +253,7 @@ rosters:
   - player: Josh Williams
     pos: RB
     starter: false
-    proj: 5.88
+    proj: 8.6
     actual: null
     injury: ''
     pro_team: TB
@@ -274,7 +274,7 @@ rosters:
     pos: QB
     starter: true
     proj: 22.88
-    actual: null
+    actual: 10.3
     injury: ''
     pro_team: BUF
     bye_week: 7
@@ -297,14 +297,14 @@ rosters:
   - player: Carnell Tate
     pos: WR
     starter: true
-    proj: 13.96
+    proj: 13.97
     actual: null
     injury: ''
     pro_team: TEN
     bye_week: 9
   - player: Tucker Kraft
     pos: TE
-    starter: true
+    starter: false
     proj: 0.0
     actual: null
     injury: INJURY_RESERVE
@@ -374,22 +374,22 @@ rosters:
     injury: OUT
     pro_team: DET
     bye_week: 6
-  - player: Jaguars D/ST
-    pos: D/ST
-    starter: false
-    proj: 6.37
-    actual: null
-    injury: ''
-    pro_team: JAX
-    bye_week: 7
   - player: Jason Myers
     pos: K
     starter: true
     proj: 8.51
-    actual: 4.0
+    actual: 15.0
     injury: ''
     pro_team: SEA
     bye_week: 11
+  - player: Dalton Kincaid
+    pos: TE
+    starter: true
+    proj: 6.28
+    actual: 1.1
+    injury: ''
+    pro_team: BUF
+    bye_week: 7
 - manager_id: '{5100ADE9-CC6D-4D39-80AD-E9CC6D0D39A4}'
   team_id: 4
   team_name: 2x Runner Up
@@ -398,15 +398,15 @@ rosters:
     pos: RB
     starter: true
     proj: 7.92
-    actual: 4.0
-    injury: ''
+    actual: 6.6
+    injury: QUESTIONABLE
     pro_team: PHI
     bye_week: 10
   - player: DeVonta Smith
     pos: WR
     starter: true
     proj: 12.02
-    actual: 1.5
+    actual: 17.9
     injury: ''
     pro_team: PHI
     bye_week: 10
@@ -414,7 +414,7 @@ rosters:
     pos: WR
     starter: true
     proj: 11.01
-    actual: null
+    actual: 19.4
     injury: ''
     pro_team: BUF
     bye_week: 7
@@ -462,7 +462,7 @@ rosters:
     pos: WR
     starter: false
     proj: 5.63
-    actual: 3.9
+    actual: 8.4
     injury: ''
     pro_team: PHI
     bye_week: 10
@@ -494,7 +494,7 @@ rosters:
     pos: RB
     starter: false
     proj: 1.16
-    actual: 0.0
+    actual: 1.8
     injury: ''
     pro_team: PHI
     bye_week: 10
@@ -610,14 +610,14 @@ rosters:
     pos: RB
     starter: true
     proj: 17.12
-    actual: null
+    actual: 2.7
     injury: ''
     pro_team: BUF
     bye_week: 7
   - player: Parker Washington
     pos: WR
     starter: true
-    proj: 11.37
+    proj: 11.48
     actual: null
     injury: QUESTIONABLE
     pro_team: JAX
@@ -625,7 +625,7 @@ rosters:
   - player: Jeremiyah Love
     pos: RB
     starter: true
-    proj: 10.02
+    proj: 0.0
     actual: null
     injury: INJURY_RESERVE
     pro_team: ARI
@@ -641,7 +641,7 @@ rosters:
   - player: Sean Tucker
     pos: RB
     starter: true
-    proj: 14.18
+    proj: 15.31
     actual: null
     injury: ''
     pro_team: TB
@@ -758,7 +758,7 @@ rosters:
     pos: WR
     starter: false
     proj: 9.44
-    actual: null
+    actual: 1.0
     injury: ''
     pro_team: BUF
     bye_week: 7
@@ -766,7 +766,7 @@ rosters:
     pos: K
     starter: true
     proj: 9.24
-    actual: null
+    actual: 1.0
     injury: ''
     pro_team: BUF
     bye_week: 7
@@ -842,7 +842,7 @@ rosters:
     pos: WR
     starter: true
     proj: 6.46
-    actual: 1.0
+    actual: 2.8
     injury: QUESTIONABLE
     pro_team: SEA
     bye_week: 11
@@ -873,7 +873,7 @@ rosters:
   - player: Tyler Allgeier
     pos: RB
     starter: false
-    proj: 9.23
+    proj: 10.67
     actual: null
     injury: ''
     pro_team: ARI
@@ -941,8 +941,8 @@ rosters:
   - player: Rome Odunze
     pos: WR
     starter: true
-    proj: 10.8
-    actual: null
+    proj: 10.81
+    actual: 8.4
     injury: ''
     pro_team: CHI
     bye_week: 10
@@ -997,7 +997,7 @@ rosters:
   - player: Steelers D/ST
     pos: D/ST
     starter: true
-    proj: 7.43
+    proj: 7.42
     actual: null
     injury: ''
     pro_team: PIT
@@ -1057,7 +1057,7 @@ rosters:
   - player: Derrick Henry
     pos: RB
     starter: true
-    proj: 12.25
+    proj: 12.26
     actual: null
     injury: ''
     pro_team: BAL
@@ -1130,7 +1130,7 @@ rosters:
     pos: D/ST
     starter: true
     proj: 9.19
-    actual: 7.0
+    actual: 6.0
     injury: ''
     pro_team: SEA
     bye_week: 11
@@ -1174,7 +1174,7 @@ rosters:
     pos: TE
     starter: false
     proj: 0.0
-    actual: null
+    actual: 0.0
     injury: OUT
     pro_team: CHI
     bye_week: 10
@@ -1205,7 +1205,7 @@ rosters:
   - player: DK Metcalf
     pos: WR
     starter: true
-    proj: 9.81
+    proj: 9.82
     actual: null
     injury: ''
     pro_team: PIT
@@ -1321,7 +1321,7 @@ rosters:
   - player: Jaylen Warren
     pos: RB
     starter: true
-    proj: 14.28
+    proj: 14.27
     actual: null
     injury: ''
     pro_team: PIT
@@ -1369,15 +1369,15 @@ rosters:
   - player: Bills D/ST
     pos: D/ST
     starter: false
-    proj: 5.01
-    actual: null
+    proj: 5.0
+    actual: 3.0
     injury: ''
     pro_team: BUF
     bye_week: 7
   - player: Justice Hill
     pos: RB
     starter: false
-    proj: 8.24
+    proj: 7.22
     actual: null
     injury: ''
     pro_team: BAL
@@ -1394,7 +1394,7 @@ rosters:
     pos: RB
     starter: true
     proj: 18.75
-    actual: 0.7
+    actual: 7.2
     injury: QUESTIONABLE
     pro_team: SEA
     bye_week: 11
@@ -1430,7 +1430,7 @@ rosters:
     pos: RB
     starter: true
     proj: 12.84
-    actual: null
+    actual: 6.7
     injury: QUESTIONABLE
     pro_team: CHI
     bye_week: 10
@@ -1501,7 +1501,7 @@ rosters:
   - player: Cam Ward
     pos: QB
     starter: true
-    proj: 19.43
+    proj: 19.42
     actual: null
     injury: ''
     pro_team: TEN

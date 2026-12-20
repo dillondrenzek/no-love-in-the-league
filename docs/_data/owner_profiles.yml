@@ -14707,7 +14707,7 @@ schirmerj:
     playoff_apps: 9
     trades: 2
     trades_known: true
-    tx_per_year: 56.1
+    tx_per_year: 56.3
     tx_known: false
     seasons: 13
     best_finish:
@@ -14730,7 +14730,7 @@ schirmerj:
     logo: http://a.espncdn.com/photo/2012/0907/simmons_iliustration_g_mp_640.jpg
     finish: 8th
     record: 6-8
-    tx: 49
+    tx: 51
     in_progress: true
     pf: 1603.4
     pa: 1704.3
@@ -15140,6 +15140,10 @@ schirmerj:
       via: add
       week: 14
       waiver: true
+    - player: Dalton Kincaid
+      via: add
+      week: 15
+      waiver: false
   - year: 2025
     players:
     - player: Bijan Robinson
@@ -16556,15 +16560,15 @@ schirmerj:
       cost: R4
       basis: Drafted R6
       ineligible: false
+    - player: Dalton Kincaid
+      pos: TE
+      cost: R10
+      basis: Drafted R12
+      ineligible: false
     - player: Jason Myers
       pos: K
       cost: R8
       basis: Drafted R10
-      ineligible: false
-    - player: Jaguars D/ST
-      pos: D/ST
-      cost: R11
-      basis: Drafted R13
       ineligible: false
     - player: Packers D/ST
       pos: D/ST
