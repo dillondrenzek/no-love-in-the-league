@@ -6,7 +6,7 @@
 # years here going forward; then run `python scripts/build.py`.
 #
 # The playoff-field, league-size, manager-change, and roster notes below were
-# derived from the ESPN data (see scripts/inspect_settings.py for rosters).
+# derived from the ESPN data (see scripts/inspect_scoring.py for rosters).
 
 2026:
   - "Lexi joined the league; Henry departed (RIP King of the league)."

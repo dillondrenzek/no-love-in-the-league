@@ -28,18 +28,15 @@ import json
 import sys
 from pathlib import Path
 
-import yaml
-
-from lib.data import (load_franchises, load_seasons, short_name_of,
-                      load_power_blurbs, load_power_order, load_projections,
+from lib.data import (short_name_of, load_power_blurbs, load_power_order,
                       load_week_rosters)
+from lib.facts import load_season, write_facts
 from lib.context import week_roster_context, bye_note
 from lib.power import week_power_rankings, prep_window_problem, _metrics_before
 from lib.weeks import _games_in_week
 
 ROOT = Path(__file__).resolve().parent.parent
 AGENT_SPEC = ROOT / "agents" / "weekly-power.md"
-PROMPT_DIR = ROOT / "recaps"
 POWER_DIR = ROOT / "data" / "power"
 
 
@@ -132,11 +129,7 @@ def main():
                     help="generate even outside the pre-kickoff window")
     args = ap.parse_args()
 
-    franchises = load_franchises()
-    seasons = {s["season"]: s for s in load_seasons(include_in_progress=True)}
-    season = seasons.get(args.year)
-    if not season:
-        sys.exit(f"No season data for {args.year}.")
+    season, franchises = load_season(args.year)
 
     problem = prep_window_problem(season, args.week)
     if problem and not args.force:
@@ -157,12 +150,11 @@ def main():
     inj_ctx = week_roster_context(wr, want_actual=True, week=args.week) if wr else {}
     injuries = {fid: e.get("injured") or [] for fid, e in inj_ctx.items()}
 
-    PROMPT_DIR.mkdir(parents=True, exist_ok=True)
-    facts = PROMPT_DIR / f"{args.year}-week-{args.week:02d}.power.data.md"
-    facts.write_text(_facts(season, args.week, franchises, rows, injuries, inj_ctx))
+    facts = write_facts(f"{args.year}-week-{args.week:02d}.power",
+                        _facts(season, args.week, franchises, rows, injuries, inj_ctx))
     blurbs = _scaffold_blurbs(args.year, args.week, rows)
 
-    print(f"Wrote {facts.relative_to(ROOT)}")
+    print(f"Wrote {facts}")
     print(f"Scaffolded {blurbs.relative_to(ROOT)}")
     print(f"Next: have your agent ({AGENT_SPEC.relative_to(ROOT)}) write the "
           "blurbs, paste them into the data/power file, and rebuild.")

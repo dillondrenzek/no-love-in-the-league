@@ -1,15 +1,10 @@
 """Per-week matchup summaries for the weekly pages at /seasons/<year>/week-<n>/.
 
-A week has a state derived from its games:
-  - future       — no game has a score yet (or the fixtures aren't known); the
-                   scoreboard lists the matchups without scores.
-  - in_progress  — some games have live scores but not every game is final; the
-                   scoreboard shows live scores. No highlights yet.
-  - complete     — every game is final; the scoreboard shows finals + a winner,
-                   and the computed highlights (top/low/blowout/closest) appear.
-
-Highlights are a Complete-week artifact; the AI recap (written by a human on the
-page) is too. Season stats only fold in a complete week — see lib.data.
+What a week shows follows its state (lib.state.week_state):
+  - future       — the matchups, without scores.
+  - in_progress  — live scores. No highlights yet.
+  - complete     — final scores with winners, the computed highlights
+                   (top/low/blowout/closest), and the recap on the page.
 """
 
 import datetime
@@ -20,10 +15,9 @@ try:
 except Exception:                                # pragma: no cover - missing tzdata
     _PACIFIC = None
 
-from .data import short_name_of, game_final, game_has_score, complete_weeks
+from .data import short_name_of
 from .playoffs import bracket_byes, bracket_matchups, title_for
-
-PLAYOFF_ROUNDS = 3
+from .state import game_final, game_has_score, week_state
 
 
 def _games_in_week(season, week):
@@ -35,41 +29,6 @@ def _games_in_week(season, week):
         if bracket:
             return bracket
     return [m for m in (season.get("matchups") or []) if m.get("week") == week]
-
-
-def week_state(season, week):
-    """'future' | 'in_progress' | 'complete' for one week."""
-    games = _games_in_week(season, week)
-    if games and all(game_final(g) for g in games):
-        return "complete"
-    if any(game_has_score(g) for g in games):
-        return "in_progress"
-    return "future"
-
-
-def current_week(season):
-    """The week the league is on: the first week that isn't complete (live, or next
-    up once the prior week is final), playoff weeks included once their games are
-    set. None when there's nothing left to play. Drives the bold week in the week
-    navigation."""
-    reg = season.get("weeks_in_regular_season") or 0
-    for w in [*range(1, reg + 1), *playoff_weeks(season)]:
-        if week_state(season, w) != "complete":
-            return w
-    return None
-
-
-def playoff_weeks(season):
-    """The playoff weeks whose games are set, in order: the first round once the
-    regular season is over, each later round once the one before it is final."""
-    reg = season.get("weeks_in_regular_season") or 0
-    out = []
-    for w in range(reg + 1, reg + 1 + PLAYOFF_ROUNDS) if reg else ():
-        # One bracket can finish a round before the other; the next week waits for both.
-        if not bracket_matchups(season, w) or (out and week_state(season, w - 1) != "complete"):
-            break
-        out.append(w)
-    return out
 
 
 def _records_before(season, week):
@@ -361,8 +320,3 @@ def week_summary(season, week, franchises, week_proj=None, week_rosters=None):
             "projected_at": _fmt_captured((week_proj or {}).get("captured_at")) if rows else None,
             # Last ESPN pull, shown beside the Live badge (template gates on live).
             "updated_at": _fmt_updated(season.get("updated_at"))}
-
-
-def played_weeks(season):
-    """Sorted week numbers that are complete (every game final)."""
-    return sorted(w for w in complete_weeks(season) if w)

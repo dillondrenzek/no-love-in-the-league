@@ -4,7 +4,7 @@ Current settings, pulled from ESPN league data by scripts/generate_rules.py
 rules the league has *changed* over the years (site.data.rules.current.scoring
 rows flagged changed) and links out to ESPN — the source of truth — for the full
 scoring. The roster table shows every lineup slot. Renders nothing until settings
-have been imported (scripts/import_settings.py).
+have been imported (scripts/update.sh rules).
 {%- endcomment -%}
 {%- assign c = site.data.rules.current -%}
 {%- assign espn = "https://fantasy.espn.com/football/league/settings?leagueId=236302&seasonId=2026&view=summary" -%}

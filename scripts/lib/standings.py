@@ -12,7 +12,7 @@ A season carries its results in one of two forms:
 generators don't care which a season uses.
 """
 
-from .data import regular_season_matchups, name_of, short_name_of
+from .data import regular_season_matchups, short_name_of
 
 
 def parse_record(record):

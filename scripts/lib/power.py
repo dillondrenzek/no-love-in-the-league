@@ -13,9 +13,10 @@ The score itself is intentionally not published — only the rank and the moveme
 
 import statistics
 
-from .data import (DATA_DIR, game_final, short_name_of, load_power_blurbs,
+from .data import (DATA_DIR, short_name_of, load_power_blurbs,
                    load_power_order)
-from .weeks import week_state
+from .state import game_final, week_state
+
 
 def prep_window_problem(season, week):
     """Why `week`'s power rankings shouldn't be generated right now, or None when

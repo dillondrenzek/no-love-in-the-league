@@ -50,7 +50,7 @@ lives in the Liquid templates + includes.
 data/                    <- hand-edited YAML (or importer-written); source of truth
   seasons/2014.yml … 2026.yml   one file per season (matchups + metadata)
   franchises.yml                owner ↔ franchise mapping
-  overrides.yml                 league decisions (co-champions, double-elim years)
+  overrides.yml                 league decisions (co-champions)
   season_notes.yml              per-year event bullets (History)
 
 scripts/
@@ -60,8 +60,7 @@ scripts/
   generate_owners.py        owner index + per-owner pages
   generate_seasons.py       per-season pages (/seasons/<year>/)
   import_espn.py            pull a season from ESPN
-  import_all.sh             backfill: import every season + rebuild once
-  update_season.sh          weekly: import one season + rebuild
+  update.sh                 pull from ESPN (everything, or what you name) + rebuild
   build.py                  runs every generator
   tests/test_lib.py         plain-python tests for lib
 
@@ -97,8 +96,9 @@ is git-ignored), so nothing is exported into your shell or saved in shell
 history. Then import everything and rebuild:
 
 ```
-scripts/import_all.sh                 # all seasons, then rebuild
-scripts/import_all.sh 2025            # or just one/some seasons
+scripts/update.sh                           # this season, then rebuild
+scripts/update.sh 2025 --patch              # redo a finished season
+scripts/update.sh --every-season --patch    # redo all of them
 ```
 
 To preview a single season without writing anything:
@@ -116,8 +116,7 @@ owner profiles, History notes, and a per-season trades section) and **keepers**
 (the player each team kept and the round it cost, shown on owner profiles and at
 the bottom of season pages). Fetching trades makes one request per week, so imports
 are a little slower. Trades and keepers only exist in a season file once it's
-imported under this version — re-run the importer once per past season (or
-`scripts/import_all.sh`) to backfill them. (Keepers began in 2023.)
+imported. (Keepers began in 2023.)
 
 ### Filling in trade detail, one manager at a time
 
@@ -128,42 +127,55 @@ each one and it **merges in** — additively, by ESPN trade id, so a new manager
 detail never clobbers what an earlier import recorded:
 
 ```
-scripts/import_manager.sh ~/zach-cookies            # trade-era seasons, then build
-scripts/import_manager.sh ~/zach-cookies 2023 2024  # just these seasons
+scripts/update.sh trades --cookies ~/zach-cookies --every-season
+scripts/update.sh trades --cookies ~/zach-cookies 2023 2024  # just these seasons
 ```
 
 You don't have to keep anyone's cookie afterward — the detail is already written to
 the season files. Each season tracks `trades_known_for` (whose count is exact) and
-`trades_complete` (every trade detailed). One-time note: season files imported
-*before* trades carried an `id` are re-established with ids on the next full
-import, so run `scripts/import_all.sh` once (with whatever cookies you have) before
-relying on the one-at-a-time merge.
+`trades_complete` (every trade detailed).
 
 ## Keeping the site current during the season
 
-Run the weekly updater — it imports the one season and rebuilds:
+GitHub does this on its own (next section). To do it yourself:
 
 ```
-scripts/update_season.sh              # the current calendar year
-scripts/update_season.sh 2026         # a specific season
+scripts/update.sh                    # everything for the current season, then rebuild (about a minute)
 ```
 
-Then review with `git diff` and push; GitHub Pages redeploys automatically.
-About once a week during the season is plenty.
+To pull less, say what:
+
+| Command | Pulls | Takes |
+|---|---|---|
+| `scripts/update.sh scores` | games, standings, team names | 11 sec |
+| `scripts/update.sh rosters` | this week's lineups and projections | 14 sec |
+| `scripts/update.sh moves` | draft, trades, adds and drops | 45 sec |
+| `scripts/update.sh schedule` | NFL kickoff times | 2 sec |
+| `scripts/update.sh rules` | scoring and lineup settings | 2 sec |
+
+Mix them (`scripts/update.sh scores rosters`), or add a year for another season.
+`scripts/update.sh --help` has the rest. Changed only a file in `data/` by hand? Run
+`scripts/build.py` instead; it never contacts ESPN.
+
+Then review with `git diff` and push; GitHub Pages redeploys automatically. Pull
+`main` first: GitHub commits fresh data every few hours, and pulling on top of an
+old copy makes the two conflict. The script warns you when that's the case.
 
 ### Automated updates (GitHub Actions)
 
 Two in-season workflows keep the site fresh without running anything by hand
 (both also have a **Run workflow** button for manual triggers):
 
-- **`.github/workflows/daily-update.yml`** — every 4 hours Sept–Jan, imports the
-  current season, rebuilds, and commits `data/` + `docs/` to `main` (Pages
-  redeploys) so the scoreboard tracks live scores through game days. No-ops with
-  no commit when nothing changed. Change the interval in the `cron` line
-  (e.g. `0 */2 * 9-12,1 *` for every 2 hours).
-- **`.github/workflows/weekly-projection-snapshot.yml`** — Thursday afternoons,
-  runs `scripts/snapshot_projections.py` to save that week's pre-game projection
-  "line" into `data/projections/<year>-week-<nn>.yml` (write-once per week).
+- **`daily-update.yml`** — every 4 hours Sept–Jan, and every 30 minutes during games:
+  `scripts/update.sh`, the same command as above, then commits to `main` (Pages
+  redeploys). No commit when nothing changed. Its **Run workflow** button takes the
+  same words, so you can pull just `scores` from your phone.
+- **`weekly-projection-snapshot.yml`** — Thursday afternoons:
+  `scripts/update.sh projections` saves that week's pre-game "line" into
+  `data/projections/<year>-week-<nn>.yml` (once per week).
+
+`tests.yml` runs the tests on your pushes and pull requests. The scheduled updates
+don't wait on it, so a failing test never stops scores from publishing.
 
 **Required repository secrets** (Settings → Secrets and variables → Actions):
 
@@ -176,22 +188,12 @@ Two in-season workflows keep the site fresh without running anything by hand
 Cookies are written to a git-ignored `.espn-cookies` at runtime and removed
 before committing. Both jobs share a concurrency group so they never overlap.
 
-**Lifecycle state.** Every season carries a `state:` (`preseason → pre_draft →
-drafting → season → playoffs → complete`) that the whole site renders off — see
-[design/season-state.md](design/season-state.md). The importer detects the state
-from ESPN each run and advances it **forward only**; a season that isn't yet
-`complete` is deliberately **left out** of all-time standings, season-level
-records, owner profiles, and the homepage hero, so a half-season never skews the
-record book. It flows into the all-time numbers once it reaches `complete`. The
-exception is records a live season can genuinely break mid-season — single-game
-scoring marks and the running season points total — which update every complete
-week.
-
-Two states are hand-controlled: set `state: drafting` yourself in the ~day between
-keepers locking and the draft (ESPN can't tell us that), and add `state_locked:
-true` to pin a state against auto-advance. **Complete seasons are frozen** — a
-routine `update_season.sh` skips them so history isn't rewritten; pass `--patch`
-to `import_espn.py` to re-import one on purpose.
+**State.** Every season and week is in one state, which decides everything its page
+shows: [design/season-state.md](design/season-state.md) has the rules and a table of
+what each one shows. Two things are yours to set in the season file: `state:
+drafting` in the day between keepers locking and the draft (ESPN can't tell us), and
+`state_locked: true` to pin a state. **Complete seasons are frozen**: updates leave
+them alone unless you pass `--patch`.
 
 ## Season pages
 
@@ -206,7 +208,7 @@ re-import. Leave it out and no draft table appears.
 
 ## Weekly pages (previews & recaps)
 
-For a live season (2026+), every regular-season week gets its own page at
+For a live season (2026+), every week gets its own page at
 `/seasons/<year>/week-<n>/`, scaffolded automatically by the build. Each week has
 a **state** derived from its games:
 
@@ -248,7 +250,7 @@ every week) while the numbers stay computed, not guessed. The facts files land i
 
 **Writing a recap** (week is complete):
 
-1. **Import the finished week** — `scripts/update_season.sh <year>` so its final
+1. **Import the finished week** — `scripts/update.sh` so its final
    scores land in `data/seasons/<year>.yml` and the week flips to complete.
 2. `python scripts/weekly_recap.py <year> <week>` — writes the facts file
    `recaps/<year>-week-<nn>.recap.data.md` (scoreboard, per-player boom/bust,

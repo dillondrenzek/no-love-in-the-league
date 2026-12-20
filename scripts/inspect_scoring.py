@@ -6,8 +6,7 @@ every change in scoring (points per stat) and roster construction (lineup slot
 counts), plus a consolidated change timeline. Shares its stat/slot labels and
 diff logic with scripts/lib/rules.py, the same code that builds the rulebook.
 
-For the *site* version of this data, use scripts/import_settings.py (writes
-data/settings.yml) + scripts/build.py — see scripts/refresh_rules.sh. This
+The site's version comes from data/settings.yml (scripts/update.sh rules). This
 script just prints; it writes nothing.
 
     .venv/bin/python scripts/inspect_scoring.py

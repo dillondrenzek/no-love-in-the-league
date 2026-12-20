@@ -1,0 +1,26 @@
+name: Tests
+
+# Runs on your pushes and pull requests. The scheduled updates don't wait on it,
+# so a failing test never stops scores from publishing.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Set up
+        env:
+          CLI_REPO_TOKEN: ${{ secrets.CLI_REPO_TOKEN }}
+        run: scripts/ci_setup.sh
+      - name: Run the tests
+        run: python3 scripts/tests/test_lib.py

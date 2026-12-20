@@ -10,7 +10,7 @@ for good (`freeze` / `thaw`, persisted by scripts/generate_halfway.py), so
 nothing later in the season, or in the code, can move them.
 """
 
-from .data import game_final
+from .state import game_final, regular_weeks
 from .render import heat_color, warm_heat
 
 
@@ -40,7 +40,7 @@ def thaw(frozen, prose):
 def halfway_week(season):
     """The last week of the first half: half the regular season, rounded down
     (a 14-week season breaks after Week 7)."""
-    return (season.get("weeks_in_regular_season") or 14) // 2
+    return regular_weeks(season) // 2
 
 
 def snapshot(season, through_week):
@@ -51,7 +51,7 @@ def snapshot(season, through_week):
     rank by record instead of the final finish (and add no Shiva/Sacko tags).
     Every other key (teams, logos, trades, rosters) is kept, so the season's
     own standings builders run on it unchanged."""
-    reg = season.get("weeks_in_regular_season") or 14
+    reg = regular_weeks(season)
     ms = []
     for m in season.get("matchups") or []:
         w = m.get("week") or 0
@@ -62,15 +62,6 @@ def snapshot(season, through_week):
             m.pop("winner", None)
         ms.append(m)
     return dict(season, matchups=ms, state="season")
-
-
-def first_half_complete(season, through_week):
-    """True once every regular-season game through `through_week` is final."""
-    games = [m for m in season.get("matchups") or []
-             if not m.get("playoff") and 1 <= (m.get("week") or 0) <= through_week]
-    return bool(games) and all(
-        m.get("home_score") is not None and m.get("away_score") is not None
-        and game_final(m) for m in games)
 
 
 def _results(season, through_week):
@@ -134,7 +125,7 @@ def team_halves(season, through_week, close_margin=10.0):
 
     `remaining_opp_avg` is a rough strength-of-schedule: the mean first-half
     points per game of the opponents still to play (one entry per meeting)."""
-    reg = season.get("weeks_in_regular_season") or 14
+    reg = regular_weeks(season)
     results = _results(season, through_week)
     # Every team's score per week, for the all-play record.
     by_week = {}

@@ -1,7 +1,7 @@
 """Scoring & roster-construction settings: labels, extraction, and history.
 
 Pure functions over plain dicts (no filesystem, no network) so they're easy to
-test. `scripts/import_settings.py` fetches ESPN settings into `data/settings.yml`
+test. the importer's `rules` pull fetches ESPN settings into `data/settings.yml`
 as raw stat/slot ids; `compute_rules` labels them here and diffs consecutive
 seasons into a change log for the rulebook page.
 

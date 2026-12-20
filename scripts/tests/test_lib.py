@@ -19,7 +19,7 @@ from lib.standings import (get_standings, record_string, parse_record,
                            has_points, win_pct, pct_string)
 from lib.records import compute_records
 from lib.teams import compute_profiles, rec_str, fmt_titles
-from lib.overrides import meaningless_keys, co_champions
+from lib.overrides import meaningless_keys
 
 
 # --- Explicit-standings season (the ESPN-import shape, no scores) ------------
@@ -93,7 +93,7 @@ def test_profile_high_low_single_game_scores():
 def test_in_progress_season_trades_still_count():
     from lib.teams import compute_profiles
     done = matchup_season(2025)                       # finished, no trades
-    live = {"season": 2026, "status": "in_progress",
+    live = {"season": 2026, "state": "season",
             "teams": {"a": "A", "b": "B"}, "matchups": [],
             "trades": [{"id": "x", "week": 1, "teams": ["a", "b"],
                         "assets": [{"from": "a", "to": "b", "label": "Player"}]}]}
@@ -143,7 +143,7 @@ def test_keeper_history_across_seasons():
     done = matchup_season(2025)
     done["keepers"] = [{"fid": "a", "round": 2, "player": "RB X"},
                        {"fid": "b", "round": 13, "player": "WR Y"}]
-    live = {"season": 2026, "status": "in_progress", "teams": {"a": "A"},
+    live = {"season": 2026, "state": "season", "teams": {"a": "A"},
             "matchups": [], "keepers": [{"fid": "a", "round": 5, "player": "QB Z"}]}
     profiles = compute_profiles([done], {}, trade_seasons=[done, live])
     a = profiles["a"]["keeper_log"]
@@ -394,7 +394,7 @@ def test_team_form_streaks_and_last_week():
 
 def test_read_page_sections_recap_top_preview_bottom():
     import tempfile
-    from weekly_recap import read_preview, _read_page_section
+    from lib.pages import read_preview, _read_page_section
 
     # New layout: recap gated on top, preview ungated at the very bottom.
     page = (
@@ -449,7 +449,7 @@ def test_playoff_bracket_matches_final_standings():
     for p in files:
         season = _yaml.safe_load(Path(p).read_text())
         b = playoff_bracket(season, {})
-        if b is None:
+        if b is None or season["state"] != "complete":      # nothing settled yet
             continue
         checked += 1
         fs = season["final_standings"]
@@ -793,7 +793,7 @@ def test_write_and_load_week_rosters_roundtrip():
         assert cmc["pro_team"] == "SF" and cmc["bye_week"] == 8
         assert allen["pro_team"] == "" and allen["bye_week"] is None
         raw = yaml.safe_load(out.read_text())
-        assert "pro_team" not in raw["rosters"][0]["players"][0]
+        assert raw["rosters"][0]["players"][0]["pro_team"] == ""      # unknown, not missing
         # A missing week returns {} (builders then omit per-player detail).
         assert load_week_rosters(2026, 9, fr, data_dir=d) == {}
 
@@ -1241,15 +1241,15 @@ def test_meaningless_games_excluded_from_records_and_h2h():
             {"week": 5, "home": "e", "away": "f", "home_score": 999.0, "away_score": 5.0, "playoff": True},  # meaningless
         ],
     }
-    overrides = {"double_elim_6": [2025]}
-    keys = meaningless_keys(season, overrides)
+    keys = meaningless_keys(season)
+    assert not meaningless_keys(dict(season, season=2023))   # 2023 decided every place then
     assert (5, frozenset(("e", "f"))) in keys
 
-    recs = {r["category"]: r for r in compute_records([season], {}, overrides)}
+    recs = {r["category"]: r for r in compute_records([season], {})}
     # The 999 must NOT be the record — it came from a meaningless game.
     assert recs["Most Points in a Week"]["value"] != "999.00", recs["Most Points in a Week"]
 
-    profiles = compute_profiles([season], {}, overrides)
+    profiles = compute_profiles([season], {})
     # The meaningless playoff game adds nothing: the e-vs-f head-to-head reflects
     # only the real regular-season game (1-0, not 1-1).
     assert (profiles["e"]["h2h"]["f"]["w"], profiles["e"]["h2h"]["f"]["l"]) == (1, 0)
@@ -1277,11 +1277,8 @@ def test_season_state_normalization_and_ordering():
     from lib.state import state_of, state_at_least, is_in_progress, STATE_ORDER
     # Explicit state wins.
     assert state_of({"state": "playoffs"}) == "playoffs"
-    # Legacy fallbacks: status flag -> season; nothing -> complete.
-    assert state_of({"status": "in_progress"}) == "season"
-    assert state_of({"season": 2019}) == "complete"
-    # Unknown/empty state falls through to the legacy rules.
-    assert state_of({"state": "", "status": "in_progress"}) == "season"
+    # A file without a valid state is history: complete.
+    assert state_of({"season": 2019}) == "complete" and state_of({"state": ""}) == "complete"
 
     assert state_at_least({"state": "complete"}, "playoffs") is True
     assert state_at_least({"state": "season"}, "playoffs") is False
@@ -1307,31 +1304,77 @@ def test_load_seasons_state_filtering():
         assert [s["season"] for s in load_seasons(d, include_in_progress=True)] == [2026, 2019]
 
 
-def test_detect_state_from_signals():
-    from lib.state import detect_state
-    base = dict(draft_order_set=False, draft_run=False, reg_season_done=False,
-                playoffs_scheduled=False, all_games_complete=False)
-    assert detect_state(**base) == "preseason"
-    assert detect_state(**{**base, "draft_order_set": True}) == "pre_draft"
-    assert detect_state(**{**base, "draft_order_set": True, "draft_run": True}) == "season"
-    assert detect_state(**{**base, "draft_run": True, "reg_season_done": True,
-                           "playoffs_scheduled": True}) == "playoffs"
-    assert detect_state(**{**base, "all_games_complete": True}) == "complete"
-    # Never emits `drafting` — that's manual-only.
-    assert detect_state(**base) != "drafting"
+def _weeks_season(through, listed=None, state="season", **extra):
+    """A 14-week season complete through `through`, with games on file up to week
+    `listed` (later ones unplayed). ESPN lists each playoff round only once it's
+    set, so `listed` can stop short of Week 17."""
+    ms = []
+    for w in range(1, (listed or max(14, through)) + 1):
+        m = {"week": w, "home": "a", "away": "b", "playoff": w > 14}
+        m.update({"home_score": 100.0, "away_score": 90.0} if w <= through else {"played": False})
+        ms.append(m)
+    return {"season": 2026, "state": state, "weeks_in_regular_season": 14, "matchups": ms, **extra}
 
 
-def test_advance_state_forward_only_and_lock():
-    from lib.state import advance_state
-    # Advances forward.
-    assert advance_state("preseason", "season") == "season"
-    # Never regresses (API blip reporting an earlier phase).
-    assert advance_state("playoffs", "season") == "playoffs"
-    # A manual `drafting` is kept until the draft actually runs.
-    assert advance_state("drafting", "pre_draft") == "drafting"
-    assert advance_state("drafting", "season") == "season"
-    # Locked pins the stored state regardless of detection.
-    assert advance_state("pre_draft", "season", locked=True) == "pre_draft"
+def test_next_state_before_the_draft():
+    from lib.state import next_state
+    new = {"season": 2027, "matchups": []}
+    assert next_state(new) == "preseason"
+    assert next_state(new, draft_order_set=True) == "pre_draft"
+    # `drafting` is set by hand and holds until the draft has run.
+    hand = dict(new, state="drafting")
+    assert next_state(hand, draft_order_set=True) == "drafting"
+    assert next_state(hand, draft_order_set=True, draft_run=True) == "season"
+
+
+def test_next_state_follows_the_weeks():
+    from lib.state import next_state
+    assert next_state(_weeks_season(13)) == "season"
+    live = _weeks_season(13)
+    live["matchups"][13].update(home_score=50.0, away_score=40.0, final=False, played=True)
+    assert next_state(live) == "season"
+    # Playoffs the moment Week 14 is final, whether or not ESPN has listed Week 15.
+    assert next_state(_weeks_season(14)) == next_state(_weeks_season(14, listed=15)) == "playoffs"
+    # A finished playoff round isn't a finished season, even when it's the last
+    # week on file: ESPN hasn't listed the next round yet.
+    assert next_state(_weeks_season(15, state="playoffs")) == "playoffs"
+    assert next_state(_weeks_season(16, state="playoffs")) == "playoffs"
+    assert next_state(_weeks_season(17, state="playoffs")) == "complete"
+    # Never backward, and pinned when locked.
+    assert next_state(_weeks_season(13, state="playoffs")) == "playoffs"
+    assert next_state(_weeks_season(17, state="season", state_locked=True)) == "season"
+
+
+def test_season_to_update_survives_new_years():
+    import datetime
+    from lib.state import season_to_update
+    day = lambda *d: datetime.date(*d)
+    live, done = _weeks_season(16, state="playoffs"), _weeks_season(17, state="complete")
+    # The 2026 finals end in January 2027: keep pulling 2026 until it's complete.
+    assert season_to_update([live], day(2027, 1, 3)) == 2026
+    # Complete: nothing new until the next season starts in July.
+    assert season_to_update([done], day(2027, 1, 6)) == 2026
+    assert season_to_update([done], day(2027, 6, 30)) == 2026
+    assert season_to_update([done], day(2027, 7, 1)) == 2027
+
+
+def test_stored_states_match_the_rules():
+    """Every season on file is in the state its weeks say it's in."""
+    from lib.data import load_seasons
+    from lib.state import next_state, played_state, state_of
+    for s in load_seasons(include_in_progress=True):
+        assert next_state(s) == state_of(s), s["season"]
+        if state_of(s) in ("season", "playoffs", "complete"):
+            assert played_state(s) == state_of(s), s["season"]
+
+
+def test_now_points_at_the_newest_season():
+    from generate_weeks import now_data
+    now = now_data(_weeks_season(14, listed=15, state="playoffs"))
+    assert (now["week"], now["latest_week"], now["url"]) == (15, 14, "/seasons/2026/week-14/")
+    # A new season with nothing played links to its own page, not last year's finals.
+    now = now_data(dict(_weeks_season(0), season=2027))
+    assert (now["season_no"], now["week"], now["url"]) == (14, 1, "/seasons/2027/")
 
 
 def test_profile_aggregation_gated_by_state():
@@ -1357,10 +1400,11 @@ def test_profile_aggregation_gated_by_state():
     profs2 = compute_profiles([pre, done], {})
     assert all(s["year"] != 2027 for s in profs2["a"]["seasons"])  # not in profiles yet
 def test_week_summary_scoreboard_and_highlights():
-    from lib.weeks import week_summary, played_weeks
+    from lib.state import complete_weeks
+    from lib.weeks import week_summary
     season = matchup_season()  # weeks 1-2 regular, week 3 playoff
     fr = {k: {"name": k.upper()} for k in ("a", "b", "c", "d")}
-    assert played_weeks(season) == [1, 2, 3]
+    assert complete_weeks(season) == {1, 2, 3}
 
     wk1 = week_summary(season, 1, fr)
     assert wk1["state"] == "complete"
@@ -1385,7 +1429,8 @@ def test_week_summary_scoreboard_and_highlights():
 
 
 def test_week_states_future_live_complete():
-    from lib.weeks import week_summary, week_state
+    from lib.state import week_state
+    from lib.weeks import week_summary
     season = {"season": 2026, "state": "season", "teams": {"a": "A", "b": "B", "c": "C", "d": "D"},
               "matchups": [
                   {"week": 1, "home": "a", "away": "b", "home_score": 100.0, "away_score": 90.0},
@@ -1418,8 +1463,8 @@ def test_week_states_future_live_complete():
 def test_week_completeness_gates_season_stats():
     from lib.standings import get_standings
     from lib.records import compute_records
-    from lib.data import (regular_season_matchups, game_final, game_has_score,
-                          complete_weeks)
+    from lib.data import regular_season_matchups
+    from lib.state import complete_weeks, game_final, game_has_score
     season = {"season": 2026, "state": "season",
               "teams": {"a": "A", "b": "B", "c": "C", "d": "D"},
               "matchups": [
@@ -1644,26 +1689,95 @@ def test_preserve_final_matchups_never_demotes():
     assert import_espn.preserve_final_matchups([], live_new)[0]["final"] is False
 
 
-def test_finalize_week_drops_live_flag():
+def test_finalize_week_settles_the_season():
     import tempfile, weekly_recap
-    from pathlib import Path as _P
+    from lib.season_file import read_season, write_season
     with tempfile.TemporaryDirectory() as d:
-        old = weekly_recap.SEASONS_DIR
-        weekly_recap.SEASONS_DIR = _P(d)
-        try:
-            (_P(d) / "2026.yml").write_text(
-                "matchups:\n"
-                "  - { week:  3, home: a, away: b, home_score: 100.0, away_score: 90.0, playoff: false, final: false }\n"
-                "  - { week:  3, home: c, away: e, home_score: 80.0, away_score: 95.0, playoff: false, final: false }\n"
-                "  - { week:  4, home: a, away: b, playoff: false, played: false }\n")
-            n = weekly_recap.finalize_week(2026, 3)
-            assert n == 2
-            txt = (_P(d) / "2026.yml").read_text()
-            assert "final: false" not in txt          # both week-3 games finalized
-            assert "home_score: 100.0" in txt         # scores untouched
-            assert "played: false" in txt             # future week untouched
-        finally:
-            weekly_recap.SEASONS_DIR = old
+        where = {"seasons_dir": Path(d)}
+        s = _weeks_season(13, teams={"a": "A", "b": "B"}, final_standings=["a", "b"])
+        s["matchups"][13].update(home_score=50.5, away_score=40.0, final=False)
+        del s["matchups"][13]["played"]
+        write_season(s, **where)
+        assert read_season(2026, **where)["state"] == "season"
+        assert weekly_recap.finalize_week(2026, 14, **where) == 1
+        after = read_season(2026, **where)
+        # The last regular-season week is final, so the season is in the playoffs.
+        assert after["matchups"][13]["home_score"] == 50.5 and "final" not in after["matchups"][13]
+        assert after["state"] == "playoffs"
+        assert weekly_recap.finalize_week(2026, 14, **where) == 0        # nothing left live
+
+
+def _fake_espn(**over):
+    """A stand-in for the ESPN client: two teams, a 14-week season, Week 14 live."""
+    class Fake:
+        year, sport, authenticated, swid = 2026, "ffl", True, "{S1}"
+        calls = []
+        def __getattr__(self, name):
+            def call(*a, **k):
+                self.calls.append(name)
+                v = over.get(name)
+                if isinstance(v, Exception):
+                    raise v
+                return v() if callable(v) else v
+            return call
+    Fake.calls = []
+    return Fake()
+
+
+_FAKE_TEAMS = [{"team_id": 1, "manager_id": "{S1}", "team_name": "A", "logo": ""},
+               {"team_id": 2, "manager_id": "{S2}", "team_name": "B", "logo": ""}]
+
+
+def test_scores_pull_leaves_everything_else_alone():
+    import import_espn
+    season = _weeks_season(13, teams={"a": "Old", "b": "B"}, draft_order=["b", "a"],
+                           trades=[{"id": "t"}], rosters={"a": [{"player": "P"}]})
+    season["matchups"][13].update(home_proj=120.0, away_proj=110.0)
+    games = [{"week": 14, "home_team_id": 1, "away_team_id": 2, "home_score": 30.0,
+              "away_score": 20.0, "winner": "UNDECIDED", "is_playoff": False}]
+    rows = [{"team_id": t, "wins": t, "points_for": 1.0, "playoff_seed": 3 - t} for t in (1, 2)]
+    lg = _fake_espn(season={"matchups": games, "standings": rows},
+                    league_json={"settings": {"scheduleSettings": {
+                        "matchupPeriodCount": 14, "playoffTeamCount": 1}}})
+    import_espn.pull_scores(lg, season, _FAKE_TEAMS, {1: "a", 2: "b"})
+    live = season["matchups"][-1]
+    assert (live["home_score"], live["final"]) == (30.0, False)
+    assert (live["home_proj"], live["away_proj"]) == (120.0, 110.0)      # still showing
+    assert season["teams"]["a"] == "A" and season["playoff_teams"] == ["b"]
+    assert season["final_standings"] == ["b", "a"]
+    assert season["draft_order"] == ["b", "a"] and season["trades"] == [{"id": "t"}]
+    assert season["rosters"] == {"a": [{"player": "P"}]}
+
+
+def test_failed_pull_keeps_what_is_on_file():
+    import import_espn
+    down = import_espn.ApiError("no", 404)
+    kept = {"keepers": [{"fid": "a"}], "transactions": {"a": {"adds": 1}},
+            "transactions_known": True, "trades": [{"id": "t", "assets": [1]}],
+            "rosters": {"a": [{"player": "P"}]}}
+    season = {"season": 2026, **kept}
+    lg = _fake_espn(trades=down, transactions=down, rosters=down)
+    import_espn.pull_moves(lg, season, _FAKE_TEAMS, {1: "a", 2: "b"}, None)
+    import_espn.pull_rosters(lg, season, _FAKE_TEAMS, {1: "a", 2: "b"})
+    assert season == {"season": 2026, **kept}
+
+
+def test_update_arguments():
+    from import_espn import EVERYTHING, parse_args
+    assert parse_args([]).parts == EVERYTHING and parse_args([]).years == []
+    a = parse_args(["rosters", "scores", "2025"])
+    assert a.parts == ["scores", "rosters"] and a.years == [2025]
+    assert "projections" not in EVERYTHING and "trades" not in EVERYTHING
+
+
+def test_season_file_roundtrip():
+    """Reading a season and writing it back loses nothing, for every season on file."""
+    from lib.data import SEASONS_DIR
+    from lib.season_file import dump_season, read_season
+    for p in SEASONS_DIR.glob("*.yml"):
+        s = read_season(int(p.stem))
+        text = dump_season(s)
+        assert yaml.safe_load(text) == s, p.name
 
 
 def test_recent_moves_handles_faab_asset():
@@ -1790,7 +1904,8 @@ def test_odds_strengths_shrink_toward_center():
 
 
 def test_odds_simulation_follows_league_rules():
-    from lib.odds import Params, forecast, complete_through, OUTCOMES
+    from lib.odds import Params, forecast, OUTCOMES
+    from lib.state import complete_through
     season = _odds_season(14)                      # regular season fully played
     assert complete_through(season) == 14
     _, res = forecast(season, Params(), n=300, seed=1)
@@ -1810,7 +1925,8 @@ def test_odds_simulation_follows_league_rules():
 
 
 def test_odds_partial_season_and_labels():
-    from lib.odds import Params, forecast, complete_through, pct_label, truncate
+    from lib.odds import Params, forecast, pct_label, truncate
+    from lib.state import complete_through
     season = _odds_season(3)
     assert complete_through(season) == 3
     _, res = forecast(season, Params(), n=500, seed=2)
@@ -2406,15 +2522,11 @@ def test_projected_bracket_from_seeds():
 
 
 def test_season_bracket_seeded_once_regular_season_ends():
-    from lib.playoffs import regular_season_done, season_bracket
+    from lib.playoffs import playoff_bracket
     # A week left to play: no bracket yet.
-    assert not regular_season_done(_odds_season(13))
-    assert season_bracket(_odds_season(13), {}, "season") is None
-    # Regular season over, no playoff games yet: seeded from the final standings,
-    # even while the season's state still reads "season".
-    done = _odds_season(14)
-    assert regular_season_done(done)
-    b = season_bracket(done, {}, "season")
+    assert playoff_bracket(_odds_season(13), {}) is None
+    # Regular season over, no playoff games yet: seeded from the final standings.
+    b = playoff_bracket(_odds_season(14), {})
     assert b["seeded"] is True
     pair = lambda g: (g["home"]["seed"], g["away"]["seed"] if g["away"] else None)
     assert [pair(g) for g in b["shiva"]["rounds"][0]["games"]] == [
@@ -2422,8 +2534,6 @@ def test_season_bracket_seeded_once_regular_season_ends():
     assert b["shiva"]["rounds"][0]["games"][0]["home"]["fid"] == "t11"    # best record
     assert [pair(g) for g in b["sacko"]["rounds"][0]["games"]] == [
         (11, None), (7, 10), (8, 9), (12, None)]
-    # In the playoffs with no playoff scores yet: still the seeded bracket.
-    assert season_bracket(done, {}, "playoffs")["seeded"] is True
 
 
 def _playoff_season(scores, live=()):
@@ -2457,7 +2567,7 @@ def test_live_bracket_fills_in_by_our_rules():
     assert (g45["home"]["score"], g45["away"]["score"]) == (140.0, 100.0)
     # Reseed: the 1 seed draws the 6, the 2 seed the 4; the losers play for 5th.
     assert [fids(g) for g in r(b, "shiva", 2)] == [("t11", "t06"), ("t10", "t08"),
-                                                  ("t07", "t09")]
+                                                  ("t09", "t07")]
     # Sacko: 10 and 8 advance to 7th place; 12 meets the better-seeded loser (7), 11 the 9.
     assert [fids(g) for g in r(b, "sacko", 2)] == [("t02", "t04"), ("t00", "t05"),
                                                   ("t01", "t03")]
@@ -2468,9 +2578,9 @@ def test_live_bracket_fills_in_by_our_rules():
     assert g45["live"] and not g45["decided"] and g45["home"]["score"] == 140.0
     assert r(b, "shiva", 2)[0]["away"] == {"tbd": "Lowest seed left"}
     # The Sacko side of Week 16 is already set, but the week waits for both brackets.
-    from lib.weeks import playoff_weeks
+    from lib.state import season_weeks
     partial = _playoff_season({15: wk15}, live=("t08",))
-    assert bracket_matchups(partial, 16) and playoff_weeks(partial) == [15]
+    assert bracket_matchups(partial, 16) and season_weeks(partial)[-1] == 15
     # No bracket before the regular season is over.
     assert live_bracket(_odds_season(13), {}) is None
 
@@ -2492,14 +2602,15 @@ def test_live_bracket_matches_settled_seasons():
 
 
 def test_playoff_week_summary_groups_by_bracket():
-    from lib.weeks import current_week, playoff_weeks, week_summary
+    from lib.state import current_week, season_weeks
+    from lib.weeks import week_summary
     s = _playoff_season({})
     # ESPN schedules the two Sacko byes against each other; it isn't a real game.
     s["matchups"] += [{"week": 15, "home": h, "away": a, "playoff": True, "played": False,
                        "home_proj": 110.0, "away_proj": 99.5}
                       for h, a in (("t00", "t01"), ("t07", "t08"), ("t06", "t09"),
                                    ("t02", "t05"), ("t03", "t04"))]
-    assert playoff_weeks(s) == [15] and current_week(s) == 15
+    assert season_weeks(s)[-1] == 15 and current_week(s) == 15
     w = week_summary(s, 15, {})
     assert w["state"] == "future" and w["playoff"]["round"] == 1
     shiva, sacko = w["playoff"]["groups"]
@@ -2517,7 +2628,7 @@ def test_playoff_week_summary_groups_by_bracket():
     w = week_summary(s, 15, {})
     assert w["state"] == "complete" and len(w["scoreboard"]) == 4
     assert next(h for h in w["highlights"] if h["key"] == "low")["value"] == "102.00"
-    assert playoff_weeks(s) == [15, 16] and current_week(s) == 16
+    assert season_weeks(s)[-1] == 16 and current_week(s) == 16
 
 
 def test_odds_rooting_goal_picks_the_open_question():
@@ -2573,19 +2684,21 @@ def test_odds_trend_arrows():
 
 
 def test_current_week_is_first_unfinished():
-    from lib.weeks import current_week
+    from lib.state import current_week, latest_week, season_weeks
     g = lambda w, final, scored: {"week": w, "home": "a", "away": "b",
                                   "home_score": 100 if scored else None,
                                   "away_score": 90 if scored else None, "final": final}
     s = {"weeks_in_regular_season": 3,
          "matchups": [g(1, True, True), g(2, True, True), g(3, False, False)]}
-    assert current_week(s) == 3                             # next up (not started)
+    assert current_week(s) == 3 and latest_week(s) == 2     # next up (not started)
     s["matchups"][2] = g(3, False, True)
-    assert current_week(s) == 3                             # live
+    assert current_week(s) == 3 and latest_week(s) == 3     # live
     s["matchups"][1] = g(2, False, True)
     assert current_week(s) == 2
     s["matchups"] = [g(1, True, True), g(2, True, True), g(3, True, True)]
-    assert current_week(s) is None                          # regular season over
+    assert current_week(s) == 4 and season_weeks(s) == [1, 2, 3, 4]   # playoffs next
+    s["matchups"] += [g(w, True, True) for w in (4, 5, 6)]
+    assert current_week(s) is None and latest_week(s) == 6  # season over
 
 
 def test_keeper_cost_rule():
@@ -2729,11 +2842,11 @@ def _halfway_season():
 
 
 def test_halfway_snapshot_and_completion():
-    from lib.halfway import halfway_week, snapshot, first_half_complete
+    from lib.halfway import halfway_week, snapshot
+    from lib.state import complete_through
     s = _halfway_season()
     assert halfway_week(s) == 2
-    assert first_half_complete(s, 2) is True
-    assert first_half_complete(s, 3) is False          # week 3 still live
+    assert complete_through(s) == 2                    # week 3 still live
     snap = snapshot(s, 2)
     wk3 = [m for m in snap["matchups"] if m["week"] == 3]
     assert all(m["home_score"] is None and m["played"] is False for m in wk3)
@@ -2876,6 +2989,33 @@ def test_starter_points_and_best_moves():
     assert best_moves(["Douglas", "Love", "Shaheed", "Love"], pts) == [
         ("Love", 48.4), ("Douglas", 16.1)]
     assert best_moves(["Nobody"], pts) == []
+
+
+def test_read_yaml_cache_is_safe():
+    """Cached parses: a caller's edits never leak into the next read, and a file
+    rewritten mid-run is read afresh."""
+    import tempfile
+    from lib.data import _read_yaml
+    with tempfile.TemporaryDirectory() as d:
+        p = Path(d) / "x.yml"
+        p.write_text("games: [1, 2]\n")
+        _read_yaml(p)["games"].append(3)
+        assert _read_yaml(p) == {"games": [1, 2]}
+        p.write_text("games: [1, 2, 3, 4]\n")
+        assert _read_yaml(p) == {"games": [1, 2, 3, 4]}
+
+
+def test_page_templates_include_real_files():
+    """The pages our scripts scaffold must include templates that exist: one wrong
+    path fails the whole Jekyll build, not just that page."""
+    import re
+    root = Path(__file__).resolve().parents[2]
+    files = [*(root / "scripts").glob("*.py"), *(root / "scripts" / "lib").glob("*.py")]
+    found = {(p.name, inc) for p in files
+             for inc in re.findall(r"\{%\s*include\s+([\w./-]+\.html)", p.read_text(encoding="utf-8"))}
+    assert len({name for name, _ in found}) >= 4            # owner, season, week, halfway
+    missing = sorted(f for f in found if not (root / "docs/_includes" / f[1]).is_file())
+    assert not missing, missing
 
 
 def run():

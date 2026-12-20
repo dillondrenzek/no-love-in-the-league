@@ -17,8 +17,10 @@ Covered here:
   * 2023 and earlier six-team seasons decided every place in the final week under
     a different format, so they're left as ESPN recorded them.
 
-Pure: takes and returns plain data, imports nothing.
+Pure: takes and returns plain data.
 """
+
+from .state import regular_weeks
 
 
 def _games_among(season, members, week):
@@ -35,7 +37,7 @@ def _winner_loser(game):
 
 
 def _playoff_weeks(season):
-    reg = season.get("weeks_in_regular_season") or 14
+    reg = regular_weeks(season)
     return sorted({m["week"] for m in season.get("matchups") or []
                    if m.get("week", 0) > reg and m.get("home_score") is not None})
 
@@ -43,7 +45,7 @@ def _playoff_weeks(season):
 def _record_stats(season):
     """{fid: (wins, points_for)} over the countable regular season. A tie counts
     as half a win, as ESPN counts it for seeding."""
-    reg = season.get("weeks_in_regular_season") or 14
+    reg = regular_weeks(season)
     stats = {}
     for m in season.get("matchups") or []:
         if m.get("week", 0) > reg or m.get("home_score") is None:
@@ -122,7 +124,7 @@ def six_team_playoff(season):
     score = {}
     for m in season.get("matchups") or []:
         w = m.get("week")
-        if w and w > (season.get("weeks_in_regular_season") or 14) \
+        if w and w > regular_weeks(season) \
                 and m.get("home_score") is not None:
             score[(w, m["home"])] = m["home_score"]
             score[(w, m["away"])] = m["away_score"]

@@ -4,19 +4,36 @@ This is the only module that touches the filesystem. Everything downstream works
 on plain dicts/lists so it's easy to test with in-memory data.
 """
 
-import yaml
+import copy
+import functools
 from pathlib import Path
 
-from .state import is_in_progress
+import yaml
+
+from .state import complete_weeks, is_in_progress
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = ROOT / "data"
 SEASONS_DIR = DATA_DIR / "seasons"
 
 
+# The C parser when PyYAML has it: the same result, many times faster.
+_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+
+
+@functools.lru_cache(maxsize=None)
+def _parse_yaml(path, mtime_ns, size):
+    """One parse per version of a file; mtime_ns and size are only the cache key,
+    so a file rewritten mid-run (weekly_recap.py --finalize) is read afresh."""
+    with open(path, encoding="utf-8") as f:
+        return yaml.load(f, Loader=_LOADER)
+
+
 def _read_yaml(path):
-    with open(path) as f:
-        return yaml.safe_load(f)
+    """A YAML file's contents. Every generator loads the same season files, so
+    parses are cached; callers get their own copy and can change it freely."""
+    st = Path(path).stat()
+    return copy.deepcopy(_parse_yaml(str(path), st.st_mtime_ns, st.st_size))
 
 
 def load_franchises(data_dir=DATA_DIR):
@@ -79,21 +96,26 @@ def load_halfway_snapshot(year, data_dir=DATA_DIR):
     return (_read_yaml(path) or None) if path.is_file() else None
 
 
+def _owner_lookup(franchises):
+    """row -> franchise id, joining on the owner's ESPN id (SWID), which survives
+    team renames. None for a row nobody in franchises.yml owns."""
+    swid = lambda s: (s or "").strip().upper()
+    by_swid = {swid(f["espn_swid"]): fid for fid, f in (franchises or {}).items()
+               if (f or {}).get("espn_swid")}
+    return lambda row: by_swid.get(swid(row.get("manager_id")))
+
+
 def load_projections(year, franchises, data_dir=DATA_DIR):
     """Pre-game projection snapshots for a season:
     {week: {"captured_at": <iso str or None>, "proj": {fid: projected},
             "names": {fid: team name at capture time}}}.
 
     Reads data/projections/<year>-week-<nn>.yml (written by
-    scripts/snapshot_projections.py), keyed by owner SWID, and re-keys each team's
+    the importer's `projections` pull), keyed by owner SWID, and re-keys each team's
     projected total to its franchise id via franchises' `espn_swid`. Empty when no
     snapshots exist yet — the projection section simply doesn't render.
     """
-    swid_to_fid = {}
-    for fid, f in (franchises or {}).items():
-        swid = (f or {}).get("espn_swid")
-        if swid:
-            swid_to_fid[swid.strip().upper()] = fid
+    owner = _owner_lookup(franchises)
     out = {}
     pdir = Path(data_dir) / "projections"
     if not pdir.is_dir():
@@ -105,7 +127,7 @@ def load_projections(year, franchises, data_dir=DATA_DIR):
             continue
         wk_map, names = {}, {}
         for e in doc.get("projections") or []:
-            fid = swid_to_fid.get((e.get("manager_id") or "").strip().upper())
+            fid = owner(e)
             if fid and isinstance(e.get("projected"), (int, float)):
                 wk_map[fid] = round(float(e["projected"]), 1)
             if fid and e.get("team_name"):
@@ -139,11 +161,7 @@ def load_week_rosters(year, week, franchises, data_dir=DATA_DIR):
     load_projections uses. Returns {} when no snapshot exists yet, so the prompt
     builders simply omit per-player detail.
     """
-    swid_to_fid = {}
-    for fid, f in (franchises or {}).items():
-        swid = (f or {}).get("espn_swid")
-        if swid:
-            swid_to_fid[swid.strip().upper()] = fid
+    owner = _owner_lookup(franchises)
 
     path = Path(data_dir) / "rosters" / f"{year}-week-{week:02d}.yml"
     if not path.is_file():
@@ -151,7 +169,7 @@ def load_week_rosters(year, week, franchises, data_dir=DATA_DIR):
     doc = _read_yaml(path) or {}
     out = {}
     for e in doc.get("rosters") or []:
-        fid = swid_to_fid.get((e.get("manager_id") or "").strip().upper())
+        fid = owner(e)
         if not fid:
             continue
         out[fid] = [
@@ -229,7 +247,7 @@ def load_power_order(year, week, data_dir=DATA_DIR):
 
 def load_settings(data_dir=DATA_DIR):
     """Per-season ESPN scoring/roster settings from data/settings.yml (written by
-    scripts/import_settings.py). Returns the seasons list, or [] when the file was
+    the importer's `rules` pull). Returns the seasons list, or [] when the file was
     never imported so the build still succeeds."""
     path = Path(data_dir) / "settings.yml"
     if not path.is_file():
@@ -243,24 +261,6 @@ def name_of(franchise_id, franchises):
     return f["name"] if f else franchise_id
 
 
-def owner_link(franchise_id, text, franchises):
-    """Markdown link from `text` to the franchise's owner page.
-
-    Falls back to plain text when there's no owner page (e.g. a level-1 season
-    keyed by team name rather than a real franchise id).
-    """
-    if franchise_id in franchises:
-        return f"[{text}]({{{{ '/teams/{franchise_id}/' | relative_url }}}})"
-    return text
-
-
-def owner_name_tag(franchise_id, franchises):
-    """A small gray owner-name label to sit next to a team name."""
-    if franchise_id in franchises:
-        return f' <span class="owner-name">{franchises[franchise_id]["name"]}</span>'
-    return ""
-
-
 def short_name_of(franchise_id, franchises):
     """First name (or an explicit `short:` override) for a franchise id.
 
@@ -271,36 +271,6 @@ def short_name_of(franchise_id, franchises):
     if not f:
         return franchise_id
     return f.get("short") or f["name"].split()[0]
-
-
-def game_final(matchup):
-    """A game with a final result — the only kind that counts toward season stats
-    (and only once its whole week is complete). Future fixtures (`played: false`,
-    no scores) and live/in-progress games (`final: false`, live scores) are not
-    final. A played row with neither flag is final (historical/finished games)."""
-    return (matchup.get("played", True) is not False
-            and matchup.get("final", True) is not False)
-
-
-def game_has_score(matchup):
-    """A game with a score to show — final OR live/in-progress. A future fixture
-    carries no scores, so it's excluded."""
-    return matchup.get("home_score") is not None
-
-
-def _matchups_by_week(season):
-    by_week = {}
-    for m in season.get("matchups") or []:
-        by_week.setdefault(m.get("week"), []).append(m)
-    return by_week
-
-
-def complete_weeks(season):
-    """Week numbers whose games are ALL final. Season stats fold in a week only
-    when it's complete — a week with any live/unplayed game stays out entirely
-    (its live scores show on the week page but never touch standings)."""
-    return {wk for wk, games in _matchups_by_week(season).items()
-            if games and all(game_final(g) for g in games)}
 
 
 def countable_matchups(season):

@@ -1,5 +1,5 @@
 # Copy this file to `.espn-cookies` (which is git-ignored) and paste your two
-# ESPN cookie values below. scripts/import_all.sh reads them from here.
+# ESPN cookie values below. scripts/update.sh reads them from here.
 #
 # To find them: log into fantasy.espn.com, open your browser's dev tools ->
 # Application/Storage -> Cookies -> espn.com, and copy these two values.

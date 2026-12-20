@@ -9,9 +9,5 @@
 co_champions:
   2016: [sturmanator15, schirmerj]   # Wade & Jono, 114.8-114.8 in the final
 
-# Seasons where the 5th- and 7th-place games are played in the second-to-last
-# playoff week, so the final-week consolation games between two 5th-8th teams are
-# MEANINGLESS — they don't affect standings and are excluded from the record book,
-# head-to-head, and playoff records. This started in 2024; 2023 decided every place
-# in the final week, so it is NOT listed. Add new seasons here as they happen.
-double_elim_6: [2024, 2025]
+# Final-week consolation games between two teams that finished 5th-8th don't count
+# for anything from 2024 on. That's a rule, not a list: see lib/overrides.py.

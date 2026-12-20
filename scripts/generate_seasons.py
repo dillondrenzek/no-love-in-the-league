@@ -20,22 +20,16 @@ from pathlib import Path
 import yaml
 
 from lib.data import (load_franchises, load_seasons, load_season_notes,
-                      name_of, short_name_of, complete_weeks, trade_asset_label)
-from lib.state import state_of, is_in_progress
+                      name_of, short_name_of, trade_asset_label)
+from lib.state import complete_weeks, is_in_progress, state_at_least, state_of
 from lib.overrides import load_overrides
+from lib.pages import season_no
 from lib.seasons import season_rows
-from lib.playoffs import season_bracket
+from lib.playoffs import playoff_bracket
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "docs" / "seasons"
 DATA_PATH = ROOT / "docs" / "_data" / "seasons.yml"
-
-FIRST_SEASON = 2014
-
-
-def season_no(year):
-    return year - FIRST_SEASON + 1
-
 
 def draft_rows(fids, franchises, teams=None, keepers=None):
     """[{pick, owner_id, owner_name, team, keepers}] for franchise ids in pick order.
@@ -139,16 +133,18 @@ def season_detail(season, franchises, overrides, notes):
         "standings_rows": standings_rows,
         "notes": sr["notes"],
         "weeks_played": max(weeks) if weeks else 0,
-        "draft_order": draft_rows(season.get("draft_order"), franchises,
-                                   season.get("teams"), season.get("keepers")),
-        "trades": season_trades(season, franchises),
+        # What each state shows is decided here; the page shows whatever it's given.
+        "draft_order": (draft_rows(season.get("draft_order"), franchises,
+                                   season.get("teams"), season.get("keepers"))
+                        if state_at_least(season, "pre_draft") else []),
+        "trades": (season_trades(season, franchises)
+                   if state_at_least(season, "season") else []),
         "keepers": season_keepers(season, franchises),
         "champ": None if in_progress else (rows[0] if rows else None),
         "sacko": None if in_progress else (rows[-1] if rows else None),
-        # Shiva + Sacko brackets: from the actual playoff games once they're
-        # played, seeded from the final standings as soon as the regular season
-        # ends (`seeded: True`), None before that or when the format isn't usable.
-        "bracket": season_bracket(season, franchises, state),
+        # Shiva + Sacko brackets, from the day the regular season ends: seeded,
+        # then filled in as playoff games finish. None before that.
+        "bracket": playoff_bracket(season, franchises),
     }
 
 
@@ -160,7 +156,7 @@ season_year: {year}
 season_no: {no}
 ---
 {{% assign d = site.data.seasons.detail[page.season_year] %}}
-{{% include season_detail.html d=d %}}
+{{% include sections/season_detail.html d=d %}}
 """
 
 

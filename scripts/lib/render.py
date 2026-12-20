@@ -30,15 +30,3 @@ def heat_color(value, lo, hi):
     """Warm-heat hex for `value` normalized against a column's lo..hi range."""
     t = 0.0 if hi == lo else (value - lo) / (hi - lo)
     return warm_heat(t)
-
-
-def finish_tag(finish, team_count, is_co=False):
-    """A small inline tag for a notable finish: Shiva (title), Co-champ, or Sacko
-    (dead last). Empty string for everything in between."""
-    if is_co:
-        return ' <span class="tag tag--shiva">Co-champ</span>'
-    if finish == 1:
-        return ' <span class="tag tag--shiva">Shiva</span>'
-    if team_count and finish == team_count:
-        return ' <span class="tag tag--sacko">Sacko</span>'
-    return ""

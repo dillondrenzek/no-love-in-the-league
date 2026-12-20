@@ -3,7 +3,7 @@
 
 Weekly workflow for the live season (agentic):
 
-    1. Import the week's games:   ./scripts/import_manager.sh   (or import_espn.py)
+    1. Import the week's games:   scripts/update.sh
     2. Prep the recap facts:      python scripts/weekly_recap.py 2026 1
     3. Point your agent at agents/weekly-recap.md and ask it to write the Week 1
        recap. The agent reads the facts file this script wrote plus the season's
@@ -31,115 +31,23 @@ the season's story is never re-pasted wholesale. It never calls an LLM itself.
 """
 
 import argparse
-import re
 import sys
 from pathlib import Path
 
-import yaml
-
-from lib.data import (load_franchises, load_seasons, load_week_rosters,
-                      load_projections, load_nfl_schedule, short_name_of)
+from lib.data import load_projections, short_name_of
+from lib.facts import (bests_lines, built, load_season, moves_lines, standings_lines,
+                       week_context, write_facts)
+from lib.pages import read_preview, scaffold_page
+from lib.season_file import read_season, settle, write_season
+from lib.state import game_final, game_has_score
 from lib.weeks import week_summary
-from lib.context import (standings_snapshot, recent_moves, league_bests,
-                         week_roster_context, team_form, week_superlatives,
-                         bye_watch, bye_watch_lines, pregame_line, renamed_teams,
-                         h2h_record, swing_players, decisive_bench_swap)
+from lib.context import (team_form, week_superlatives, bye_watch_lines, pregame_line,
+                         renamed_teams, h2h_record, swing_players, decisive_bench_swap)
 from lib.power import week_power_rankings
-from lib.nfl_schedule import (week_windows, lineup_by_window, matchup_flow,
-                              flow_lines, spotlight, spotlight_lines)
+from lib.nfl_schedule import matchup_flow, flow_lines, spotlight_lines
 
 ROOT = Path(__file__).resolve().parent.parent
-SEASONS_DIR = ROOT / "data" / "seasons"
-SEASON_PAGE_DIR = ROOT / "docs" / "seasons"
 AGENT_SPEC = ROOT / "agents" / "weekly-recap.md"
-RECORDS_PATH = ROOT / "docs" / "_data" / "records.yml"
-PROFILES_PATH = ROOT / "docs" / "_data" / "owner_profiles.yml"
-ODDS_PATH = ROOT / "docs" / "_data" / "odds.yml"
-PROMPT_DIR = ROOT / "recaps"
-FIRST_SEASON = 2014
-
-PAGE_TEMPLATE = """---
-layout: page
-title: Week %%WEEK%% · %%YEAR%%
-permalink: /seasons/%%YEAR%%/week-%%WEEK%%/
-season_year: %%YEAR%%
-season_no: %%NO%%
-week: %%WEEK%%
----
-{% assign wk = site.data.weeks["%%YEAR%%-%%WEEK%%"] %}
-{% include sections/week_detail.html wk=wk %}
-
-{% if wk.state == "complete" %}
-<h2>The Recap</h2>
-
-<!-- Paste the agent's recap below. Prep the facts with:
-     python scripts/weekly_recap.py %%YEAR%% %%WEEK%%
-     then have your agent (agents/weekly-recap.md) write it.
-     It's Markdown: a chaotic column, then a "### 🏆 Awards" list. The recap only
-     renders once the week is complete, and sits above the preview. -->
-
-_Recap coming soon._
-{% endif %}
-
-<h2>The Preview</h2>
-
-<!-- Paste the preview below. Prep the facts with:
-     python scripts/weekly_preview.py %%YEAR%% %%WEEK%%
-     then have your agent (agents/weekly-preview.md) write it.
-     The preview stays at the bottom of the page all season, below the recap. -->
-
-_Preview coming soon._
-
-{% include sections/week_power.html wk=wk %}
-"""
-
-
-def _fill(template, year, week, no):
-    return (template.replace("%%YEAR%%", str(year))
-                    .replace("%%WEEK%%", str(week))
-                    .replace("%%NO%%", str(no)))
-
-
-def scaffold_page(year, week):
-    """Create docs/seasons/<year>/week-<n>.md if missing. Returns (path, created)."""
-    no = year - FIRST_SEASON + 1
-    out_dir = SEASON_PAGE_DIR / str(year)
-    out_dir.mkdir(parents=True, exist_ok=True)
-    path = out_dir / f"week-{week}.md"
-    if path.exists():
-        return path, False
-    path.write_text(_fill(PAGE_TEMPLATE, year, week, no), encoding="utf-8")
-    return path, True
-
-
-_PLACEHOLDERS = {"_Preview coming soon._", "_Recap coming soon._"}
-
-
-def _read_page_section(page_path, heading):
-    """Pull the prose pasted under `<h2>{heading}</h2>` on a week page. A section
-    runs until the next `<h2>`, a closing `{% endif %}`, or end of file — so it
-    works whether the block is Liquid-gated (the recap) or ungated at the bottom of
-    the page (the preview). Strips the paste-instructions comment. Returns the
-    markdown, or None if it's missing or still the placeholder."""
-    if not page_path or not Path(page_path).exists():
-        return None
-    text = Path(page_path).read_text(encoding="utf-8")
-    m = re.search(rf"<h2>\s*{re.escape(heading)}\s*</h2>(.*?)(?=<h2|\{{%\s*endif\s*%\}}|\Z)",
-                  text, re.DOTALL)
-    if not m:
-        return None
-    body = re.sub(r"<!--.*?-->", "", m.group(1), flags=re.DOTALL).strip()
-    if not body or body in _PLACEHOLDERS:
-        return None
-    return body
-
-
-def read_preview(page_path):
-    """The preview prose pasted into this week's page. None if none was written yet.
-    Used only to warn when the recap is prepped before its preview exists — the
-    agent itself reads the preview straight from the page for continuity."""
-    return _read_page_section(page_path, "The Preview")
-
 
 def _team_actual_line(entry):
     """'top CMC 31.2; bust Josh Allen (24.0 proj → 9.1); 38.4 left on bench'."""
@@ -271,13 +179,7 @@ def data_block(year, week, summary, ctx):
             lines.append(f"- Most points left on the bench (whole league): "
                          f"{bl['points']:.1f} — {bl['owner']}")
 
-    moves = ctx.get("moves") or {}
-    if moves.get("trades") or moves.get("adds"):
-        lines += ["", "Recent moves:"]
-        for t in moves.get("trades", []):
-            lines.append(f"- Trade (Wk {t['week']}): {t['detail']}")
-        for ad in moves.get("adds", []):
-            lines.append(f"- {ad['owner']} added {ad['player']} ({ad['kind']}, Wk {ad['week']})")
+    lines += moves_lines(ctx.get("moves") or {})
 
     if ctx.get("renames"):
         lines += ["", "Renamed this week (team name changed since the pre-game snapshot):"]
@@ -303,19 +205,8 @@ def data_block(year, week, summary, ctx):
     if byes:
         lines += ["", "Byes (lineup blunders this week; next week's crunch to tease):"] + byes
 
-    standings = ctx.get("standings") or []
-    if standings:
-        lines += ["", "Standings (after this week):"]
-        for r in standings:
-            pf = f", {r['pf']:.1f} PF" if r.get("pf") is not None else ""
-            lines.append(f"- {r['rank']}. {r['owner']} ({r['team']}) {r['record']}{pf}")
-
-    bests = ctx.get("bests") or []
-    if bests:
-        lines += ["", "League bests (all-time, for reference — note if this week neared one):"]
-        for b in bests:
-            yr = f", {b['season']}" if b.get("season") else ""
-            lines.append(f"- {b['category']}: {b['value']} — {b['holder']}{yr}")
+    lines += standings_lines(ctx.get("standings"), "after this week")
+    lines += bests_lines(ctx.get("bests"), " — note if this week neared one")
 
     streaks = ctx.get("streaks") or []
     if streaks:
@@ -334,14 +225,10 @@ def _all_games_scored(season, week):
     return bool(games) and all(m.get("home_score") is not None for m in games)
 
 
-def _read_yaml_file(path):
-    return (yaml.safe_load(path.read_text()) or {}) if path.exists() else {}
-
-
 def _odds_rows(year, week):
     """This season's playoff-odds rows from the built docs/_data/odds.yml — only
     when they're as of this week (run build.py first), else []."""
-    doc = (_read_yaml_file(ODDS_PATH) or {}).get(year) or {}
+    doc = built("odds").get(year) or {}
     if doc.get("as_of_week") != week:
         return []
     # Mid-way through the next week, quote the settled forecast (completed weeks
@@ -349,21 +236,19 @@ def _odds_rows(year, week):
     return doc.get("settled_rows") or doc.get("rows") or []
 
 
-def finalize_week(year, week):
-    """Promote a week's live games to final in data/seasons/<year>.yml by dropping
-    their `final: false` flag — what ESPN will do once it stamps the winners, done
-    early because the games are physically over. Surgical text edit (only this
-    week's matchup lines), so the file's comments and formatting are untouched. A
-    later import keeps it final (see import_espn.preserve_final_matchups). No-op if
-    the week still has unplayed games. Returns the number of games finalized."""
-    path = SEASONS_DIR / f"{year}.yml"
-    text = path.read_text(encoding="utf-8")
-    line_re = re.compile(rf"^(\s*- \{{ week:\s*{week},.*?), final: false(.*\}})$",
-                         re.MULTILINE)
-    new, n = line_re.subn(r"\1\2", text)
-    if n:
-        path.write_text(new, encoding="utf-8")
-    return n
+def finalize_week(year, week, **where):
+    """Mark a week's live games final in the season file: what ESPN will do once it
+    stamps the winners, done early because the games are over. The season's state
+    moves with it. A later import keeps them final (see
+    import_espn.preserve_final_matchups). Returns the number of games finalized."""
+    season = read_season(year, **where)
+    live = [m for m in season["matchups"]
+            if m["week"] == week and game_has_score(m) and not game_final(m)]
+    for m in live:
+        del m["final"]
+    if live:
+        write_season(settle(season), **where)
+    return len(live)
 
 
 def main():
@@ -376,12 +261,7 @@ def main():
                          "to complete. Safe: a later import won't undo it.")
     args = ap.parse_args()
 
-    franchises = load_franchises()
-    seasons = {s["season"]: s for s in load_seasons(include_in_progress=True)}
-    season = seasons.get(args.year)
-    if not season:
-        sys.exit(f"No season file for {args.year} (data/seasons/{args.year}.yml).")
-
+    season, franchises = load_season(args.year)
     summary = week_summary(season, args.week, franchises)
     if summary["state"] != "complete" and args.finalize:
         if not _all_games_scored(season, args.week):
@@ -391,8 +271,7 @@ def main():
         print(f"Finalized {n} game(s) for week {args.week} (marked final locally).",
               file=sys.stderr)
         # Reload so the state, records and highlights reflect the now-final week.
-        seasons = {s["season"]: s for s in load_seasons(include_in_progress=True)}
-        season = seasons[args.year]
+        season, _ = load_season(args.year)
         summary = week_summary(season, args.week, franchises)
     if summary["state"] != "complete":
         sys.exit(f"{args.year} week {args.week} is {summary['state']}, not complete — "
@@ -401,12 +280,7 @@ def main():
 
     path, created = scaffold_page(args.year, args.week)
 
-    records = (yaml.safe_load(RECORDS_PATH.read_text()) or {}).get("records", []) if RECORDS_PATH.exists() else []
-    # Per-player actuals from the roster snapshot the importer persisted for this
-    # week (data/rosters/<year>-week-<nn>.yml). Read from disk — no live fetch.
-    week_rosters = load_week_rosters(args.year, args.week, franchises)
-    rosters = (week_roster_context(week_rosters, want_actual=True, week=args.week)
-               if week_rosters else None)
+    ctx = week_context(season, franchises, args.week, actual=True)
     # Streaks (W2+/L2+) carried INTO this week, so the recap can say whether each
     # heater or skid held or snapped — a natural narrative thread as the season runs.
     projections = load_projections(args.year, franchises)
@@ -419,56 +293,31 @@ def main():
         key=lambda s: s["owner"])
     # League-wide superlatives (best individual game, biggest bench) resolved to
     # owner names — so the recap only labels the *real* league-highs.
-    sup = week_superlatives(rosters)
+    sup = week_superlatives(ctx["rosters"])
     for key in ("best_player", "bench_leader"):
         if sup.get(key):
             sup[key]["owner"] = short_name_of(sup[key]["fid"], franchises)
-    # NFL kickoff windows (data/nfl_schedule/<year>.yml), so the facts can tell
-    # the week in order: who scored Thursday, who swung it Monday night.
-    windows = week_windows(load_nfl_schedule(args.year), args.week)
-    by_window = ({fid: lineup_by_window(e["starters"], windows) for fid, e in rosters.items()}
-                 if windows and rosters else {})
-    ctx = {
-        "rosters": rosters,
-        "windows": windows,
-        "by_window": by_window,
-        "spotlight": spotlight(by_window, windows, lambda f: short_name_of(f, franchises)),
-        "standings": standings_snapshot(season, franchises),
-        "moves": recent_moves(season, franchises, max(0, args.week - 1), args.week),
-        "bests": league_bests(records),
-        "streaks": streaks,
-        "superlatives": sup,
-        "byes": bye_watch(rosters, franchises),
-        "pregame": pregame.get("proj") or {},
-        "renames": [dict(r, owner=short_name_of(r["fid"], franchises))
-                    for r in renamed_teams(pregame.get("names"), season.get("teams"))],
-        "profiles": _read_yaml_file(PROFILES_PATH),
-        "power_rank": {r["fid"]: r["rank"]
-                       for r in week_power_rankings(season, args.week, franchises)},
-        "odds": _odds_rows(args.year, args.week),
-    }
+    ctx.update(
+        streaks=streaks, superlatives=sup, pregame=pregame.get("proj") or {},
+        renames=[dict(r, owner=short_name_of(r["fid"], franchises))
+                 for r in renamed_teams(pregame.get("names"), season.get("teams"))],
+        profiles=built("owner_profiles"),
+        power_rank={r["fid"]: r["rank"]
+                    for r in week_power_rankings(season, args.week, franchises)},
+        odds=_odds_rows(args.year, args.week))
     if not read_preview(path):
         print("NOTE: no preview found on the week page — the recap can't grade "
               "predictions. (Write the preview first for a continuous column.)",
               file=sys.stderr)
-    if not rosters:
-        print("NOTE: no roster snapshot for this week (data/rosters/"
-              f"{args.year}-week-{args.week:02d}.yml missing) — facts omit per-player "
-              "boom/bust lines. Re-run the importer for this week.", file=sys.stderr)
-    elif not windows:
-        print(f"NOTE: no NFL schedule on file (data/nfl_schedule/{args.year}.yml) — "
-              "facts omit the scoring order. Re-run the importer.", file=sys.stderr)
-
-    PROMPT_DIR.mkdir(parents=True, exist_ok=True)
-    facts_path = PROMPT_DIR / f"{args.year}-week-{args.week:02d}.recap.data.md"
-    facts_path.write_text(data_block(args.year, args.week, summary, ctx), encoding="utf-8")
+    facts = write_facts(f"{args.year}-week-{args.week:02d}.recap",
+                        data_block(args.year, args.week, summary, ctx))
 
     n_games = len(summary["scoreboard"])
     spec_rel = AGENT_SPEC.relative_to(ROOT)
     print(f"Week {args.week}, {args.year}: {n_games} game(s) summarized.", file=sys.stderr)
     print(f"  page:  {path.relative_to(ROOT)}  ({'created' if created else 'already exists — kept'})",
           file=sys.stderr)
-    print(f"  facts: {facts_path.relative_to(ROOT)}", file=sys.stderr)
+    print(f"  facts: {facts}", file=sys.stderr)
     print(f"\nNext: point your agent at {spec_rel} and ask it to write the Week "
           f"{args.week} recap. It reads the facts file above plus the season's prior "
           "editions from docs/seasons/. Paste its reply below \"The Recap\" on the "

@@ -84,20 +84,18 @@ importer never touches this file), applied by `lib/overrides.py`:
 
 - `co_champions` — a tied title ruled shared. Each listed franchise counts as half
   a title (shown as `½`) and as a co-champion.
-- `double_elim_6` — years using our 6-team double-elimination bracket, where the
-  final-week consolation games are *meaningless* (placement already decided) and
-  are excluded from records, head-to-head, and playoff counts.
+
+`lib/overrides.py` also holds a rule that needs no list: from 2024 on, a final-week
+game between two teams that finished 5th-8th is *meaningless* (placement already
+decided) and is excluded from records, head-to-head, and playoff counts.
 
 ### `settings.yml` — scoring & roster history
 
-Written by `scripts/import_settings.py`, one entry per season, holding the **raw
+Written by the importer's `rules` pull, one entry per season, holding the **raw
 ESPN stat/slot ids** for that year's scoring and lineup construction. Labels
 aren't stored — `scripts/lib/rules.py` maps ids → names at build time, so fixing
 or adding a label never needs a re-import. `generate_rules.py` diffs consecutive
 seasons into the rulebook's "current settings" block and its "Rule changes" log.
-Unlike the season files, this is refreshed on its own yearly cadence (see
-"Yearly: rules" below), not every week.
-
 ```yaml
 seasons:
   - season: 2025
@@ -109,15 +107,11 @@ seasons:
 ### Season lifecycle state
 
 Every season carries a `state:` — `preseason → pre_draft → drafting → season →
-playoffs → complete` — which the whole site renders off and which gates all-time
-stats. The importer detects it from ESPN each run and advances it forward only;
-`load_seasons()` excludes anything not yet `complete` from the all-time pool
-(standings, records, owner profiles, homepage hero), so a half-season never skews
-history, while its own `/seasons/<year>/` page still shows current data. `drafting`
-is hand-set and `state_locked: true` pins a state; complete seasons are frozen
-(imports skip them without `--patch`). Full design + detection signals:
-[design/season-state.md](../design/season-state.md). `lib/state.py` owns the
-helpers (`state_of`, `state_at_least`, `detect_state`, `advance_state`).
+playoffs → complete` — and every week is `future`, `in_progress` or `complete`.
+`lib/state.py` is the only code that decides either, and what each state shows is
+tabled in [design/season-state.md](design/season-state.md). In short: after the
+draft a season's state follows from its weeks, a week counts toward stats only once
+it's complete, and a season stays out of the all-time pool until it's complete.
 
 ## Compute in Python → `docs/_data/`
 
@@ -129,7 +123,10 @@ Python.
 scripts/
   lib/                     pure, tested functions:
                              data (all file loaders), standings, seasons, records,
-                             teams, overrides, rules, weeks, state, render, schedule,
+                             teams, overrides, rules, weeks, render, schedule,
+                             state (every game/week/season state), season_file (read
+                             and write one season), pages (week page template), facts
+                             (shared by the weekly writing scripts),
                              odds (season forecast), keepers (keeper-cost rule +
                              owner Current Roster rows), halfway (the midseason
                              snapshot, per-team first-half résumé,
@@ -139,19 +136,21 @@ scripts/
   generate_owners.py    -> owners.yml, owner_profiles.yml (+ owner stub pages)
   generate_seasons.py   -> seasons.yml                    (+ season stub pages)
   generate_rules.py     -> rules.yml   (rulebook: settings, rule-change log, schedule history)
-  generate_weeks.py     -> weeks.yml    (per-week scoreboard + highlights, live season)
+  generate_weeks.py     -> weeks.yml    (per-week scoreboard + highlights, live season),
+                           now.yml      (current season, state and week)
   generate_odds.py      -> odds.yml     (season forecast table, live regular season)
   generate_halfway.py   -> halfway.yml  (the once-a-season Halfway page, frozen at the break)
   build.py                 runs every generator in order
-  import_espn.py           pull a season from ESPN into data/seasons/ (via the
-                           the-league-espn-api client; a dev-only dependency)
-  import_settings.py       pull scoring & roster settings into data/settings.yml
+  update.sh                pull from ESPN, then build: everything (what GitHub runs),
+                           or just the parts you name
+  import_espn.py           the pulls behind it: scores, rosters, moves, schedule,
+                           rules, projections, trades (via the-league-espn-api, a
+                           dev-only dependency)
+  ci_setup.sh, ci_publish.sh   GitHub Actions only: install, and commit + push
   generate_schedule.py     draw a fresh, balanced schedule for a year (prints; for ESPN)
   weekly_recap.py          build a complete-week recap prompt (see below)
   weekly_preview.py        build a future/in-progress week preview prompt (see below)
   halfway_report.py        build the Halfway page's facts file (see below)
-  update_season.sh         weekly: import one season + rebuild
-  refresh_rules.sh         yearly: import settings + rebuild
   inspect_scoring.py       print the scoring/roster change history (diagnostic)
   backtest_odds.py         fit + grade the forecast model against past seasons
 
@@ -166,10 +165,10 @@ round-robin + rematch weeks, no repeated whole weeks) when the league reshuffles
 each year; `scripts/generate_schedule.py` prints one (and a CSV) to enter into ESPN.
 
 Weekly pages (2026+): once a season is live, `generate_weeks.py` scaffolds a page
-per regular-season week and writes `weeks.yml` (keyed `"<year>-<week>"`) with each
-week's **state** — future / in_progress / complete (see lib.weeks.week_state) —
+per week and writes `weeks.yml` (keyed `"<year>-<week>"`) with each
+week's **state** — future / in_progress / complete (see lib.state.week_state) —
 its scoreboard, and (complete only) highlights. A game is final / live / future
-(lib.data.game_final); season stats fold in only for a **complete** week (all
+(lib.state.game_final); season stats fold in only for a **complete** week (all
 games final). Each page shows a hand-written **Preview** while the week isn't
 complete, then a **Recap** once it is. `weekly_preview.py` / `weekly_recap.py`
 `<year> <week>` write paste-ready prompts (the matching `agents/weekly-*.md` spec
@@ -262,25 +261,16 @@ interleave your own markdown to customize a page.
 
 ## The build loop
 
-1. `scripts/update_season.sh 2026` (or `import_all.sh`) — pull from ESPN into
-   `data/seasons/`.
+1. `scripts/update.sh` — pull from ESPN into `data/`.
 2. It runs `build.py`, regenerating `docs/_data/*.yml`.
 3. Review `git diff`, commit the `data/` and `docs/` changes, push. GitHub Pages
    redeploys automatically.
 
-### Yearly: rules
+### Rules
 
-The rulebook's scoring/roster block and change log come from `data/settings.yml`,
-which changes at most once a year. Refresh it in the offseason, **after** any new
-rules are live on ESPN:
-
-1. `scripts/refresh_rules.sh` — fetches every season's settings into
-   `data/settings.yml`, then runs `build.py` (which regenerates
-   `docs/_data/rules.yml`). Pass a span like `scripts/refresh_rules.sh 2008 2026`
-   to reach seasons older than those in `data/seasons/`.
-2. `git diff data/settings.yml docs/_data/rules.yml` — a new season entry and, if
-   anything actually changed, a new row in the "Rule changes" log.
-3. Commit and push.
+The rulebook's scoring/roster block and change log come from `data/settings.yml`.
+Every update refreshes the current season's entry, so a rule change on ESPN shows
+up on its own. For another season: `scripts/update.sh rules 2024`.
 
 If the log shows an unlabeled `stat #N` / `slot #N`, add the id to the maps in
 `scripts/lib/rules.py` and re-run `build.py` — no re-import needed, since
@@ -291,8 +281,8 @@ history to the terminal without touching any files, handy for a quick check.
 
 Raw data originates from **`the-league-espn-api`** (repo `espn-fantasy-cli`,
 reference at dillondrenzek.github.io/espn-fantasy-cli), but the site depends on it
-**only at import time**. `scripts/import_espn.py` (and `import_settings.py`) call
-the client to write `data/seasons/*.yml` and `data/settings.yml`; after that the
+**only at import time**. `scripts/import_espn.py` calls
+the client to write the files in `data/`; after that the
 data is committed YAML. `build.py` never imports the client — the site builds
 and deploys with no dependency on the tool.
 

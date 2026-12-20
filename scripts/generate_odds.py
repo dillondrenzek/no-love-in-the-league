@@ -30,11 +30,11 @@ import sys
 from lib.data import (load_franchises, load_seasons, load_week_rosters, load_nfl_schedule,
                       load_playoff_paths)
 from lib.nfl_schedule import parse_kickoff
-from lib.odds import (Params, as_projected, complete_through, forecast, forecast_rows,
+from lib.odds import (Params, as_projected, forecast, forecast_rows,
                       live_week, rooting_guide, truncate)
 from lib.paths import Finishes, season_paths
 from lib.playoffs import projected_bracket
-from lib.state import state_of
+from lib.state import complete_through, regular_weeks, state_of
 from lib.weeks import _fmt_updated as fmt_updated
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -53,8 +53,6 @@ def main():
             continue
         year = season["season"]
         week = complete_through(season)
-        if week >= (season.get("weeks_in_regular_season") or 14):
-            continue
         updated = season.get("updated_at")
         now = parse_kickoff(updated) if updated else None
         live = live_week(season, load_week_rosters(year, week + 1, franchises),
@@ -95,7 +93,7 @@ def main():
             entry["rooting"] = guide
         # The bracket as it would be seeded from the table's seeds (the standings
         # today, or as the live week is projected to finish), late in the season.
-        reg = season.get("weeks_in_regular_season") or 14
+        reg = regular_weeks(season)
         if reg - week <= BRACKET_WEEKS_LEFT:
             entry["bracket"] = projected_bracket(
                 season, franchises, {r["fid"]: r["seed"] for r in entry["rows"]})
