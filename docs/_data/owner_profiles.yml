@@ -26,7 +26,7 @@ jackperkins74:
     playoff_apps: 10
     trades: 18
     trades_known: true
-    tx_per_year: 125.4
+    tx_per_year: 125.7
     tx_known: false
     seasons: 13
     best_finish:
@@ -50,7 +50,7 @@ jackperkins74:
     logo: https://g.espncdn.com/lm-static/logo-packs/ffl/BoneHeads-ToddDetwiler/BoneHeads-07a.svg
     finish: 1st
     record: 10-4
-    tx: 124
+    tx: 126
     in_progress: true
     pf: 1790.5
     pa: 1522.6
@@ -811,6 +811,10 @@ jackperkins74:
       via: add
       week: 15
       waiver: true
+    - player: Tank Dell
+      via: add
+      week: 15
+      waiver: false
   - year: 2025
     players:
     - player: Saquon Barkley
@@ -3249,10 +3253,10 @@ jackperkins74:
       cost: R8
       basis: Drafted R10
       ineligible: false
-    - player: Romeo Doubs
+    - player: Tank Dell
       pos: WR
-      cost: R10
-      basis: Drafted R12
+      cost: R8
+      basis: Drafted R10
       ineligible: false
     - player: Antonio Williams
       pos: WR

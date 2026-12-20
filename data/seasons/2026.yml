@@ -4,7 +4,7 @@
 
 season: 2026
 source: the-league-espn-api
-updated_at: 2026-12-20T09:49:26+00:00
+updated_at: 2026-12-20T16:30:39+00:00
 weeks_in_regular_season: 14
 
 # Lifecycle state (see design/season-state.md) — the site renders off this,
@@ -175,8 +175,8 @@ matchups:
   - { week: 14, home: whowonthelastsuperbowl, away: gganoom, home_score: 83.7, away_score: 125.3, playoff: false }
   - { week: 14, home: zachzoske, away: jackperkins74, home_score: 111.3, away_score: 92.2, playoff: false }
   - { week: 15, home: alexandra, away: purpsworth, home_score: 5.1, away_score: 20.2, playoff: true, final: false, home_proj: 96.58, away_proj: 123.12 }
-  - { week: 15, home: lukstein, away: theoceanpulse, home_score: 58.8, away_score: 2.8, playoff: true, final: false, home_proj: 104.7, away_proj: 115.64 }
-  - { week: 15, home: schirmerj, away: shawne2520997, home_score: 77.3, away_score: 14.5, playoff: true, final: false, home_proj: 114.84, away_proj: 116.41 }
+  - { week: 15, home: lukstein, away: theoceanpulse, home_score: 58.8, away_score: 2.8, playoff: true, final: false, home_proj: 104.7, away_proj: 115.56 }
+  - { week: 15, home: schirmerj, away: shawne2520997, home_score: 77.3, away_score: 14.5, playoff: true, final: false, home_proj: 115.01, away_proj: 116.41 }
   - { week: 15, home: sturmanator15, away: kevbots22, home_score: 61.1, away_score: 7.0, playoff: true, final: false, home_proj: 137.65, away_proj: 129.31 }
   - { week: 15, home: whowonthelastsuperbowl, away: gganoom, home_score: 15.2, away_score: 32.7, playoff: true, final: false, home_proj: 108.9, away_proj: 132.05 }
 
@@ -442,7 +442,7 @@ transactions_known: true
 transactions:
   alexandra: { adds: 18, drops: 17, moves: 35 }
   gganoom: { adds: 16, drops: 10, moves: 26 }
-  jackperkins74: { adds: 70, drops: 54, moves: 124 }
+  jackperkins74: { adds: 71, drops: 55, moves: 126 }
   kevbots22: { adds: 10, drops: 8, moves: 18 }
   lukstein: { adds: 30, drops: 24, moves: 54 }
   purpsworth: { adds: 19, drops: 10, moves: 29 }
@@ -740,6 +740,10 @@ rosters:
     via: add
     week: 15
     waiver: true
+  - player: Tank Dell
+    via: add
+    week: 15
+    waiver: false
   gganoom:
   - player: Bijan Robinson
     via: draft

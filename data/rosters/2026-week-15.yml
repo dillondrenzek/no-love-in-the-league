@@ -1,6 +1,6 @@
 season: 2026
 week: 15
-captured_at: '2026-12-20T09:49:32+00:00'
+captured_at: '2026-12-20T16:30:43+00:00'
 rosters:
 - manager_id: '{1C08B299-B471-49F1-88B2-99B47149F176}'
   team_id: 1
@@ -83,7 +83,7 @@ rosters:
     starter: true
     proj: 0.0
     actual: null
-    injury: QUESTIONABLE
+    injury: OUT
     pro_team: PIT
     bye_week: 9
   - player: Caleb Williams
@@ -189,7 +189,7 @@ rosters:
   - player: Browns D/ST
     pos: D/ST
     starter: true
-    proj: 7.43
+    proj: 7.35
     actual: null
     injury: ''
     pro_team: CLE
@@ -361,7 +361,7 @@ rosters:
   - player: Packers D/ST
     pos: D/ST
     starter: true
-    proj: 6.94
+    proj: 7.11
     actual: null
     injury: ''
     pro_team: GB
@@ -630,14 +630,6 @@ rosters:
     injury: INJURY_RESERVE
     pro_team: ARI
     bye_week: 14
-  - player: Romeo Doubs
-    pos: WR
-    starter: false
-    proj: 7.77
-    actual: null
-    injury: ''
-    pro_team: NE
-    bye_week: 11
   - player: Sean Tucker
     pos: RB
     starter: true
@@ -654,6 +646,14 @@ rosters:
     injury: QUESTIONABLE
     pro_team: WSH
     bye_week: 7
+  - player: Tank Dell
+    pos: WR
+    starter: false
+    proj: 4.92
+    actual: null
+    injury: ''
+    pro_team: HOU
+    bye_week: 8
 - manager_id: '{F2121BF6-458B-47A2-921B-F6458BC7A227}'
   team_id: 7
   team_name: Remember the Nice Guys, ChatGPT
@@ -1005,7 +1005,7 @@ rosters:
   - player: Ollie Gordon II
     pos: RB
     starter: false
-    proj: 12.58
+    proj: 0.0
     actual: null
     injury: QUESTIONABLE
     pro_team: MIA
@@ -1213,7 +1213,7 @@ rosters:
   - player: Caleb Douglas
     pos: WR
     starter: false
-    proj: 9.09
+    proj: 8.97
     actual: null
     injury: QUESTIONABLE
     pro_team: MIA
@@ -1253,7 +1253,7 @@ rosters:
   - player: Buccaneers D/ST
     pos: D/ST
     starter: true
-    proj: 7.85
+    proj: 7.77
     actual: null
     injury: ''
     pro_team: TB
@@ -1517,7 +1517,7 @@ rosters:
   - player: Jaylen Wright
     pos: RB
     starter: false
-    proj: 4.88
+    proj: 8.39
     actual: null
     injury: ''
     pro_team: MIA
