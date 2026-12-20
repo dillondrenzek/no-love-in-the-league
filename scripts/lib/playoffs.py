@@ -18,43 +18,9 @@ today") and `live_bracket` (a season in its playoffs) are built on it, and
 `bracket_matchups` lists a playoff week's real games. Pure — no network.
 """
 
-from .data import game_final, regular_season_matchups, short_name_of
-from .playoff_order import _league_seeds, six_team_playoff
-
-
-def _reg_stats(season):
-    """{fid: {w,l,t,pf}} from countable regular-season games."""
-    stats = {}
-    for m in regular_season_matchups(season):
-        hs, as_ = m["home_score"], m["away_score"]
-        for fid, pf, pa in ((m["home"], hs, as_), (m["away"], as_, hs)):
-            d = stats.setdefault(fid, {"w": 0, "l": 0, "t": 0, "pf": 0.0})
-            d["pf"] += pf
-            if pf > pa:
-                d["w"] += 1
-            elif pa > pf:
-                d["l"] += 1
-            else:
-                d["t"] += 1
-    return stats
-
-
-def _reg_seeds(season):
-    """{fid: seed} for the whole league, 1..N by regular-season record then PF.
-    Used only for the small seed labels shown on the bracket."""
-    stats = _reg_stats(season)
-    order = sorted(stats, key=lambda f: (stats[f]["w"] + 0.5 * stats[f]["t"],
-                                         stats[f]["pf"]), reverse=True)
-    return {fid: i + 1 for i, fid in enumerate(order)}
-
-
-def _playoff_weeks(season):
-    """The playoff weeks actually played (weeks past the regular season with
-    reported scores), in order."""
-    reg = season.get("weeks_in_regular_season") or 14
-    weeks = sorted({m["week"] for m in season.get("matchups") or []
-                    if m.get("week", 0) > reg and m.get("home_score") is not None})
-    return weeks
+from .data import short_name_of
+from .playoff_order import FIRST_RULE_SEASON, _league_seeds, _playoff_weeks, _reg_seeds
+from .state import PLAYOFF_ROUNDS, complete_through, game_final, regular_weeks
 
 
 def _playoff_games(season, members, weeks):
@@ -90,16 +56,6 @@ def _bracket(season, franchises, members, seeds, weeks, kind, n_teams):
     if kind == "sacko" and len(members) == 4 and len(weeks) >= 3:
         weeks = weeks[:-1]
     by_week = _playoff_games(season, members, weeks)
-    # From 2024 on, the 5th/7th-place games are the second-to-last week's; the
-    # final-week rematch between two 5th-8th teams is meaningless, so drop it and
-    # let the real placement game stand.
-    fs_all = season.get("final_standings") or []
-    if len(fs_all) == 12 and (season.get("season") or 0) >= 2024 and weeks:
-        mid = set(fs_all[4:8])
-        fw = weeks[-1]
-        if by_week.get(fw):
-            by_week[fw] = [g for g in by_week[fw]
-                           if g[0] not in mid and g[1] not in mid]
     played_weeks = [w for w in weeks if by_week.get(w)]
     if len(played_weeks) < 2 or len(members) < 2:
         return None
@@ -223,48 +179,15 @@ def title_for(kind):
     return "Shiva Bracket" if kind == "shiva" else "Sacko Bracket"
 
 
-def _render_six_team(season, franchises, sim):
-    """Turn the rule-based six-team simulation (lib/playoff_order) into the display
-    shape the templates expect. The games already carry each team's real weekly
-    score, including games ESPN never scheduled."""
-    logos = season.get("team_logos") or {}
-    teams = season.get("teams", {})
-    seeds = sim["seeds"]
-
-    def side(fid, score):
-        return {"seed": seeds.get(fid), "fid": fid,
-                "name": teams.get(fid) or short_name_of(fid, franchises),
-                "logo": logos.get(fid, ""), "score": score}
-
-    def conv(g):
-        if g["bye"]:
-            return {"label": None, "week": g["week"], "decided": False, "bye": True,
-                    "home": side(g["home"], None), "away": None,
-                    "winner_fid": g["home"], "loser_fid": None}
-        return {"label": g["label"], "week": g["week"], "decided": True,
-                "home": side(g["home"], g["hs"]), "away": side(g["away"], g["as"]),
-                "winner_fid": g["winner"], "loser_fid": g["loser"]}
-
-    def rounds(rlist):
-        return [{"label": r["label"], "week": r["week"],
-                 "games": [conv(g) for g in r["games"]], "consolation": []}
-                for r in rlist]
-
-    return {"shiva": {"title": "Shiva Bracket", "rounds": rounds(sim["shiva"])},
-            "sacko": {"title": "Sacko Bracket", "rounds": rounds(sim["sacko"])},
-            "seeds": seeds}
-
-
 def playoff_bracket(season, franchises):
     """{'shiva': {...}, 'sacko': {...}, 'seeds': {fid: n}} or None.
 
     From 2024 on, six-team seasons are reconstructed strictly from the league's
-    bracket rules (lib/playoff_order.six_team_playoff), using each team's real
-    weekly score and ignoring ESPN's pairings. Older seasons are rebuilt from the
-    actual ESPN matchups, with membership taken from the final standings."""
-    sim = six_team_playoff(season)
-    if sim:
-        return _render_six_team(season, franchises, sim)
+    bracket rules (rule_bracket), using each team's real weekly score and ignoring
+    ESPN's pairings. Older seasons are rebuilt from the actual ESPN matchups, with
+    membership taken from the final standings."""
+    if (season.get("season") or 0) >= FIRST_RULE_SEASON:
+        return live_bracket(season, franchises)
     fs = season.get("final_standings") or []
     weeks = _playoff_weeks(season)
     n_playoff = len(season.get("playoff_teams") or [])
@@ -312,7 +235,7 @@ def rule_bracket(season, franchises, seeds, results=None):
         return None
     results = results or {}
     S = {n: f for f, n in seeds.items()}
-    reg = season.get("weeks_in_regular_season") or 14
+    reg = regular_weeks(season)
     w1, w2, w3 = reg + 1, reg + 2, reg + 3
     logos = season.get("team_logos") or {}
     teams = season.get("teams", {})
@@ -346,7 +269,7 @@ def rule_bracket(season, franchises, seeds, results=None):
 
     def bye(week, n):
         return {"label": None, "week": week, "decided": False, "live": False, "bye": True,
-                "home": side(S[n]), "away": None, "winner_fid": None, "loser_fid": None}
+                "home": side(S[n]), "away": None, "winner_fid": S[n], "loser_fid": None}
 
     def won(g, text):
         return g["winner_fid"] or tbd(text)
@@ -366,7 +289,7 @@ def rule_bracket(season, franchises, seeds, results=None):
         weak, strong = won(g45, "Winner of 4 vs 5"), won(g36, "Winner of 3 vs 6")
     semi1 = game(w2, S[1], weak)
     semi2 = game(w2, S[2], strong)
-    fifth = game(w2, lost(g45, "Loser of 4 vs 5"), lost(g36, "Loser of 3 vs 6"), "5th Place")
+    fifth = game(w2, lost(g36, "Loser of 3 vs 6"), lost(g45, "Loser of 4 vs 5"), "5th Place")
     final = game(w3, won(semi1, "Semifinal winner"), won(semi2, "Semifinal winner"), "Shiva")
     third = game(w3, lost(semi1, "Semifinal loser"), lost(semi2, "Semifinal loser"),
                  "3rd Place")
@@ -414,39 +337,23 @@ def projected_bracket(season, franchises, seeds):
     return rule_bracket(season, franchises, seeds)
 
 
-def regular_season_done(season):
-    """True once every regular-season game has a final score."""
-    reg = season.get("weeks_in_regular_season") or 14
-    games = [m for m in season.get("matchups") or []
-             if 1 <= (m.get("week") or 0) <= reg and not m.get("playoff")]
-    return bool(games) and all(m.get("home_score") is not None and game_final(m)
-                               for m in games)
-
-
 def live_bracket(season, franchises):
     """The bracket as it stands: seeded from the final standings as soon as the
     regular season is over, then filled in with each playoff week's scores as they
     arrive. `seeded` is True while no playoff game has a score. None before the
     regular season ends, or for a format the rules don't cover (before 2024)."""
-    if (season.get("season") or 0) < 2024 or not regular_season_done(season):
+    if ((season.get("season") or 0) < FIRST_RULE_SEASON
+            or complete_through(season) < regular_weeks(season)):
         return None
     seeds = _league_seeds(season)
     if not seeds:
         return None
-    reg = season.get("weeks_in_regular_season") or 14
-    results = {w: week_results(season, w) for w in range(reg + 1, reg + 4)}
+    reg = regular_weeks(season)
+    results = {w: week_results(season, w) for w in range(reg + 1, reg + 1 + PLAYOFF_ROUNDS)}
     b = rule_bracket(season, franchises, seeds, results)
     if b:
         b["seeded"] = not any(results.values())
     return b
-
-
-def season_bracket(season, franchises, state):
-    """The bracket a season page shows, or None: the settled one for a complete
-    season (playoff_bracket), otherwise the bracket as it stands (live_bracket)."""
-    if state == "complete":
-        return playoff_bracket(season, franchises)
-    return live_bracket(season, franchises)
 
 
 def bracket_matchups(season, week):

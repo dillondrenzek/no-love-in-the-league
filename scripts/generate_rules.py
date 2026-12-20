@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Emit docs/_data/rules.yml — the rulebook's current settings + change log.
 
-Reads data/settings.yml (written by scripts/import_settings.py), labels the raw
+Reads data/settings.yml (written by the importer's `rules` pull), labels the raw
 ESPN ids and diffs consecutive seasons via lib.rules. Rendered by the rulebook
 page through _includes/sections/current_settings.html and _includes/sections/rule_changes.html.
 
@@ -35,7 +35,7 @@ def main():
               f"{len(rules['changes'])} change-years)")
     else:
         print(f"Wrote {OUT_PATH.relative_to(ROOT)} (empty — run "
-              f"scripts/import_settings.py to populate data/settings.yml)")
+              f"scripts/update.sh rules to populate data/settings.yml)")
 
 
 if __name__ == "__main__":

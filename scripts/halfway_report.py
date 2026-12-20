@@ -21,31 +21,23 @@ import argparse
 import sys
 from pathlib import Path
 
-import yaml
-
-from lib.data import (load_franchises, load_seasons, load_projections,
-                      load_season_notes, load_halfway_prose, load_halfway_snapshot,
-                      load_week_rosters,
-                      short_name_of, trade_asset_label)
+from lib.data import (load_projections, load_season_notes, load_halfway_prose,
+                      load_halfway_snapshot, load_week_rosters, short_name_of,
+                      trade_asset_label)
 from lib.context import recent_moves, league_bests, h2h_record
-from lib.halfway import (halfway_week, snapshot, first_half_complete, team_halves,
+from lib.facts import bests_lines, built, load_season, write_facts
+from lib.halfway import (halfway_week, snapshot, team_halves,
                          schedule_ranks, starter_points, best_moves, second_half_slate,
                          bye_load, draft_scorecard)
 from lib.overrides import load_overrides
 from lib.power import week_power_rankings
+from lib.state import complete_through, regular_weeks
 from generate_halfway import halfway_entry, scaffold_page, scaffold_prose
 from weekly_preview import _owner_line
 
 ROOT = Path(__file__).resolve().parent.parent
-PROFILES_PATH = ROOT / "docs" / "_data" / "owner_profiles.yml"
-RECORDS_PATH = ROOT / "docs" / "_data" / "records.yml"
-PROMPT_DIR = ROOT / "recaps"
 HEAVY_BYE = 4            # players off in one week that makes it a heavy bye
 AGENT_SPEC = ROOT / "agents" / "halfway-report.md"
-
-
-def _read_yaml(path):
-    return (yaml.safe_load(path.read_text()) or {}) if path.exists() else {}
 
 
 def _game(g, franchises, label):
@@ -209,7 +201,7 @@ def facts(season, franchises, through, entry):
         "odds": odds,
         "power": power,
         "sos": schedule_ranks(halves),
-        "profiles": _read_yaml(PROFILES_PATH),
+        "profiles": built("owner_profiles"),
         "moves": recent_moves(season, franchises, 0, through + 1),
         "trades": [t for t in season.get("trades") or []
                    if (t.get("week") or 0) <= through + 1 and t.get("assets")],
@@ -221,7 +213,7 @@ def facts(season, franchises, through, entry):
         "name_seq": [(projections[w].get("names") or {})
                      for w in sorted(w for w in projections if w <= through + 1)],
     }
-    reg = season.get("weeks_in_regular_season") or 14
+    reg = regular_weeks(season)
     out = [f"## Halfway report: {year}, through Week {as_of} of {reg}", "",
            "Format: 12 teams, 6 make the playoffs (top 2 seeds get a bye; the 6th seed "
            "is a points wildcard: the top scorer outside the top five). Every number "
@@ -236,10 +228,7 @@ def facts(season, franchises, through, entry):
         out.append(f"- {t['rank']}. {t['owner']} ({t['team']}) {t['record']}, "
                    f"{h.get('pf', 0):.1f} PF, all-play {h.get('all_play')}, "
                    f"playoffs {po.get('text', '?')}" + (f" ({trend} last week)" if trend else ""))
-    out += ["", "League bests (all-time, for reference):"]
-    for b in league_bests((_read_yaml(RECORDS_PATH) or {}).get("records", [])):
-        yr = f", {b['season']}" if b.get("season") else ""
-        out.append(f"- {b['category']}: {b['value']} — {b['holder']}{yr}")
+    out += bests_lines(league_bests(built("records").get("records", [])))
     heavy = sorted(((len(pl), w, fid) for fid, b in ctx["byes"].items()
                     for w, pl in (b.get("ahead") or {}).items()), reverse=True)[:6]
     if heavy:
@@ -256,13 +245,9 @@ def main():
     ap.add_argument("year", type=int)
     args = ap.parse_args()
 
-    franchises = load_franchises()
-    seasons = {s["season"]: s for s in load_seasons(include_in_progress=True)}
-    season = seasons.get(args.year)
-    if not season:
-        sys.exit(f"No season file for {args.year}.")
+    season, franchises = load_season(args.year)
     through = halfway_week(season)
-    if not first_half_complete(season, through):
+    if complete_through(season) < through:
         print(f"NOTE: Week {through} isn't final yet — the facts cover the weeks that "
               f"are. Re-run once it is for the real halfway numbers.", file=sys.stderr)
 
@@ -271,10 +256,8 @@ def main():
     scaffold_page(args.year, through)
     created = scaffold_prose(args.year, rows)
 
-    PROMPT_DIR.mkdir(parents=True, exist_ok=True)
-    path = PROMPT_DIR / f"{args.year}-halfway.data.md"
-    path.write_text(facts(season, franchises, through, entry), encoding="utf-8")
-    print(f"Halfway {args.year} (through Week {through}): facts -> {path.relative_to(ROOT)}",
+    path = write_facts(f"{args.year}-halfway", facts(season, franchises, through, entry))
+    print(f"Halfway {args.year} (through Week {through}): facts -> {path}",
           file=sys.stderr)
     print(f"  prose: data/halfway/{args.year}.yml ({'created' if created else 'kept'})",
           file=sys.stderr)

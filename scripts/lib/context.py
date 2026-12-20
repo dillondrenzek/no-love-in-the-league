@@ -8,8 +8,8 @@ data (from the ESPN client) on top of these.
 """
 
 from .standings import get_standings
-from .data import short_name_of, complete_weeks, trade_asset_label
-from .state import is_in_progress
+from .data import short_name_of, trade_asset_label
+from .state import complete_weeks, is_in_progress
 
 
 def standings_snapshot(season, franchises):

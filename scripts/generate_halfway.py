@@ -26,12 +26,13 @@ import yaml
 
 from lib.data import (load_franchises, load_seasons, load_season_notes, load_halfway_prose,
                       load_halfway_snapshot)
-from lib.halfway import (halfway_week, snapshot, first_half_complete, team_halves, card_chips,
+from lib.halfway import (halfway_week, snapshot, team_halves, card_chips,
                          freeze, thaw)
-from lib.odds import Params, forecast, forecast_rows, complete_through
+from lib.odds import Params, forecast, forecast_rows
+from lib.pages import season_no
 from lib.overrides import load_overrides
-from lib.state import state_at_least
-from generate_seasons import season_detail, season_no
+from lib.state import complete_through, state_at_least
+from generate_seasons import season_detail
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_PATH = ROOT / "docs" / "_data" / "halfway.yml"
@@ -118,7 +119,7 @@ def halfway_entry(season, franchises, overrides, notes, prose, frozen=None):
     # week aren't final, so the standings and odds leave them out until they are.
     as_of = min(through, complete_through(season))
     entry = {"year": year, "through_week": through, "as_of_week": as_of,
-             "state": "complete" if first_half_complete(season, through) else "in_progress",
+             "state": "complete" if as_of == through else "in_progress",
              "intro": prose["intro"], "outlook": prose["outlook"]}
     snap = snapshot(season, through)
     detail = season_detail(snap, franchises, overrides, notes)

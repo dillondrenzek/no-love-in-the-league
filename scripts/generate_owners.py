@@ -18,9 +18,10 @@ import yaml
 from lib.data import (load_franchises, load_seasons, short_name_of,
                       latest_roster_snapshot, load_week_rosters)
 from lib.keepers import draft_rounds, current_roster_rows
-from lib.teams import compute_profiles, empty_profile, win_pct, rec_str, fmt_titles, split_titles
+from lib.teams import compute_profiles, empty_profile, rec_str, fmt_titles, split_titles
 from lib.overrides import load_overrides
 from lib.render import warm_heat, heat_color
+from lib.standings import pct_string, win_pct
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "docs" / "teams"
@@ -32,10 +33,6 @@ def ordinal(n):
         return "—"
     suffix = "th" if 10 <= n % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")
     return f"{n}{suffix}"
-
-
-def pct(x):
-    return f"{x:.3f}".lstrip("0") or ".000"
 
 
 def sorted_profiles(profiles):
@@ -97,7 +94,7 @@ def _owner_row(p, logos=None):
         "id": p["id"], "name": p["name"], "seasons": p["seasons_count"],
         "logo": (logos or {}).get(p["id"], ""),
         "record": rec_str(reg["w"], reg["l"], reg["t"]),
-        "win_pct": pct(reg["win_pct"]), "win_color": heat_color(reg["win_pct"], 0.3, 0.7),
+        "win_pct": pct_string(reg["win_pct"]), "win_color": heat_color(reg["win_pct"], 0.3, 0.7),
         "titles": fmt_titles(p["titles"]), "sackos": p["sackos"],
         "trades": p.get("trades", 0),
         "best_finish": _best_finish_data(p),
@@ -283,7 +280,7 @@ def _h2h_rows(p, profiles):
         rows.append({
             "opp_id": oid, "opp_short": profiles[oid]["short"],
             "record": rec_str(r["w"], r["l"], r["t"]),
-            "win_pct": pct(wp), "win_color": warm_heat(wp),
+            "win_pct": pct_string(wp), "win_color": warm_heat(wp),
             "avg_pf": round(r["pf"] / games, 1), "avg_pa": round(r["pa"] / games, 1),
         })
     return rows
@@ -298,7 +295,7 @@ def _profile_data(p, profiles, logos=None, logos_by_year=None):
         "honors": _honors(p),
         "resume": {
             "all_time": rec_str(reg["w"], reg["l"], reg["t"]),
-            "win_pct": pct(reg["win_pct"]),
+            "win_pct": pct_string(reg["win_pct"]),
             "titles": fmt_titles(p["titles"]),
             "sackos": p["sackos"],
             "playoff_apps": p["berths"],
@@ -327,7 +324,7 @@ permalink: /teams/{id}/
 owner_id: {id}
 ---
 {{% assign profile = site.data.owner_profiles[page.owner_id] %}}
-{{% include owner_profile.html p=profile %}}
+{{% include sections/owner_profile.html p=profile %}}
 """
 
 

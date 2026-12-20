@@ -11,6 +11,8 @@ survive re-imports. Two overrides today:
 import yaml
 
 from .data import DATA_DIR
+from .playoff_order import FIRST_RULE_SEASON
+from .state import last_week
 
 OVERRIDES_PATH = DATA_DIR / "overrides.yml"
 
@@ -34,19 +36,16 @@ def finish_map(season):
     return {fid: i + 1 for i, fid in enumerate(season.get("final_standings") or [])}
 
 
-def meaningless_keys(season, overrides):
+def meaningless_keys(season):
     """Set of matchup keys (week, frozenset(ids)) that don't count this season.
 
-    A game is meaningless when the season uses our 6-team double-elimination
-    bracket, the game is in the final playoff week, and BOTH teams finished
-    5th-8th (their placement was already locked the week before).
+    From 2024 on, the 5th- and 7th-place games are played in the second playoff
+    week, so a final-week game between two teams that finished 5th-8th settles
+    nothing. Before that, the final week decided every place.
     """
-    if season["season"] not in set(overrides.get("double_elim_6") or []):
+    if season["season"] < FIRST_RULE_SEASON:
         return set()
-    playoff_weeks = [m["week"] for m in season.get("matchups", []) if m.get("playoff")]
-    if not playoff_weeks:
-        return set()
-    final_week = max(playoff_weeks)
+    final_week = last_week(season)
     fm = finish_map(season)
     keys = set()
     for m in season.get("matchups", []):

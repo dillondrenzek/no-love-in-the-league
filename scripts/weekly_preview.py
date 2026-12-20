@@ -19,26 +19,20 @@ import argparse
 import sys
 from pathlib import Path
 
-import yaml
-
-from lib.data import (load_franchises, load_seasons, short_name_of,
-                      load_week_rosters, load_projections, load_nfl_schedule,
-                      load_settings)
+from lib.data import load_projections, load_settings, short_name_of
+from lib.facts import (bests_lines, built, load_season, moves_lines, standings_lines,
+                       week_context, write_facts)
 from lib.playoffs import bracket_byes, title_for
-from lib.weeks import week_state, _games_in_week
-from lib.context import (standings_snapshot, recent_moves, league_bests,
-                         week_roster_context, perceived_strength, team_form,
-                         bye_watch, bye_note, bye_watch_lines, lineup_alerts)
+from lib.state import week_state
+from lib.weeks import _games_in_week
+from lib.context import (perceived_strength, team_form, bye_note, bye_watch_lines,
+                         lineup_alerts)
 from lib.rules import STARTER_SLOTS
-from lib.nfl_schedule import (week_windows, lineup_by_window, plan_line,
-                              spotlight, spotlight_lines, fmt_kickoff)
-from weekly_recap import scaffold_page
+from lib.nfl_schedule import plan_line, spotlight_lines, fmt_kickoff
+from lib.pages import scaffold_page
 
 ROOT = Path(__file__).resolve().parent.parent
 AGENT_SPEC = ROOT / "agents" / "weekly-preview.md"
-PROFILES_PATH = ROOT / "docs" / "_data" / "owner_profiles.yml"
-RECORDS_PATH = ROOT / "docs" / "_data" / "records.yml"
-PROMPT_DIR = ROOT / "recaps"
 
 
 def _fmt_best(bf):
@@ -229,27 +223,9 @@ def data_block(year, week, games, season, franchises, profiles, ctx):
     if byes:
         lines += [""] + byes
 
-    standings = ctx.get("standings") or []
-    if standings:
-        lines += ["", "Standings (entering this week):"]
-        for r in standings:
-            pf = f", {r['pf']:.1f} PF" if r.get("pf") is not None else ""
-            lines.append(f"- {r['rank']}. {r['owner']} ({r['team']}) {r['record']}{pf}")
-
-    moves = ctx.get("moves") or {}
-    if moves.get("trades") or moves.get("adds"):
-        lines += ["", "Recent moves:"]
-        for t in moves.get("trades", []):
-            lines.append(f"- Trade (Wk {t['week']}): {t['detail']}")
-        for ad in moves.get("adds", []):
-            lines.append(f"- {ad['owner']} added {ad['player']} ({ad['kind']}, Wk {ad['week']})")
-
-    bests = ctx.get("bests") or []
-    if bests:
-        lines += ["", "League bests (all-time, for reference):"]
-        for b in bests:
-            yr = f", {b['season']}" if b.get("season") else ""
-            lines.append(f"- {b['category']}: {b['value']} — {b['holder']}{yr}")
+    lines += standings_lines(ctx.get("standings"), "entering this week")
+    lines += moves_lines(ctx.get("moves") or {})
+    lines += bests_lines(ctx.get("bests"))
 
     return "\n".join(lines) + "\n"
 
@@ -260,12 +236,7 @@ def main():
     ap.add_argument("week", type=int)
     args = ap.parse_args()
 
-    franchises = load_franchises()
-    seasons = {s["season"]: s for s in load_seasons(include_in_progress=True)}
-    season = seasons.get(args.year)
-    if not season:
-        sys.exit(f"No season file for {args.year}.")
-
+    season, franchises = load_season(args.year)
     state = week_state(season, args.week)
     if state == "complete":
         sys.exit(f"{args.year} week {args.week} is complete — write a recap "
@@ -275,50 +246,18 @@ def main():
         sys.exit(f"No matchups known for {args.year} week {args.week} yet — "
                  f"import the schedule first.")
 
-    profiles = yaml.safe_load(PROFILES_PATH.read_text()) if PROFILES_PATH.exists() else {}
-    records = (yaml.safe_load(RECORDS_PATH.read_text()) or {}).get("records", []) if RECORDS_PATH.exists() else []
     scaffold_page(args.year, args.week)   # ensure the page exists
-
-    # Per-player projections from the roster snapshot the importer persisted for
-    # this week (data/rosters/<year>-week-<nn>.yml). Read from disk — no live fetch.
-    week_rosters = load_week_rosters(args.year, args.week, franchises)
-    rosters = (week_roster_context(week_rosters, want_actual=False, week=args.week)
-               if week_rosters else None)
-    projections = load_projections(args.year, franchises)
-    # NFL kickoff windows (data/nfl_schedule/<year>.yml): who plays Thursday night,
-    # who's left for Monday — the order the week will unfold in.
-    windows = week_windows(load_nfl_schedule(args.year), args.week)
-    by_window = ({fid: lineup_by_window(e["starters"], windows, value="proj")
-                  for fid, e in rosters.items()} if windows and rosters else {})
-    ctx = {
-        "rosters": rosters,
-        "windows": windows,
-        "by_window": by_window,
-        "spotlight": spotlight(by_window, windows, lambda f: short_name_of(f, franchises)),
-        "strength": perceived_strength(rosters, franchises) if rosters else [],
-        "byes": bye_watch(rosters, franchises),
-        "form": team_form(season, franchises, args.week, projections),
-        "standings": standings_snapshot(season, franchises),
-        # Last week plus this one: moves made going into the week (pre-kickoff
-        # trades and pickups) are the freshest preview material.
-        "moves": recent_moves(season, franchises, max(0, args.week - 1), args.week),
-        "bests": league_bests(records),
-        "starting_slots": _starting_slots(args.year),
-    }
-    if not rosters:
-        print("NOTE: no roster snapshot for this week (data/rosters/"
-              f"{args.year}-week-{args.week:02d}.yml missing) — facts omit projected "
-              "lineups. Re-run the importer for this week.", file=sys.stderr)
-
-    PROMPT_DIR.mkdir(parents=True, exist_ok=True)
-    facts_path = PROMPT_DIR / f"{args.year}-week-{args.week:02d}.preview.data.md"
-    facts_path.write_text(
-        data_block(args.year, args.week, games, season, franchises, profiles, ctx),
-        encoding="utf-8")
+    ctx = week_context(season, franchises, args.week, actual=False)
+    ctx.update(
+        strength=perceived_strength(ctx["rosters"], franchises) if ctx["rosters"] else [],
+        form=team_form(season, franchises, args.week, load_projections(args.year, franchises)),
+        starting_slots=_starting_slots(args.year))
+    facts = write_facts(f"{args.year}-week-{args.week:02d}.preview", data_block(
+        args.year, args.week, games, season, franchises, built("owner_profiles"), ctx))
 
     spec_rel = AGENT_SPEC.relative_to(ROOT)
     print(f"Week {args.week}, {args.year} ({state}): {len(games)} matchup(s).", file=sys.stderr)
-    print(f"  facts: {facts_path.relative_to(ROOT)}", file=sys.stderr)
+    print(f"  facts: {facts}", file=sys.stderr)
     print(f"\nNext: point your agent at {spec_rel} and ask it to write the Week "
           f"{args.week} preview. It reads the facts file above plus the season's prior "
           "editions from docs/seasons/. Paste its reply under \"The Preview\" on the "

@@ -43,8 +43,8 @@ page can show each part on its own line.
 
 from itertools import product
 
-from .data import game_final
-from .odds import (Params, clinched_top, eliminated_top, complete_through,
+from .state import complete_through, game_final, regular_weeks
+from .odds import (Params, clinched_top, eliminated_top,
                    played_games, simulate, strengths, team_scores)
 from .playoff_order import _league_seeds
 
@@ -54,7 +54,7 @@ SACKO_BYE_SEEDS = (11, 12)
 
 
 def _reg_games(season):
-    reg = season.get("weeks_in_regular_season") or 14
+    reg = regular_weeks(season)
     return [m for m in season.get("matchups") or []
             if 1 <= (m.get("week") or 0) <= reg and not m.get("playoff")]
 
@@ -122,7 +122,7 @@ def _totals(season, final_only):
 
 
 def _season_over(season):
-    reg = season.get("weeks_in_regular_season") or 14
+    reg = regular_weeks(season)
     return complete_through(season) >= reg
 
 
@@ -251,7 +251,7 @@ class Finishes:
                                 (m["away"], m["away_score"], m["home_score"])):
                     base_res[(m["week"], f)] = 1.0 if a > b else 0.5 if a == b else 0.0
         self.base_res = base_res
-        self.reg = season.get("weeks_in_regular_season") or 14
+        self.reg = regular_weeks(season)
         self.sims = []
         simulate(season, strength, params or Params(), n=n, seed=seed, live=live,
                  observe=self._observe)

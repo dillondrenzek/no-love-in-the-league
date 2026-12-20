@@ -24,10 +24,9 @@ short leaderboard table. The record's own top-level fields mirror `leaders[0]`.
 automatically as richer data (scores) is added.
 """
 
-from .data import (name_of, short_name_of, season_trades_complete,
-                   season_transactions_known, countable_matchups, complete_weeks)
-from .state import is_in_progress
-from .standings import get_standings, parse_record
+from .data import countable_matchups, season_transactions_known, short_name_of
+from .state import complete_weeks, is_in_progress
+from .standings import get_standings, win_pct
 from .overrides import co_champions, meaningless_keys, matchup_key
 
 # Record-book sections, in display order. Each record carries a `section` so the
@@ -36,15 +35,9 @@ SEC_TITLES = "Titles"
 SEC_STANDINGS = "Standings"
 SEC_SCORING = "Scoring"
 SEC_MOVES = "Roster & Draft"
-SECTION_ORDER = [SEC_TITLES, SEC_STANDINGS, SEC_SCORING, SEC_MOVES]
 
 # How many rows each record's leaderboard shows: the holder plus runners-up.
 LEADER_N = 5
-
-
-def _win_pct(w, l, t):
-    games = w + l + t
-    return (w + 0.5 * t) / games if games else 0.0
 
 
 def _leader(value, *, team=None, owner_name=None, owner_id=None, season=None,
@@ -122,7 +115,7 @@ def _standings_records(seasons, franchises, overrides, live_seasons=None):
         return []
 
     def wp(r):
-        return _win_pct(r["wins"], r["losses"], r["ties"])
+        return win_pct(r["wins"], r["losses"], r["ties"])
 
     def std_leader(yr, r):
         return _leader(r["record"], team=r["name"],
@@ -272,7 +265,7 @@ def _most_transactions_in_season(seasons, franchises):
 def _team_games(seasons, overrides):
     for season in seasons:
         year = season["season"]
-        skip = meaningless_keys(season, overrides)
+        skip = meaningless_keys(season)
         for m in countable_matchups(season):    # complete-week games only
             if matchup_key(m) in skip:
                 continue

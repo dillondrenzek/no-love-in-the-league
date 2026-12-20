@@ -38,24 +38,11 @@ def _starters(year, week):
 
 
 @functools.lru_cache(maxsize=None)
-def _proj_cached(year, week, mode):
-    weeks = [week] if mode == "next" else range(1, week + 1)
-    per = [p for p in (_starters(year, w) for w in weeks) if p]
-    if not per:
-        return None
-    return {f: statistics.mean(p[f] for p in per if f in p) for f in per[-1]}
-
-
-def _proj(year, week, franchises, mode):
-    return _proj_cached(year, week, mode)
-
-
-def _proj_uncached(year, week, franchises, mode):
+def _proj(year, week, mode):
     """Starter projections entering `week`: that week's snapshot ('next'), or the
     average over weeks 1..week ('avg', smooths bye-week dips)."""
     weeks = [week] if mode == "next" else range(1, week + 1)
-    per = [starter_projection(load_week_rosters(year, w, franchises)) for w in weeks]
-    per = [p for p in per if p]
+    per = [p for p in (_starters(year, w) for w in weeks) if p]
     if not per:
         return None
     return {f: statistics.mean(p[f] for p in per if f in p) for f in per[-1]}
@@ -71,7 +58,7 @@ def fit(seasons, franchises):
                 err = {k: [] for k in cuts}
                 for s in seasons:
                     for k in cuts:
-                        proj = _proj(s["season"], k + 1, franchises, mode) if pw else None
+                        proj = _proj(s["season"], k + 1, mode) if pw else None
                         err[k] += rest_of_season_errors(s, k, p, proj)
                 rmse = {k: statistics.mean(e * e for e in v) ** .5 for k, v in err.items()}
                 rows.append((statistics.mean(rmse.values()), mode, tau, pw, rmse))
@@ -97,7 +84,7 @@ def grade(seasons, franchises, params, mode, sims):
         for s in seasons:
             actual = actual_outcomes(s, corrected_standings(s))
             t = truncate(s, k)
-            proj = _proj(s["season"], k + 1, franchises, mode) if params.proj_weight else None
+            proj = _proj(s["season"], k + 1, mode) if params.proj_weight else None
             _, pm = forecast(t, params, proj, n=sims, seed=k)
             _, pc = forecast(t, coin, None, n=sims, seed=k)
             for o in OUTCOMES:

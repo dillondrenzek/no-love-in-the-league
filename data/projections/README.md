@@ -1,7 +1,7 @@
 # Weekly projection snapshots
 
 One file per week: `<year>-week-<nn>.yml`, written by
-`scripts/snapshot_projections.py` (run automatically by the
+`scripts/update.sh projections` (run automatically by the
 **Weekly projection snapshot** GitHub Action on Thursday afternoons, before any
 game is played).
 
@@ -21,6 +21,5 @@ projections:
     projected: 118.4
 ```
 
-Nothing consumes these yet — they're captured now so the data accumulates for a
-future "vs. projections" stat. They are independent of `data/seasons/*.yml`; the
-importer never touches them.
+The week pages grade results against these, and the recaps quote them. They're
+separate from `data/seasons/*.yml`, so no later import can lose one.

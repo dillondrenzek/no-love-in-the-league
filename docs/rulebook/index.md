@@ -8,7 +8,7 @@ permalink: /rulebook/
      generated from ESPN league data: the "Scoring & rosters" table and the
      "Rule changes" log at the bottom both render docs/_data/rules.yml (built by
      scripts/generate_rules.py from data/settings.yml). Refresh those once a year
-     with scripts/refresh_rules.sh. See ARCHITECTURE.md → "Yearly: rules". -->
+     with scripts/update.sh rules. See ARCHITECTURE.md → "Rules". -->
 
 _House rules — the things we do that [ESPN](https://fantasy.espn.com/football/league/settings?leagueId=236302&seasonId=2026&view=summary) doesn't enforce on its own._
 

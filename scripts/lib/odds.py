@@ -28,7 +28,8 @@ import statistics
 from itertools import combinations
 from dataclasses import dataclass
 
-from .data import game_final, short_name_of
+from .data import short_name_of
+from .state import complete_through, game_final, regular_weeks
 from .nfl_schedule import parse_kickoff
 from .render import warm_heat, heat_color
 from .playoff_order import six_team_playoff
@@ -67,7 +68,7 @@ class Params:
 
 def played_games(season, before_week=None):
     """Completed regular-season games (optionally only weeks < before_week)."""
-    reg = season.get("weeks_in_regular_season") or 14
+    reg = regular_weeks(season)
     out = []
     for m in season.get("matchups") or []:
         w = m.get("week") or 0
@@ -79,20 +80,6 @@ def played_games(season, before_week=None):
             continue
         out.append(m)
     return out
-
-
-def complete_through(season):
-    """The last regular-season week whose every game is final (0 if none)."""
-    reg = season.get("weeks_in_regular_season") or 14
-    last = 0
-    for w in range(1, reg + 1):
-        games = [m for m in season.get("matchups") or [] if m.get("week") == w]
-        if games and all(m.get("home_score") is not None and game_final(m)
-                         for m in games):
-            last = w
-        else:
-            break
-    return last
 
 
 def team_scores(games):
@@ -176,7 +163,7 @@ def live_week(season, rosters, schedule, now):
     lib.data.load_nfl_schedule. None when there's no live week, or no rosters or
     kickoff times to split it with — the forecast then waits for the week to go
     final, as before."""
-    reg = season.get("weeks_in_regular_season") or 14
+    reg = regular_weeks(season)
     week = complete_through(season) + 1
     games = [m for m in season.get("matchups") or []
              if m.get("week") == week and not m.get("playoff")]
@@ -221,7 +208,7 @@ def simulate(season, strength, params, n=10000, seed=0, live=None, observe=None)
     rooting guide learns which results matter to whom. It doesn't change the
     simulation, so the same seed gives the same odds with or without it."""
     teams = sorted(season.get("teams") or {})
-    reg = season.get("weeks_in_regular_season") or 14
+    reg = regular_weeks(season)
     played = played_games(season)
     played_keys = {(m["week"], m["home"]) for m in played}
     remaining = [m for m in season.get("matchups") or []
@@ -427,7 +414,7 @@ def clinch_status(season):
 
     A Sacko bye is a bottom-two finish, so a team is safe from it once it has
     clinched a top-10 spot by record."""
-    reg = season.get("weeks_in_regular_season") or 14
+    reg = regular_weeks(season)
     played = played_games(season)
     played_keys = {(m["week"], m["home"]) for m in played}
     wins = dict.fromkeys(season.get("teams") or {}, 0)
@@ -474,7 +461,7 @@ def wildcard_gaps(season):
     cushion, '105.1 (+21.0)' (they could score 21 less per game and still pass
     the 6th seed), dimmed since they're in on record for now. With no games
     left the gap is fixed, so it shows '—'."""
-    reg = season.get("weeks_in_regular_season") or 14
+    reg = regular_weeks(season)
     played = played_games(season)
     played_keys = {(m["week"], m["home"]) for m in played}
     teams = list(season.get("teams") or {})
@@ -581,7 +568,7 @@ def rooting_guide(season, strength, params, franchises, n=10000, seed=0, live=No
     on the points gap, since every point counts in that race. A team with
     nothing left to decide gets `settled` text instead. {} after the regular
     season's last week."""
-    reg = season.get("weeks_in_regular_season") or 14
+    reg = regular_weeks(season)
     week = (live or {}).get("week") or complete_through(season) + 1
     if week > reg:
         return {}
@@ -714,7 +701,7 @@ def as_of_now(season):
     unplayed, so a 0-0 game before kickoff isn't a tie. Returns (season, week),
     `week` being the live week counted (None when no game is in progress, in which
     case the season comes back unchanged)."""
-    reg = season.get("weeks_in_regular_season") or 14
+    reg = regular_weeks(season)
     week, ms = None, []
     for m in season.get("matchups") or []:
         w = m.get("week") or 0
@@ -835,7 +822,7 @@ def forecast_rows(season, franchises, strength, result, prev=None, now=None):
 def truncate(season, through_week):
     """A copy of `season` as it stood after `through_week` regular-season weeks:
     later games lose their scores, the playoffs haven't happened."""
-    reg = season.get("weeks_in_regular_season") or 14
+    reg = regular_weeks(season)
     ms = []
     for m in season.get("matchups") or []:
         w = m.get("week") or 0
@@ -874,7 +861,7 @@ def rest_of_season_errors(season, through_week, params, proj=None):
     each team's *actual* average over the rest of the regular season. Returns a
     list of (predicted - actual) per team — the score-level fitting signal, which
     uses every past season (no bracket needed)."""
-    reg = season.get("weeks_in_regular_season") or 14
+    reg = regular_weeks(season)
     teams = sorted(season.get("teams") or {})
     before = team_scores(played_games(season, before_week=through_week + 1))
     after = {}

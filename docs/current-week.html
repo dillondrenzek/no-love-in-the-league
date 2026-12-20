@@ -10,22 +10,7 @@ real week page, regenerated on every deploy so it tracks the live week. It's
 marked noindex so search engines index the dated week page (the real content),
 not this stub, while still following through to it.
 {%- endcomment -%}
-{%- assign cur_week = 0 -%}
-{%- assign cur_year = "" -%}
-{%- for w in site.data.weeks -%}
-  {%- assign wd = w[1] -%}
-  {%- if wd.state == "in_progress" or wd.state == "complete" -%}
-    {%- if wd.week > cur_week -%}
-      {%- assign cur_week = wd.week -%}
-      {%- assign cur_year = w[0] | split: "-" | first -%}
-    {%- endif -%}
-  {%- endif -%}
-{%- endfor -%}
-{%- if cur_week > 0 -%}
-  {%- assign target = "/seasons/" | append: cur_year | append: "/week-" | append: cur_week | append: "/" | relative_url -%}
-{%- else -%}
-  {%- assign target = "/seasons/2026/" | relative_url -%}
-{%- endif -%}
+{%- assign target = site.data.now.url | relative_url -%}
 <!doctype html>
 <html lang="en">
 <head>

@@ -9,7 +9,7 @@ seasons that have matchups (level 2).
 from .data import (name_of, short_name_of, season_trades_complete,
                    season_transactions_known, countable_matchups,
                    trade_asset_label)
-from .standings import get_standings, provisional_standings
+from .standings import get_standings, provisional_standings, win_pct
 from .state import is_in_progress, state_of, state_at_least
 from .overrides import co_champions, meaningless_keys, matchup_key
 from .playoff_order import shiva_teams
@@ -93,7 +93,7 @@ def compute_profiles(seasons, franchises, overrides=None, trade_seasons=None):
             standings_rows = provisional_standings(season, franchises)
         rows = {r["id"]: r for r in standings_rows}
         co = set(co_champions(year, overrides))
-        skip = meaningless_keys(season, overrides)
+        skip = meaningless_keys(season)
         team_count = len(rows)
 
         for fid, r in rows.items():
@@ -248,11 +248,6 @@ def empty_profile(fid, franchises):
              seasons_count=0, tx_per_year=0.0)
     p["reg"]["win_pct"] = 0.0
     return p
-
-
-def win_pct(w, l, t):
-    games = w + l + t
-    return (w + 0.5 * t) / games if games else 0.0
 
 
 def rec_str(w, l, t):

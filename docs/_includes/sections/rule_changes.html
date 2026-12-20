@@ -23,5 +23,5 @@ until settings have been imported. Reads site.data.rules.changes.
 {%- elsif site.data.rules.current -%}
 <p class="empty-state">No scoring or roster changes on record across the imported seasons.</p>
 {%- else -%}
-<p class="empty-state">Settings haven't been imported yet — run <code>scripts/import_settings.py</code> and rebuild to populate this log.</p>
+<p class="empty-state">Settings haven't been imported yet — run <code>scripts/update.sh rules</code> and rebuild to populate this log.</p>
 {%- endif -%}
