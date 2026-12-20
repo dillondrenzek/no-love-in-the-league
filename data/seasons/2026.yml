@@ -4,7 +4,7 @@
 
 season: 2026
 source: the-league-espn-api
-updated_at: 2026-12-20T02:48:30+00:00
+updated_at: 2026-12-20T09:49:26+00:00
 weeks_in_regular_season: 14
 
 # Lifecycle state (see design/season-state.md) — the site renders off this,
@@ -174,10 +174,10 @@ matchups:
   - { week: 14, home: sturmanator15, away: alexandra, home_score: 150.4, away_score: 106.2, playoff: false }
   - { week: 14, home: whowonthelastsuperbowl, away: gganoom, home_score: 83.7, away_score: 125.3, playoff: false }
   - { week: 14, home: zachzoske, away: jackperkins74, home_score: 111.3, away_score: 92.2, playoff: false }
-  - { week: 15, home: alexandra, away: purpsworth, home_score: 5.1, away_score: 15.9, playoff: true, final: false, home_proj: 96.58, away_proj: 123.12 }
-  - { week: 15, home: lukstein, away: theoceanpulse, home_score: 51.9, away_score: 2.8, playoff: true, final: false, home_proj: 104.7, away_proj: 115.64 }
-  - { week: 15, home: schirmerj, away: shawne2520997, home_score: 51.1, away_score: 6.7, playoff: true, final: false, home_proj: 114.84, away_proj: 116.41 }
-  - { week: 15, home: sturmanator15, away: kevbots22, home_score: 46.6, away_score: 1.0, playoff: true, final: false, home_proj: 137.65, away_proj: 129.31 }
+  - { week: 15, home: alexandra, away: purpsworth, home_score: 5.1, away_score: 20.2, playoff: true, final: false, home_proj: 96.58, away_proj: 123.12 }
+  - { week: 15, home: lukstein, away: theoceanpulse, home_score: 58.8, away_score: 2.8, playoff: true, final: false, home_proj: 104.7, away_proj: 115.64 }
+  - { week: 15, home: schirmerj, away: shawne2520997, home_score: 77.3, away_score: 14.5, playoff: true, final: false, home_proj: 114.84, away_proj: 116.41 }
+  - { week: 15, home: sturmanator15, away: kevbots22, home_score: 61.1, away_score: 7.0, playoff: true, final: false, home_proj: 137.65, away_proj: 129.31 }
   - { week: 15, home: whowonthelastsuperbowl, away: gganoom, home_score: 15.2, away_score: 32.7, playoff: true, final: false, home_proj: 108.9, away_proj: 132.05 }
 
 # Completed trades this season (franchise-keyed). ESPN reveals a trade's
@@ -189,7 +189,7 @@ matchups:
 # franchises whose manager cookie was merged: their count is EXACT even
 # in an incomplete season (an undetailed trade is one they weren't in),
 # while everyone else's count is a floor ('at least N'). Feed managers'
-# cookies one at a time (import_espn.py --cookies FILE) to fill gaps — each
+# cookies one at a time (update.sh trades --cookies FILE) to fill gaps — each
 # trade's `id` is ESPN's trade id, used to merge imports without clobbering.
 # FAAB isn't in ESPN's trade feed: to record it, add an asset to that trade
 # by hand — `- {from: <giver fid>, to: <receiver fid>, faab: 5}`. It renders
