@@ -1,6 +1,6 @@
 season: 2026
 week: 15
-captured_at: '2026-12-21T11:21:08+00:00'
+captured_at: '2026-12-21T20:34:53+00:00'
 rosters:
 - manager_id: '{1C08B299-B471-49F1-88B2-99B47149F176}'
   team_id: 1
@@ -1031,7 +1031,7 @@ rosters:
     starter: true
     proj: 10.53
     actual: 2.0
-    injury: ''
+    injury: OUT
     pro_team: WSH
     bye_week: 7
   - player: Raheim Sanders
@@ -1511,7 +1511,7 @@ rosters:
     starter: false
     proj: 8.39
     actual: 3.6
-    injury: ''
+    injury: QUESTIONABLE
     pro_team: MIA
     bye_week: 6
   - player: Chig Okonkwo
