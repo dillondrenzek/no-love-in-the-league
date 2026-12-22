@@ -4,7 +4,7 @@
 
 season: 2026
 source: the-league-espn-api
-updated_at: 2026-12-22T06:42:48+00:00
+updated_at: 2026-12-22T15:24:55+00:00
 weeks_in_regular_season: 14
 
 # Lifecycle state (see design/season-state.md) — the site renders off this,
@@ -174,11 +174,17 @@ matchups:
   - { week: 14, home: sturmanator15, away: alexandra, home_score: 150.4, away_score: 106.2, playoff: false }
   - { week: 14, home: whowonthelastsuperbowl, away: gganoom, home_score: 83.7, away_score: 125.3, playoff: false }
   - { week: 14, home: zachzoske, away: jackperkins74, home_score: 111.3, away_score: 92.2, playoff: false }
-  - { week: 15, home: alexandra, away: purpsworth, home_score: 119.2, away_score: 84.2, playoff: true, final: false, home_proj: 96.57, away_proj: 123.05 }
-  - { week: 15, home: lukstein, away: theoceanpulse, home_score: 105.0, away_score: 68.5, playoff: true, final: false, home_proj: 104.65, away_proj: 115.56 }
-  - { week: 15, home: schirmerj, away: shawne2520997, home_score: 126.4, away_score: 116.2, playoff: true, final: false, home_proj: 115.01, away_proj: 116.92 }
-  - { week: 15, home: sturmanator15, away: kevbots22, home_score: 148.1, away_score: 175.7, playoff: true, final: false, home_proj: 137.65, away_proj: 134.61 }
-  - { week: 15, home: whowonthelastsuperbowl, away: gganoom, home_score: 85.4, away_score: 108.9, playoff: true, final: false, home_proj: 109.54, away_proj: 131.99 }
+  - { week: 15, home: alexandra, away: purpsworth, home_score: 119.2, away_score: 84.2, playoff: true }
+  - { week: 15, home: lukstein, away: theoceanpulse, home_score: 105.0, away_score: 68.5, playoff: true }
+  - { week: 15, home: schirmerj, away: shawne2520997, home_score: 126.4, away_score: 116.2, playoff: true }
+  - { week: 15, home: sturmanator15, away: kevbots22, home_score: 148.1, away_score: 175.7, playoff: true }
+  - { week: 15, home: whowonthelastsuperbowl, away: gganoom, home_score: 85.4, away_score: 108.9, playoff: true }
+  - { week: 16, home: jackperkins74, away: kevbots22, playoff: true, played: false, home_proj: 126.74, away_proj: 126.34 }
+  - { week: 16, home: lukstein, away: purpsworth, playoff: true, played: false, home_proj: 104.04, away_proj: 88.64 }
+  - { week: 16, home: schirmerj, away: alexandra, playoff: true, played: false, home_proj: 91.1, away_proj: 95.13 }
+  - { week: 16, home: sturmanator15, away: whowonthelastsuperbowl, playoff: true, played: false, home_proj: 137.72, away_proj: 103.92 }
+  - { week: 16, home: theoceanpulse, away: shawne2520997, playoff: true, played: false, home_proj: 107.75, away_proj: 123.83 }
+  - { week: 16, home: zachzoske, away: gganoom, playoff: true, played: false, home_proj: 134.35, away_proj: 122.69 }
 
 # Completed trades this season (franchise-keyed). ESPN reveals a trade's
 # contents only to its participants, so trades no merged account was in
