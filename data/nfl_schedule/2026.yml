@@ -244,12 +244,11 @@ games:
   - { week: 16, kickoff: '2026-12-28T01:20:00Z', away: 'JAX', home: 'DAL' }
   - { week: 16, kickoff: '2026-12-29T01:15:00Z', away: 'NYG', home: 'DET' }
   - { week: 17, kickoff: '2027-01-01T01:15:00Z', away: 'BAL', home: 'CIN' }
-  - { week: 17, kickoff: '2027-01-03T08:01:00Z', away: 'DEN', home: 'NE' }
-  - { week: 17, kickoff: '2027-01-03T08:01:00Z', away: 'KC', home: 'LAC' }
-  - { week: 17, kickoff: '2027-01-03T08:01:00Z', away: 'LAR', home: 'TB' }
-  - { week: 17, kickoff: '2027-01-03T08:01:00Z', away: 'WSH', home: 'JAX' }
+  - { week: 17, kickoff: '2027-01-02T21:30:00Z', away: 'WSH', home: 'JAX' }
+  - { week: 17, kickoff: '2027-01-03T01:00:00Z', away: 'KC', home: 'LAC' }
   - { week: 17, kickoff: '2027-01-03T18:00:00Z', away: 'BUF', home: 'MIA' }
   - { week: 17, kickoff: '2027-01-03T18:00:00Z', away: 'IND', home: 'CLE' }
+  - { week: 17, kickoff: '2027-01-03T18:00:00Z', away: 'LAR', home: 'TB' }
   - { week: 17, kickoff: '2027-01-03T18:00:00Z', away: 'MIN', home: 'NYJ' }
   - { week: 17, kickoff: '2027-01-03T18:00:00Z', away: 'NO', home: 'ATL' }
   - { week: 17, kickoff: '2027-01-03T18:00:00Z', away: 'NYG', home: 'DAL' }
@@ -257,7 +256,8 @@ games:
   - { week: 17, kickoff: '2027-01-03T18:00:00Z', away: 'SEA', home: 'CAR' }
   - { week: 17, kickoff: '2027-01-03T21:05:00Z', away: 'LV', home: 'ARI' }
   - { week: 17, kickoff: '2027-01-03T21:25:00Z', away: 'DET', home: 'CHI' }
-  - { week: 17, kickoff: '2027-01-04T01:20:00Z', away: 'PHI', home: 'SF' }
+  - { week: 17, kickoff: '2027-01-03T21:25:00Z', away: 'PHI', home: 'SF' }
+  - { week: 17, kickoff: '2027-01-04T01:20:00Z', away: 'DEN', home: 'NE' }
   - { week: 17, kickoff: '2027-01-05T01:15:00Z', away: 'HOU', home: 'GB' }
   - { week: 18, kickoff: '2027-01-10T08:01:00Z', away: 'ATL', home: 'CAR' }
   - { week: 18, kickoff: '2027-01-10T08:01:00Z', away: 'CHI', home: 'MIN' }
