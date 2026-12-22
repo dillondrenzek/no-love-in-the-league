@@ -274,8 +274,8 @@ def short_name_of(franchise_id, franchises):
 
 
 def countable_matchups(season):
-    """Games that count toward season standings / records / head-to-head: every
-    game in a complete week (all such games are final by definition)."""
+    """Every game in a complete week, as ESPN scheduled it. For which playoff games
+    count toward records and head-to-head, see lib.playoffs.counted_games."""
     complete = complete_weeks(season)
     return [m for m in (season.get("matchups") or []) if m.get("week") in complete]
 

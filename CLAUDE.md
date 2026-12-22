@@ -56,8 +56,8 @@ Raw data comes from **`the-league-espn-api`** (repo `espn-fantasy-cli`), but it
 is an **import-time dependency only**: `scripts/import_espn.py` pulls a season
 into `data/seasons/*.yml`, and that's it. `build.py` does **not** call the CLI —
 the site builds fine without it installed, computing its own stats from the
-stored YAML and layering league-specific overrides (co-champions, "meaningless"
-games, Shiva/Sacko naming, season-lifecycle gating).
+stored YAML and layering league-specific overrides (co-champions, ESPN's extra
+playoff games, Shiva/Sacko naming, season-lifecycle gating).
 
 The CLI also *offers* multi-year analytics views (`franchises`, `h2h`,
 `records`), but the site deliberately does **not** consume them at build time.
