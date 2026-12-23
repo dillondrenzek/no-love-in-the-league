@@ -4,7 +4,7 @@
 
 season: 2026
 source: the-league-espn-api
-updated_at: 2026-12-23T11:13:16+00:00
+updated_at: 2026-12-23T18:24:04+00:00
 weeks_in_regular_season: 14
 
 # Lifecycle state (see design/season-state.md) — the site renders off this,
@@ -179,12 +179,12 @@ matchups:
   - { week: 15, home: schirmerj, away: shawne2520997, home_score: 126.4, away_score: 116.2, playoff: true }
   - { week: 15, home: sturmanator15, away: kevbots22, home_score: 148.1, away_score: 175.7, playoff: true }
   - { week: 15, home: whowonthelastsuperbowl, away: gganoom, home_score: 85.4, away_score: 108.9, playoff: true }
-  - { week: 16, home: jackperkins74, away: kevbots22, playoff: true, played: false, home_proj: 126.74, away_proj: 113.34 }
-  - { week: 16, home: lukstein, away: purpsworth, playoff: true, played: false, home_proj: 103.7, away_proj: 100.06 }
-  - { week: 16, home: schirmerj, away: alexandra, playoff: true, played: false, home_proj: 91.1, away_proj: 94.69 }
-  - { week: 16, home: sturmanator15, away: whowonthelastsuperbowl, playoff: true, played: false, home_proj: 137.74, away_proj: 103.92 }
-  - { week: 16, home: theoceanpulse, away: shawne2520997, playoff: true, played: false, home_proj: 108.94, away_proj: 124.7 }
-  - { week: 16, home: zachzoske, away: gganoom, playoff: true, played: false, home_proj: 134.41, away_proj: 122.69 }
+  - { week: 16, home: jackperkins74, away: kevbots22, playoff: true, played: false, home_proj: 129.62, away_proj: 126.34 }
+  - { week: 16, home: lukstein, away: purpsworth, playoff: true, played: false, home_proj: 103.7, away_proj: 108.33 }
+  - { week: 16, home: schirmerj, away: alexandra, playoff: true, played: false, home_proj: 91.1, away_proj: 95.1 }
+  - { week: 16, home: sturmanator15, away: whowonthelastsuperbowl, playoff: true, played: false, home_proj: 137.74, away_proj: 104.37 }
+  - { week: 16, home: theoceanpulse, away: shawne2520997, playoff: true, played: false, home_proj: 108.87, away_proj: 126.91 }
+  - { week: 16, home: zachzoske, away: gganoom, playoff: true, played: false, home_proj: 134.96, away_proj: 122.69 }
 
 # Completed trades this season (franchise-keyed). ESPN reveals a trade's
 # contents only to its participants, so trades no merged account was in
