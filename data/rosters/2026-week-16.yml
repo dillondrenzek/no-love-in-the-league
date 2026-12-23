@@ -1,6 +1,6 @@
 season: 2026
 week: 16
-captured_at: '2026-12-22T21:10:02+00:00'
+captured_at: '2026-12-23T03:59:12+00:00'
 rosters:
 - manager_id: '{1C08B299-B471-49F1-88B2-99B47149F176}'
   team_id: 1
@@ -643,7 +643,7 @@ rosters:
     starter: false
     proj: 6.75
     actual: null
-    injury: ''
+    injury: QUESTIONABLE
     pro_team: WSH
     bye_week: 7
   - player: Tank Dell
@@ -743,7 +743,7 @@ rosters:
     starter: false
     proj: 8.98
     actual: null
-    injury: ''
+    injury: QUESTIONABLE
     pro_team: MIN
     bye_week: 6
   - player: Khalil Shakir
@@ -1028,7 +1028,7 @@ rosters:
     bye_week: 8
   - player: Drew Stevens
     pos: K
-    starter: true
+    starter: false
     proj: 0.0
     actual: null
     injury: INJURY_RESERVE
@@ -1091,7 +1091,7 @@ rosters:
     starter: true
     proj: 9.34
     actual: null
-    injury: ''
+    injury: QUESTIONABLE
     pro_team: MIN
     bye_week: 6
   - player: Stefon Diggs
@@ -1099,7 +1099,7 @@ rosters:
     starter: true
     proj: 8.06
     actual: null
-    injury: ''
+    injury: QUESTIONABLE
     pro_team: WSH
     bye_week: 7
   - player: Brandon Aubrey
@@ -1159,7 +1159,7 @@ rosters:
     starter: true
     proj: 13.52
     actual: null
-    injury: ''
+    injury: QUESTIONABLE
     pro_team: GB
     bye_week: 11
   - player: Colston Loveland
@@ -1403,7 +1403,7 @@ rosters:
     starter: false
     proj: 13.48
     actual: null
-    injury: ''
+    injury: QUESTIONABLE
     pro_team: CIN
     bye_week: 6
   - player: Pat Bryant
@@ -1468,7 +1468,7 @@ rosters:
     bye_week: 8
   - player: Brenton Strange
     pos: TE
-    starter: false
+    starter: true
     proj: 5.65
     actual: null
     injury: ''
@@ -1516,7 +1516,7 @@ rosters:
     bye_week: 6
   - player: Chig Okonkwo
     pos: TE
-    starter: true
+    starter: false
     proj: 5.14
     actual: null
     injury: ''

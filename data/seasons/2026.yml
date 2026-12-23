@@ -4,7 +4,7 @@
 
 season: 2026
 source: the-league-espn-api
-updated_at: 2026-12-22T21:09:54+00:00
+updated_at: 2026-12-23T03:59:06+00:00
 weeks_in_regular_season: 14
 
 # Lifecycle state (see design/season-state.md) — the site renders off this,
@@ -183,7 +183,7 @@ matchups:
   - { week: 16, home: lukstein, away: purpsworth, playoff: true, played: false, home_proj: 103.7, away_proj: 87.87 }
   - { week: 16, home: schirmerj, away: alexandra, playoff: true, played: false, home_proj: 91.1, away_proj: 94.69 }
   - { week: 16, home: sturmanator15, away: whowonthelastsuperbowl, playoff: true, played: false, home_proj: 137.74, away_proj: 103.92 }
-  - { week: 16, home: theoceanpulse, away: shawne2520997, playoff: true, played: false, home_proj: 108.94, away_proj: 123.74 }
+  - { week: 16, home: theoceanpulse, away: shawne2520997, playoff: true, played: false, home_proj: 108.94, away_proj: 124.25 }
   - { week: 16, home: zachzoske, away: gganoom, playoff: true, played: false, home_proj: 133.45, away_proj: 122.69 }
 
 # Completed trades this season (franchise-keyed). ESPN reveals a trade's
