@@ -4,7 +4,7 @@
 
 season: 2026
 source: the-league-espn-api
-updated_at: 2026-12-23T03:59:06+00:00
+updated_at: 2026-12-23T11:13:16+00:00
 weeks_in_regular_season: 14
 
 # Lifecycle state (see design/season-state.md) — the site renders off this,
@@ -180,11 +180,11 @@ matchups:
   - { week: 15, home: sturmanator15, away: kevbots22, home_score: 148.1, away_score: 175.7, playoff: true }
   - { week: 15, home: whowonthelastsuperbowl, away: gganoom, home_score: 85.4, away_score: 108.9, playoff: true }
   - { week: 16, home: jackperkins74, away: kevbots22, playoff: true, played: false, home_proj: 126.74, away_proj: 113.34 }
-  - { week: 16, home: lukstein, away: purpsworth, playoff: true, played: false, home_proj: 103.7, away_proj: 87.87 }
+  - { week: 16, home: lukstein, away: purpsworth, playoff: true, played: false, home_proj: 103.7, away_proj: 100.06 }
   - { week: 16, home: schirmerj, away: alexandra, playoff: true, played: false, home_proj: 91.1, away_proj: 94.69 }
   - { week: 16, home: sturmanator15, away: whowonthelastsuperbowl, playoff: true, played: false, home_proj: 137.74, away_proj: 103.92 }
-  - { week: 16, home: theoceanpulse, away: shawne2520997, playoff: true, played: false, home_proj: 108.94, away_proj: 124.25 }
-  - { week: 16, home: zachzoske, away: gganoom, playoff: true, played: false, home_proj: 133.45, away_proj: 122.69 }
+  - { week: 16, home: theoceanpulse, away: shawne2520997, playoff: true, played: false, home_proj: 108.94, away_proj: 124.7 }
+  - { week: 16, home: zachzoske, away: gganoom, playoff: true, played: false, home_proj: 134.41, away_proj: 122.69 }
 
 # Completed trades this season (franchise-keyed). ESPN reveals a trade's
 # contents only to its participants, so trades no merged account was in
@@ -447,17 +447,17 @@ keepers:
 transactions_known: true
 transactions:
   alexandra: { adds: 18, drops: 17, moves: 35 }
-  gganoom: { adds: 16, drops: 10, moves: 26 }
-  jackperkins74: { adds: 71, drops: 55, moves: 126 }
+  gganoom: { adds: 18, drops: 12, moves: 30 }
+  jackperkins74: { adds: 72, drops: 56, moves: 128 }
   kevbots22: { adds: 10, drops: 8, moves: 18 }
   lukstein: { adds: 30, drops: 24, moves: 54 }
-  purpsworth: { adds: 19, drops: 10, moves: 29 }
+  purpsworth: { adds: 20, drops: 10, moves: 30 }
   schirmerj: { adds: 26, drops: 25, moves: 51 }
-  shawne2520997: { adds: 42, drops: 33, moves: 75 }
+  shawne2520997: { adds: 44, drops: 35, moves: 79 }
   sturmanator15: { adds: 46, drops: 42, moves: 88 }
   theoceanpulse: { adds: 49, drops: 40, moves: 89 }
   whowonthelastsuperbowl: { adds: 32, drops: 16, moves: 48 }
-  zachzoske: { adds: 62, drops: 44, moves: 106 }
+  zachzoske: { adds: 64, drops: 46, moves: 110 }
 
 # Everyone rostered this season per franchise: the union of drafted players,
 # waiver/FA adds, and trade acquisitions, deduped by player and tagged with
@@ -750,6 +750,10 @@ rosters:
     via: add
     week: 15
     waiver: false
+  - player: Xavier Restrepo
+    via: add
+    week: 16
+    waiver: true
   gganoom:
   - player: Bijan Robinson
     via: draft
@@ -861,6 +865,14 @@ rosters:
   - player: Pat Bryant
     via: add
     week: 14
+    waiver: true
+  - player: Elic Ayomanor
+    via: add
+    week: 16
+    waiver: true
+  - player: Emanuel Wilson
+    via: add
+    week: 16
     waiver: true
   alexandra:
   - player: Ja'Marr Chase
@@ -1198,6 +1210,10 @@ rosters:
   - player: Ted Hurst III
     via: add
     week: 15
+    waiver: true
+  - player: Texans D/ST
+    via: add
+    week: 16
     waiver: true
   schirmerj:
   - player: Christian McCaffrey
@@ -1591,6 +1607,10 @@ rosters:
   - player: Raheim Sanders
     via: add
     week: 15
+    waiver: false
+  - player: Matt Gay
+    via: add
+    week: 16
     waiver: false
   sturmanator15:
   - player: Jaxon Smith-Njigba
@@ -2052,6 +2072,14 @@ rosters:
   - player: Josh Williams
     via: add
     week: 15
+    waiver: false
+  - player: Brian Robinson Jr.
+    via: add
+    week: 16
+    waiver: false
+  - player: Saints D/ST
+    via: add
+    week: 16
     waiver: false
   theoceanpulse:
   - player: Omarion Hampton

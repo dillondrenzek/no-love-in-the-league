@@ -1,6 +1,6 @@
 season: 2026
 week: 16
-captured_at: '2026-12-23T03:59:12+00:00'
+captured_at: '2026-12-23T11:13:23+00:00'
 rosters:
 - manager_id: '{1C08B299-B471-49F1-88B2-99B47149F176}'
   team_id: 1
@@ -188,7 +188,7 @@ rosters:
     bye_week: 7
   - player: Browns D/ST
     pos: D/ST
-    starter: true
+    starter: false
     proj: 6.9
     actual: null
     injury: ''
@@ -218,14 +218,6 @@ rosters:
     injury: QUESTIONABLE
     pro_team: ATL
     bye_week: 11
-  - player: Bengals D/ST
-    pos: D/ST
-    starter: false
-    proj: 4.89
-    actual: null
-    injury: ''
-    pro_team: CIN
-    bye_week: 6
   - player: Xavier Hutchinson
     pos: WR
     starter: false
@@ -250,14 +242,22 @@ rosters:
     injury: INJURY_RESERVE
     pro_team: SF
     bye_week: 8
-  - player: Josh Williams
+  - player: Brian Robinson Jr.
     pos: RB
     starter: false
-    proj: 6.87
+    proj: 4.81
     actual: null
     injury: ''
-    pro_team: TB
-    bye_week: 10
+    pro_team: ATL
+    bye_week: 11
+  - player: Saints D/ST
+    pos: D/ST
+    starter: true
+    proj: 7.86
+    actual: null
+    injury: ''
+    pro_team: 'NO'
+    bye_week: 8
 - manager_id: '{D92FE464-BE9C-482A-AFE4-64BE9C882A83}'
   team_id: 3
   team_name: Return of the IDP
@@ -646,14 +646,14 @@ rosters:
     injury: QUESTIONABLE
     pro_team: WSH
     bye_week: 7
-  - player: Tank Dell
+  - player: Xavier Restrepo
     pos: WR
     starter: false
-    proj: 7.22
+    proj: 8.63
     actual: null
-    injury: QUESTIONABLE
-    pro_team: HOU
-    bye_week: 8
+    injury: ''
+    pro_team: TEN
+    bye_week: 9
 - manager_id: '{F2121BF6-458B-47A2-921B-F6458BC7A227}'
   team_id: 7
   team_name: Remember the Nice Guys, ChatGPT
@@ -956,7 +956,7 @@ rosters:
     bye_week: 9
   - player: Jayden Daniels
     pos: QB
-    starter: true
+    starter: false
     proj: 14.08
     actual: null
     injury: ''
@@ -1012,7 +1012,7 @@ rosters:
     bye_week: 13
   - player: Kirk Cousins
     pos: QB
-    starter: false
+    starter: true
     proj: 15.83
     actual: null
     injury: ''
@@ -1026,14 +1026,6 @@ rosters:
     injury: ''
     pro_team: 'NO'
     bye_week: 8
-  - player: Drew Stevens
-    pos: K
-    starter: false
-    proj: 0.0
-    actual: null
-    injury: INJURY_RESERVE
-    pro_team: WSH
-    bye_week: 7
   - player: Raheim Sanders
     pos: RB
     starter: true
@@ -1042,6 +1034,14 @@ rosters:
     injury: ''
     pro_team: CLE
     bye_week: 11
+  - player: Matt Gay
+    pos: K
+    starter: true
+    proj: 10.44
+    actual: null
+    injury: ''
+    pro_team: LV
+    bye_week: 13
 - manager_id: '{08EEAEBF-D2BB-4748-9BEA-E8C1B109FA5F}'
   team_id: 11
   team_name: Trick or Trick It’s Mike Vick
@@ -1326,14 +1326,6 @@ rosters:
     injury: ''
     pro_team: SF
     bye_week: 8
-  - player: Patrick Mahomes
-    pos: QB
-    starter: false
-    proj: 16.17
-    actual: null
-    injury: ''
-    pro_team: KC
-    bye_week: 5
   - player: Broncos D/ST
     pos: D/ST
     starter: true
@@ -1374,14 +1366,6 @@ rosters:
     injury: ''
     pro_team: BAL
     bye_week: 13
-  - player: Malachi Fields
-    pos: WR
-    starter: false
-    proj: 6.42
-    actual: null
-    injury: ''
-    pro_team: NYG
-    bye_week: 8
   - player: Zach Charbonnet
     pos: RB
     starter: true
@@ -1414,6 +1398,22 @@ rosters:
     injury: ''
     pro_team: DEN
     bye_week: 10
+  - player: Emanuel Wilson
+    pos: RB
+    starter: false
+    proj: 6.61
+    actual: null
+    injury: ''
+    pro_team: SEA
+    bye_week: 11
+  - player: Elic Ayomanor
+    pos: WR
+    starter: false
+    proj: 10.08
+    actual: null
+    injury: ''
+    pro_team: TEN
+    bye_week: 9
 - manager_id: '{E5B17EFA-E8A4-46EE-A59C-C19B62FC4F68}'
   team_id: 14
   team_name: Swift kick in the Dak
@@ -1514,14 +1514,6 @@ rosters:
     injury: QUESTIONABLE
     pro_team: MIA
     bye_week: 6
-  - player: Chig Okonkwo
-    pos: TE
-    starter: false
-    proj: 5.14
-    actual: null
-    injury: ''
-    pro_team: WSH
-    bye_week: 7
   - player: Ted Hurst III
     pos: WR
     starter: true
@@ -1538,11 +1530,19 @@ rosters:
     injury: ''
     pro_team: NYJ
     bye_week: 13
-  - player: Jets D/ST
-    pos: D/ST
-    starter: true
-    proj: 6.9
+  - player: Juwan Johnson
+    pos: TE
+    starter: false
+    proj: 7.86
     actual: null
     injury: ''
-    pro_team: NYJ
-    bye_week: 13
+    pro_team: 'NO'
+    bye_week: 8
+  - player: Texans D/ST
+    pos: D/ST
+    starter: true
+    proj: 7.35
+    actual: null
+    injury: ''
+    pro_team: HOU
+    bye_week: 8

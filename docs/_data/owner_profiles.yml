@@ -26,7 +26,7 @@ jackperkins74:
     playoff_apps: 10
     trades: 18
     trades_known: true
-    tx_per_year: 125.7
+    tx_per_year: 125.9
     tx_known: false
     seasons: 13
     best_finish:
@@ -50,7 +50,7 @@ jackperkins74:
     logo: https://g.espncdn.com/lm-static/logo-packs/ffl/BoneHeads-ToddDetwiler/BoneHeads-07a.svg
     finish: 1st
     record: 10-4
-    tx: 126
+    tx: 128
     in_progress: true
     pf: 1790.5
     pa: 1522.6
@@ -815,6 +815,10 @@ jackperkins74:
       via: add
       week: 15
       waiver: false
+    - player: Xavier Restrepo
+      via: add
+      week: 16
+      waiver: true
   - year: 2025
     players:
     - player: Saquon Barkley
@@ -3253,12 +3257,12 @@ jackperkins74:
       cost: R8
       basis: Drafted R10
       ineligible: false
-    - player: Tank Dell
-      pos: WR
-      cost: R8
-      basis: Drafted R10
-      ineligible: false
     - player: Antonio Williams
+      pos: WR
+      cost: R13
+      basis: Undrafted
+      ineligible: false
+    - player: Xavier Restrepo
       pos: WR
       cost: R13
       basis: Undrafted
@@ -3306,7 +3310,7 @@ zachzoske:
     playoff_apps: 6
     trades: 23
     trades_known: true
-    tx_per_year: 113.3
+    tx_per_year: 113.8
     tx_known: false
     seasons: 13
     best_finish:
@@ -3329,7 +3333,7 @@ zachzoske:
     logo: https://www.thedrawplay.com/wp-content/uploads/2021/08/Dolphins-3.png
     finish: 2nd
     record: 10-4
-    tx: 106
+    tx: 110
     in_progress: true
     pf: 1741.6
     pa: 1484.8
@@ -4101,6 +4105,14 @@ zachzoske:
     - player: Josh Williams
       via: add
       week: 15
+      waiver: false
+    - player: Brian Robinson Jr.
+      via: add
+      week: 16
+      waiver: false
+    - player: Saints D/ST
+      via: add
+      week: 16
       waiver: false
   - year: 2025
     players:
@@ -6296,10 +6308,10 @@ zachzoske:
       cost: R7
       basis: Drafted R9
       ineligible: false
-    - player: Josh Williams
+    - player: Brian Robinson Jr.
       pos: RB
-      cost: R13
-      basis: Undrafted
+      cost: R12
+      basis: Drafted R14
       ineligible: false
     - player: Garrett Wilson
       pos: WR
@@ -6351,7 +6363,7 @@ zachzoske:
       cost: R13
       basis: Drafted R15
       ineligible: false
-    - player: Bengals D/ST
+    - player: Saints D/ST
       pos: D/ST
       cost: R13
       basis: Undrafted
@@ -9052,7 +9064,7 @@ gganoom:
     playoff_apps: 2
     trades: 1
     trades_known: true
-    tx_per_year: 29.0
+    tx_per_year: 30.3
     tx_known: true
     seasons: 3
     best_finish:
@@ -9077,7 +9089,7 @@ gganoom:
     logo: https://g.espncdn.com/lm-static/logo-packs/ffl/SmackTalk-LeoEspinosa/u_mad_bro-09.svg
     finish: 4th
     record: 9-5
-    tx: 26
+    tx: 30
     in_progress: true
     pf: 1703.9
     pa: 1406.2
@@ -9326,6 +9338,14 @@ gganoom:
       via: add
       week: 14
       waiver: true
+    - player: Elic Ayomanor
+      via: add
+      week: 16
+      waiver: true
+    - player: Emanuel Wilson
+      via: add
+      week: 16
+      waiver: true
   - year: 2025
     players:
     - player: Ashton Jeanty
@@ -9561,11 +9581,6 @@ gganoom:
       cost: R8
       basis: Drafted R10
       ineligible: false
-    - player: Patrick Mahomes
-      pos: QB
-      cost: R9
-      basis: Drafted R11
-      ineligible: false
     - player: Quinshon Judkins
       pos: RB
       cost: R1
@@ -9585,6 +9600,11 @@ gganoom:
       pos: RB
       cost: R13
       basis: Drafted R15
+      ineligible: false
+    - player: Emanuel Wilson
+      pos: RB
+      cost: R13
+      basis: Undrafted
       ineligible: false
     - player: Samaje Perine
       pos: RB
@@ -9606,7 +9626,7 @@ gganoom:
       cost: R8
       basis: Drafted R10
       ineligible: false
-    - player: Malachi Fields
+    - player: Elic Ayomanor
       pos: WR
       cost: R13
       basis: Undrafted
@@ -11521,7 +11541,7 @@ purpsworth:
     playoff_apps: 5
     trades: 6
     trades_known: true
-    tx_per_year: 42.9
+    tx_per_year: 43.0
     tx_known: true
     seasons: 8
     best_finish:
@@ -11545,7 +11565,7 @@ purpsworth:
     logo: https://i.pinimg.com/564x/0b/e6/03/0be603a7f804d6d4b34b6f09510859ce.jpg
     finish: 6th
     record: 8-6
-    tx: 29
+    tx: 30
     in_progress: true
     pf: 1465.5
     pa: 1470.6
@@ -11928,6 +11948,10 @@ purpsworth:
     - player: Raheim Sanders
       via: add
       week: 15
+      waiver: false
+    - player: Matt Gay
+      via: add
+      week: 16
       waiver: false
   - year: 2025
     players:
@@ -13112,7 +13136,7 @@ purpsworth:
       cost: R3
       basis: Drafted R5
       ineligible: false
-    - player: Drew Stevens
+    - player: Matt Gay
       pos: K
       cost: R13
       basis: Undrafted
@@ -16602,7 +16626,7 @@ shawne2520997:
     playoff_apps: 8
     trades: 5
     trades_known: true
-    tx_per_year: 54.4
+    tx_per_year: 54.9
     tx_known: false
     seasons: 11
     best_finish:
@@ -16626,7 +16650,7 @@ shawne2520997:
     logo: https://g.espncdn.com/lm-static/logo-packs/ffl/Talent-ChipWass/talent-russini_2.svg
     finish: 9th
     record: 5-9
-    tx: 75
+    tx: 79
     in_progress: true
     pf: 1574.6
     pa: 1636.7
@@ -17142,6 +17166,10 @@ shawne2520997:
     - player: Ted Hurst III
       via: add
       week: 15
+      waiver: true
+    - player: Texans D/ST
+      via: add
+      week: 16
       waiver: true
   - year: 2025
     players:
@@ -18451,12 +18479,12 @@ shawne2520997:
       cost: R13
       basis: Undrafted
       ineligible: false
-    - player: Brenton Strange
+    - player: Juwan Johnson
       pos: TE
-      cost: R13
-      basis: Undrafted
+      cost: R9
+      basis: Drafted R11
       ineligible: false
-    - player: Chig Okonkwo
+    - player: Brenton Strange
       pos: TE
       cost: R13
       basis: Undrafted
@@ -18471,10 +18499,10 @@ shawne2520997:
       cost: R10
       basis: Drafted R12
       ineligible: false
-    - player: Jets D/ST
+    - player: Texans D/ST
       pos: D/ST
-      cost: R13
-      basis: Undrafted
+      cost: R10
+      basis: Drafted R12
       ineligible: false
 alexandra:
   name: Lexi
