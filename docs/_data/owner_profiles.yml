@@ -21075,7 +21075,7 @@ lukstein:
     playoff_apps: 6
     trades: 9
     trades_known: true
-    tx_per_year: 50.0
+    tx_per_year: 50.1
     tx_known: false
     seasons: 13
     best_finish:
@@ -21098,7 +21098,7 @@ lukstein:
     logo: https://g.espncdn.com/s/ffllm/logos/TeamMascots-RobbHarskamp/Team_Mascots-08.svg
     finish: 12th
     record: 3-11
-    tx: 54
+    tx: 55
     in_progress: true
     pf: 1295.7
     pa: 1692.8
@@ -21607,6 +21607,10 @@ lukstein:
     - player: Mike Washington Jr.
       via: add
       week: 14
+      waiver: false
+    - player: Woody Marks
+      via: add
+      week: 16
       waiver: false
   - year: 2025
     players:
@@ -22983,11 +22987,6 @@ lukstein:
       cost: R13
       basis: Undrafted
       ineligible: false
-    - player: Saquon Barkley
-      pos: RB
-      cost: Ineligible
-      basis: Drafted R1
-      ineligible: true
     - player: RJ Harvey
       pos: RB
       cost: R5
@@ -23002,6 +23001,11 @@ lukstein:
       pos: RB
       cost: R9
       basis: Drafted R11
+      ineligible: false
+    - player: Woody Marks
+      pos: RB
+      cost: R10
+      basis: Drafted R12
       ineligible: false
     - player: Austin Ekeler
       pos: RB

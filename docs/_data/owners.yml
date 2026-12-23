@@ -1809,8 +1809,8 @@ tx_heatmap:
       color: '#f9b74f'
   - id: lukstein
     name: Luke
-    total: 450
-    tx_per_year: 50.0
+    total: 451
+    tx_per_year: 50.1
     cells:
     - year: 2018
       count: 70
@@ -1837,8 +1837,8 @@ tx_heatmap:
       count: 34
       color: '#fbd9a2'
     - year: 2026
-      count: 54
-      color: '#faca7d'
+      count: 55
+      color: '#fac97b'
   - id: purpsworth
     name: Trevor
     total: 344

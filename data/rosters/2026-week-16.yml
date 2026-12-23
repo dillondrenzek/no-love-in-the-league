@@ -1,6 +1,6 @@
 season: 2026
 week: 16
-captured_at: '2026-12-23T18:24:11+00:00'
+captured_at: '2026-12-23T23:55:02+00:00'
 rosters:
 - manager_id: '{1C08B299-B471-49F1-88B2-99B47149F176}'
   team_id: 1
@@ -9,7 +9,7 @@ rosters:
   - player: Jaxon Smith-Njigba
     pos: WR
     starter: true
-    proj: 16.7
+    proj: 16.62
     actual: null
     injury: ''
     pro_team: SEA
@@ -49,7 +49,7 @@ rosters:
   - player: Blake Corum
     pos: RB
     starter: true
-    proj: 15.0
+    proj: 15.38
     actual: null
     injury: ''
     pro_team: LAR
@@ -65,7 +65,7 @@ rosters:
   - player: Kyle Monangai
     pos: RB
     starter: false
-    proj: 11.0
+    proj: 10.64
     actual: null
     injury: ''
     pro_team: CHI
@@ -75,7 +75,7 @@ rosters:
     starter: false
     proj: 6.61
     actual: null
-    injury: ''
+    injury: QUESTIONABLE
     pro_team: 'NO'
     bye_week: 8
   - player: Chris Boswell
@@ -97,7 +97,7 @@ rosters:
   - player: Konata Mumpfield
     pos: WR
     starter: false
-    proj: 4.99
+    proj: 7.16
     actual: null
     injury: ''
     pro_team: LAR
@@ -143,7 +143,7 @@ rosters:
     starter: true
     proj: 17.08
     actual: null
-    injury: ''
+    injury: QUESTIONABLE
     pro_team: JAX
     bye_week: 7
   - player: Isaiah Likely
@@ -173,7 +173,7 @@ rosters:
   - player: Luther Burden III
     pos: WR
     starter: true
-    proj: 11.0
+    proj: 10.89
     actual: null
     injury: ''
     pro_team: CHI
@@ -221,7 +221,7 @@ rosters:
   - player: Xavier Hutchinson
     pos: WR
     starter: false
-    proj: 8.01
+    proj: 8.0
     actual: null
     injury: QUESTIONABLE
     pro_team: HOU
@@ -245,7 +245,7 @@ rosters:
   - player: Brian Robinson Jr.
     pos: RB
     starter: false
-    proj: 4.81
+    proj: 4.82
     actual: null
     injury: ''
     pro_team: ATL
@@ -321,7 +321,7 @@ rosters:
   - player: Kyren Williams
     pos: RB
     starter: true
-    proj: 7.73
+    proj: 7.93
     actual: null
     injury: ''
     pro_team: LAR
@@ -394,18 +394,10 @@ rosters:
   team_id: 4
   team_name: 2x Runner Up
   players:
-  - player: Saquon Barkley
-    pos: RB
-    starter: true
-    proj: 11.62
-    actual: null
-    injury: QUESTIONABLE
-    pro_team: PHI
-    bye_week: 10
   - player: DeVonta Smith
     pos: WR
     starter: true
-    proj: 12.2
+    proj: 13.02
     actual: null
     injury: QUESTIONABLE
     pro_team: PHI
@@ -439,7 +431,7 @@ rosters:
     starter: true
     proj: 6.14
     actual: null
-    injury: ''
+    injury: QUESTIONABLE
     pro_team: ATL
     bye_week: 11
   - player: Dontayvion Wicks
@@ -461,7 +453,7 @@ rosters:
   - player: Makai Lemon
     pos: WR
     starter: false
-    proj: 5.53
+    proj: 5.92
     actual: null
     injury: ''
     pro_team: PHI
@@ -484,7 +476,7 @@ rosters:
     bye_week: 5
   - player: Austin Ekeler
     pos: RB
-    starter: true
+    starter: false
     proj: 6.34
     actual: null
     injury: ''
@@ -492,8 +484,8 @@ rosters:
     bye_week: 7
   - player: Tank Bigsby
     pos: RB
-    starter: false
-    proj: 1.81
+    starter: true
+    proj: 10.87
     actual: null
     injury: ''
     pro_team: PHI
@@ -517,11 +509,19 @@ rosters:
   - player: Joe Mixon
     pos: RB
     starter: false
-    proj: null
+    proj: 6.07
     actual: null
     injury: ''
     pro_team: ''
     bye_week: null
+  - player: Woody Marks
+    pos: RB
+    starter: true
+    proj: 9.08
+    actual: null
+    injury: ''
+    pro_team: HOU
+    bye_week: 8
 - manager_id: '{B957C133-CFCE-4DBC-88D7-D8F2CBC0D89F}'
   team_id: 6
   team_name: I Love Skatt
@@ -601,7 +601,7 @@ rosters:
   - player: George Pickens
     pos: WR
     starter: true
-    proj: 11.87
+    proj: 11.94
     actual: null
     injury: ''
     pro_team: DAL
@@ -703,7 +703,7 @@ rosters:
     starter: false
     proj: 13.88
     actual: null
-    injury: ''
+    injury: QUESTIONABLE
     pro_team: NE
     bye_week: 11
   - player: Travis Kelce
@@ -717,7 +717,7 @@ rosters:
   - player: Chuba Hubbard
     pos: RB
     starter: true
-    proj: 17.39
+    proj: 17.4
     actual: null
     injury: ''
     pro_team: CAR
@@ -741,7 +741,7 @@ rosters:
   - player: T.J. Hockenson
     pos: TE
     starter: false
-    proj: 8.98
+    proj: 8.99
     actual: null
     injury: QUESTIONABLE
     pro_team: MIN
@@ -765,7 +765,7 @@ rosters:
   - player: Bryce Young
     pos: QB
     starter: true
-    proj: 16.49
+    proj: 16.5
     actual: null
     injury: ''
     pro_team: CAR
@@ -817,7 +817,7 @@ rosters:
   - player: Javonte Williams
     pos: RB
     starter: false
-    proj: 14.89
+    proj: 14.91
     actual: null
     injury: ''
     pro_team: DAL
@@ -833,7 +833,7 @@ rosters:
   - player: Rashid Shaheed
     pos: WR
     starter: true
-    proj: 4.74
+    proj: 4.73
     actual: null
     injury: ''
     pro_team: SEA
@@ -841,7 +841,7 @@ rosters:
   - player: Jordan Love
     pos: QB
     starter: true
-    proj: 19.62
+    proj: 19.55
     actual: null
     injury: ''
     pro_team: GB
@@ -851,7 +851,7 @@ rosters:
     starter: false
     proj: 6.06
     actual: null
-    injury: ''
+    injury: QUESTIONABLE
     pro_team: NE
     bye_week: 11
   - player: Keenan Allen
@@ -933,7 +933,7 @@ rosters:
   - player: Rome Odunze
     pos: WR
     starter: true
-    proj: 11.23
+    proj: 10.51
     actual: null
     injury: ''
     pro_team: CHI
@@ -981,7 +981,7 @@ rosters:
   - player: Drake London
     pos: WR
     starter: true
-    proj: 12.07
+    proj: 12.08
     actual: null
     injury: QUESTIONABLE
     pro_team: ATL
@@ -989,7 +989,7 @@ rosters:
   - player: Steelers D/ST
     pos: D/ST
     starter: true
-    proj: 6.36
+    proj: 6.34
     actual: null
     injury: ''
     pro_team: PIT
@@ -1057,7 +1057,7 @@ rosters:
   - player: CeeDee Lamb
     pos: WR
     starter: true
-    proj: 16.02
+    proj: 16.13
     actual: null
     injury: ''
     pro_team: DAL
@@ -1065,7 +1065,7 @@ rosters:
   - player: Davante Adams
     pos: WR
     starter: false
-    proj: 9.8
+    proj: 0.0
     actual: null
     injury: INJURY_RESERVE
     pro_team: LAR
@@ -1165,7 +1165,7 @@ rosters:
   - player: Colston Loveland
     pos: TE
     starter: false
-    proj: 0.0
+    proj: 8.01
     actual: null
     injury: QUESTIONABLE
     pro_team: CHI
@@ -1245,7 +1245,7 @@ rosters:
   - player: Buccaneers D/ST
     pos: D/ST
     starter: true
-    proj: 6.92
+    proj: 6.88
     actual: null
     injury: ''
     pro_team: TB
@@ -1279,7 +1279,7 @@ rosters:
     starter: true
     proj: 5.98
     actual: null
-    injury: ''
+    injury: QUESTIONABLE
     pro_team: PIT
     bye_week: 9
 - manager_id: '{B3BF20F1-A5BA-40D2-BF20-F1A5BA00D2BF}'
@@ -1307,7 +1307,7 @@ rosters:
     starter: true
     proj: 13.9
     actual: null
-    injury: ''
+    injury: QUESTIONABLE
     pro_team: LV
     bye_week: 13
   - player: Jaylen Warren
@@ -1347,7 +1347,7 @@ rosters:
     starter: true
     proj: 8.8
     actual: null
-    injury: ''
+    injury: QUESTIONABLE
     pro_team: CLE
     bye_week: 11
   - player: Bills D/ST
@@ -1369,7 +1369,7 @@ rosters:
   - player: Zach Charbonnet
     pos: RB
     starter: true
-    proj: 14.65
+    proj: 0.0
     actual: null
     injury: QUESTIONABLE
     pro_team: SEA
@@ -1401,7 +1401,7 @@ rosters:
   - player: Emanuel Wilson
     pos: RB
     starter: false
-    proj: 6.61
+    proj: 12.55
     actual: null
     injury: ''
     pro_team: SEA
@@ -1421,7 +1421,7 @@ rosters:
   - player: D'Andre Swift
     pos: RB
     starter: true
-    proj: 14.43
+    proj: 14.38
     actual: null
     injury: ''
     pro_team: CHI
