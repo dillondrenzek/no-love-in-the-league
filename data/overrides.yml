@@ -9,5 +9,5 @@
 co_champions:
   2016: [sturmanator15, schirmerj]   # Wade & Jono, 114.8-114.8 in the final
 
-# Final-week consolation games between two teams that finished 5th-8th don't count
-# for anything from 2024 on. That's a rule, not a list: see lib/overrides.py.
+# Which playoff games count is a rule, not a list: only games in the league's
+# bracket, never the extra ones ESPN schedules. See counted_games in lib/playoffs.py.

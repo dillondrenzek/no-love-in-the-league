@@ -7,12 +7,13 @@ seasons that have matchups (level 2).
 """
 
 from .data import (name_of, short_name_of, season_trades_complete,
-                   season_transactions_known, countable_matchups,
+                   season_transactions_known,
                    trade_asset_label)
 from .standings import get_standings, provisional_standings, win_pct
 from .state import is_in_progress, state_of, state_at_least
-from .overrides import co_champions, meaningless_keys, matchup_key
+from .overrides import co_champions
 from .playoff_order import shiva_teams
+from .playoffs import counted_games
 
 
 def _blank(fid, franchises):
@@ -93,7 +94,6 @@ def compute_profiles(seasons, franchises, overrides=None, trade_seasons=None):
             standings_rows = provisional_standings(season, franchises)
         rows = {r["id"]: r for r in standings_rows}
         co = set(co_champions(year, overrides))
-        skip = meaningless_keys(season)
         team_count = len(rows)
 
         for fid, r in rows.items():
@@ -122,9 +122,7 @@ def compute_profiles(seasons, franchises, overrides=None, trade_seasons=None):
                     p["sackos"] += 1; p["sacko_years"].append(year)
 
         in_playoffs = set()
-        for m in countable_matchups(season):   # complete-week games only
-            if matchup_key(m) in skip:      # meaningless consolation game
-                continue
+        for m in counted_games(season):
             h, a = m["home"], m["away"]
             hs, as_ = m["home_score"], m["away_score"]
             prof(h); prof(a)

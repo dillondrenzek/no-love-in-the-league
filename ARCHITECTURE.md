@@ -85,9 +85,9 @@ importer never touches this file), applied by `lib/overrides.py`:
 - `co_champions` — a tied title ruled shared. Each listed franchise counts as half
   a title (shown as `½`) and as a co-champion.
 
-`lib/overrides.py` also holds a rule that needs no list: from 2024 on, a final-week
-game between two teams that finished 5th-8th is *meaningless* (placement already
-decided) and is excluded from records, head-to-head, and playoff counts.
+Which playoff games count needs no list: `lib/playoffs.py`'s `counted_games` leaves
+out the extra games ESPN schedules (two teams on a bye, and from 2024 on anything
+outside the league's bracket), so they never reach records or head-to-head.
 
 ### `settings.yml` — scoring & roster history
 
@@ -289,7 +289,7 @@ and deploys with no dependency on the tool.
 Everything the site *shows* about that data — all-time records, standings,
 head-to-head, the record book, heatmaps — is **computed by the site** in
 `scripts/lib/` from the stored YAML, then has league-specific overrides layered on
-(co-champions and half-titles, "meaningless" consolation games, Shiva/Sacko
+(co-champions and half-titles, ignoring ESPN's extra playoff games, Shiva/Sacko
 naming, season-lifecycle gating).
 
 The CLI *also* ships league-agnostic multi-year analytics as views —

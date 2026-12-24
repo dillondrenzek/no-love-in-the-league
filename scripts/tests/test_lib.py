@@ -19,7 +19,6 @@ from lib.standings import (get_standings, record_string, parse_record,
                            has_points, win_pct, pct_string)
 from lib.records import compute_records
 from lib.teams import compute_profiles, rec_str, fmt_titles
-from lib.overrides import meaningless_keys
 
 
 # --- Explicit-standings season (the ESPN-import shape, no scores) ------------
@@ -1227,32 +1226,46 @@ def test_co_champions_split_half_titles():
     assert co_years == [2024]
 
 
-def test_meaningless_games_excluded_from_records_and_h2h():
-    # Build a double-elim season where the week-5 game between two 5th-8th
-    # finishers is meaningless and carries an absurd score that must be ignored.
-    season = {
-        "season": 2025,
-        "weeks_in_regular_season": 2,
-        "final_standings": ["a", "b", "c", "d", "e", "f", "g", "h"],  # e..h are 5th-8th
-        "teams": {},
-        "matchups": [
-            {"week": 1, "home": "a", "away": "b", "home_score": 100.0, "away_score": 90.0},
-            {"week": 1, "home": "e", "away": "f", "home_score": 80.0, "away_score": 70.0},   # real
-            {"week": 5, "home": "e", "away": "f", "home_score": 999.0, "away_score": 5.0, "playoff": True},  # meaningless
-        ],
-    }
-    keys = meaningless_keys(season)
-    assert not meaningless_keys(dict(season, season=2023))   # 2023 decided every place then
-    assert (5, frozenset(("e", "f"))) in keys
+def _vs(profiles, a, b):
+    r = (profiles[a]["h2h"].get(b) or {"w": 0, "l": 0, "t": 0})
+    return (r["w"], r["l"], r["t"])
 
-    recs = {r["category"]: r for r in compute_records([season], {})}
-    # The 999 must NOT be the record — it came from a meaningless game.
-    assert recs["Most Points in a Week"]["value"] != "999.00", recs["Most Points in a Week"]
 
-    profiles = compute_profiles([season], {})
-    # The meaningless playoff game adds nothing: the e-vs-f head-to-head reflects
-    # only the real regular-season game (1-0, not 1-1).
-    assert (profiles["e"]["h2h"]["f"]["w"], profiles["e"]["h2h"]["f"]["l"]) == (1, 0)
+def test_only_bracket_games_count():
+    """ESPN's pairings are never trusted in the playoffs (_playoff_season pairs
+    teams in id order, all wrong): records and head-to-head see the bracket's."""
+    from lib.playoffs import counted_games
+    wk15 = {f"t{i:02d}": 100.0 + i for i in range(12)}
+    wk15["t00"], wk15["t10"] = 1.0, 999.0              # two teams with a bye
+    s = _playoff_season({15: wk15})
+    played = {frozenset((m["home"], m["away"])) for m in counted_games(s) if m["week"] == 15}
+    assert played == {frozenset(p) for p in (("t08", "t07"), ("t09", "t06"),
+                                             ("t05", "t02"), ("t04", "t03"))}
+    base, now = compute_profiles([_odds_season(14)], {}), compute_profiles([s], {})
+    assert _vs(now, "t00", "t01") == _vs(base, "t00", "t01")        # ESPN's game: no
+    w, l, t = _vs(base, "t08", "t07")
+    assert _vs(now, "t08", "t07") == (w + 1, l, t)                  # the bracket's: yes
+    recs = {r["category"]: r for r in compute_records([s], {}, live_seasons=[s])}
+    assert recs["Most Points in a Week"]["value"] != "999.00"
+    # A live playoff week counts for nothing yet.
+    assert not [m for m in counted_games(_playoff_season({15: wk15}, live=("t08",)))
+                if m["week"] == 15]
+
+
+def test_counted_games_in_real_seasons():
+    from lib.data import load_seasons
+    from lib.playoffs import counted_games
+    seasons = {s["season"]: s for s in load_seasons(include_in_progress=True)}
+    pairs = lambda y, wk: {frozenset((m["home"], m["away"])) for m in counted_games(seasons[y])
+                           if m["week"] == wk}
+    # Both on a bye: never a game, in any season.
+    assert frozenset(("theoceanpulse", "lukstein")) not in pairs(2026, 15)
+    assert frozenset(("lukstein", "unclebadtouch38")) not in pairs(2023, 15)
+    # 2025's 9th-place game counts, though ESPN had both teams playing others.
+    assert frozenset(("whowonthelastsuperbowl", "henpen28")) in pairs(2025, 17)
+    assert len(pairs(2025, 17)) == 4
+    # Before 2024 ESPN's other games stand: 2022 has all 18 of its playoff games.
+    assert sum(bool(m.get("playoff")) for m in counted_games(seasons[2022])) == 18
 
 
 def test_most_first_overall_record():

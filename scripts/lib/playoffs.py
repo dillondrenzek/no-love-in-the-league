@@ -18,9 +18,10 @@ today") and `live_bracket` (a season in its playoffs) are built on it, and
 `bracket_matchups` lists a playoff week's real games. Pure — no network.
 """
 
-from .data import short_name_of
+from .data import countable_matchups, regular_season_matchups, short_name_of
 from .playoff_order import FIRST_RULE_SEASON, _league_seeds, _playoff_weeks, _reg_seeds
-from .state import PLAYOFF_ROUNDS, complete_through, game_final, regular_weeks
+from .state import (PLAYOFF_ROUNDS, complete_through, complete_weeks, game_final,
+                    regular_weeks)
 
 
 def _playoff_games(season, members, weeks):
@@ -400,3 +401,30 @@ def bracket_byes(season, week):
     return {kind: [g["home"]["fid"] for r in b[kind]["rounds"] if r["week"] == week
                    for g in r["games"] if g["bye"]] if b else []
             for kind in ("shiva", "sacko")}
+
+
+def counted_games(season):
+    """The games that count toward head-to-head, single-game records and highs and
+    lows: every game of a complete week, playoffs included. ESPN gives every team
+    an opponent every playoff week, so its schedule isn't the list of real games:
+
+      - From 2024 on the league's bracket is the list (bracket_matchups). Anything
+        else ESPN scheduled is left out, and a bracket game ESPN paired differently
+        is in, at the two teams' real scores.
+      - Before that ESPN's games stand, except two teams that both had a bye.
+    """
+    games = countable_matchups(season)
+    if not any(m.get("playoff") for m in games):
+        return games
+    if live_bracket(season, {}):
+        done, reg = complete_weeks(season), regular_weeks(season)
+        key = lambda m: (m["week"], frozenset((m["home"], m["away"])))
+        on_file = {key(m): m for m in games}
+        return regular_season_matchups(season) + [
+            on_file.get(key(m), m) for w in range(reg + 1, reg + 1 + PLAYOFF_ROUNDS) if w in done
+            for m in bracket_matchups(season, w)]
+    byes = {(r["week"], g["home"]["fid"])
+            for kind, b in (playoff_bracket(season, {}) or {}).items() if kind != "seeds"
+            for r in b["rounds"] for g in r["games"] if g.get("bye")}
+    return [m for m in games
+            if not {(m["week"], m["home"]), (m["week"], m["away"])} <= byes]

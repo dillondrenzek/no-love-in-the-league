@@ -24,10 +24,11 @@ short leaderboard table. The record's own top-level fields mirror `leaders[0]`.
 automatically as richer data (scores) is added.
 """
 
-from .data import countable_matchups, season_transactions_known, short_name_of
+from .data import season_transactions_known, short_name_of
 from .state import complete_weeks, is_in_progress
 from .standings import get_standings, win_pct
-from .overrides import co_champions, meaningless_keys, matchup_key
+from .overrides import co_champions
+from .playoffs import counted_games
 
 # Record-book sections, in display order. Each record carries a `section` so the
 # records page can group the tables under headings.
@@ -265,10 +266,7 @@ def _most_transactions_in_season(seasons, franchises):
 def _team_games(seasons, overrides):
     for season in seasons:
         year = season["season"]
-        skip = meaningless_keys(season)
-        for m in countable_matchups(season):    # complete-week games only
-            if matchup_key(m) in skip:
-                continue
+        for m in counted_games(season):
             hs, as_ = m["home_score"], m["away_score"]
             playoff = bool(m.get("playoff"))
             yield {"id": m["home"], "opp_id": m["away"], "score": hs, "opp_score": as_,
