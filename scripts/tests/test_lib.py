@@ -391,6 +391,23 @@ def test_team_form_streaks_and_last_week():
     assert team_form(season, fr, upto_week=1) == {}
 
 
+def test_form_and_rankings_include_playoff_games():
+    """Going into Week 16, streaks and the power ranking see Week 15's bracket
+    games; a team on a bye keeps the numbers it had."""
+    from lib.context import team_form
+    from lib.power import _metrics_before, _order_at
+    wk15 = {f"t{i:02d}": 100.0 for i in range(12)}
+    wk15.update(t06=400.0, t11=1.0)                 # 6 seed blows out the 3; the 1 has a bye
+    s = _playoff_season({15: wk15})
+    before, after = team_form(s, {}, 15), team_form(s, {}, 16)
+    n = int(before["t11"]["streak"][1:])
+    assert before["t11"]["streak"] == after["t11"]["streak"] == f"W{n}"     # bye: unchanged
+    assert after["t11"]["last_points"] is None and after["t06"]["last_high"]
+    assert after["t06"]["streak"][0] == "W" and after["t09"]["streak"] == "L1"
+    assert _metrics_before(s, 16)["t11"] == _metrics_before(s, 15)["t11"]
+    assert _order_at(s, 16).index("t06") < _order_at(s, 15).index("t06")
+
+
 def test_read_page_sections_recap_top_preview_bottom():
     import tempfile
     from lib.pages import read_preview, _read_page_section
