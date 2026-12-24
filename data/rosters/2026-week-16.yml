@@ -1,6 +1,6 @@
 season: 2026
 week: 16
-captured_at: '2026-12-23T23:55:02+00:00'
+captured_at: '2026-12-24T04:03:56+00:00'
 rosters:
 - manager_id: '{1C08B299-B471-49F1-88B2-99B47149F176}'
   team_id: 1
@@ -296,7 +296,7 @@ rosters:
     bye_week: 6
   - player: Carnell Tate
     pos: WR
-    starter: true
+    starter: false
     proj: 0.0
     actual: null
     injury: QUESTIONABLE
@@ -358,22 +358,6 @@ rosters:
     injury: INJURY_RESERVE
     pro_team: TEN
     bye_week: 9
-  - player: Packers D/ST
-    pos: D/ST
-    starter: true
-    proj: 3.63
-    actual: null
-    injury: ''
-    pro_team: GB
-    bye_week: 11
-  - player: Sione Vaki
-    pos: RB
-    starter: false
-    proj: 2.27
-    actual: null
-    injury: QUESTIONABLE
-    pro_team: DET
-    bye_week: 6
   - player: Jason Myers
     pos: K
     starter: true
@@ -390,6 +374,22 @@ rosters:
     injury: ''
     pro_team: BUF
     bye_week: 7
+  - player: Ravens D/ST
+    pos: D/ST
+    starter: true
+    proj: 6.66
+    actual: null
+    injury: ''
+    pro_team: BAL
+    bye_week: 13
+  - player: Calvin Ridley
+    pos: WR
+    starter: true
+    proj: 7.37
+    actual: null
+    injury: ''
+    pro_team: TEN
+    bye_week: 9
 - manager_id: '{5100ADE9-CC6D-4D39-80AD-E9CC6D0D39A4}'
   team_id: 4
   team_name: 2x Runner Up

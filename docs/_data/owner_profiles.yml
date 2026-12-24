@@ -14730,7 +14730,7 @@ schirmerj:
     playoff_apps: 9
     trades: 2
     trades_known: true
-    tx_per_year: 56.3
+    tx_per_year: 56.8
     tx_known: false
     seasons: 13
     best_finish:
@@ -14753,7 +14753,7 @@ schirmerj:
     logo: http://a.espncdn.com/photo/2012/0907/simmons_iliustration_g_mp_640.jpg
     finish: 8th
     record: 6-8
-    tx: 51
+    tx: 55
     in_progress: true
     pf: 1603.4
     pa: 1704.3
@@ -15166,6 +15166,10 @@ schirmerj:
     - player: Dalton Kincaid
       via: add
       week: 15
+      waiver: false
+    - player: Calvin Ridley
+      via: add
+      week: 16
       waiver: false
   - year: 2025
     players:
@@ -16548,11 +16552,6 @@ schirmerj:
       cost: R12
       basis: Drafted R14
       ineligible: false
-    - player: Sione Vaki
-      pos: RB
-      cost: R13
-      basis: Undrafted
-      ineligible: false
     - player: Jaylen Waddle
       pos: WR
       cost: R1
@@ -16572,6 +16571,11 @@ schirmerj:
       pos: WR
       cost: R7
       basis: Drafted R9
+      ineligible: false
+    - player: Calvin Ridley
+      pos: WR
+      cost: R13
+      basis: Undrafted
       ineligible: false
     - player: Chimere Dike
       pos: WR
@@ -16593,10 +16597,10 @@ schirmerj:
       cost: R8
       basis: Drafted R10
       ineligible: false
-    - player: Packers D/ST
+    - player: Ravens D/ST
       pos: D/ST
-      cost: R13
-      basis: Undrafted
+      cost: R11
+      basis: Drafted R13
       ineligible: false
 shawne2520997:
   name: Shawnee
