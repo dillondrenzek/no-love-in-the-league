@@ -5,7 +5,7 @@ The order and week-over-week movement are computed here from the season's result
 and joined in at build time (see scripts/weekly_power.py and generate_weeks.py).
 
 A team's power score, as of a given week, blends three normalized signals over its
-completed regular-season games *before* that week: scoring average (how good the
+completed games *before* that week, playoffs included: scoring average (how good the
 team is), recent form (its last three weeks), and win rate. Scoring leads because
 points are the truest talent signal in fantasy; form and record adjust around it.
 The score itself is intentionally not published — only the rank and the movement.
@@ -15,7 +15,8 @@ import statistics
 
 from .data import (DATA_DIR, short_name_of, load_power_blurbs,
                    load_power_order)
-from .state import game_final, week_state
+from .playoffs import counted_games
+from .state import week_state
 
 
 def prep_window_problem(season, week):
@@ -37,15 +38,13 @@ _W_AVG, _W_FORM, _W_WIN = 0.5, 0.3, 0.2
 
 
 def _metrics_before(season, week):
-    """{fid: (avg_pf, last3_avg, win_pct)} over completed regular-season games in
-    the weeks before `week`. Empty when no games have been played yet."""
+    """{fid: (avg_pf, last3_avg, win_pct)} over the games that count in the complete
+    weeks before `week`. A playoff bye is no game, so it leaves a team's numbers as
+    they were. Empty when no games have been played yet."""
     per = {}
-    for m in season.get("matchups") or []:
-        w = m.get("week")
-        if not w or w >= week or m.get("playoff") or not game_final(m):
-            continue
-        hs, as_ = m.get("home_score"), m.get("away_score")
-        if hs is None or as_ is None:
+    for m in counted_games(season):
+        w, hs, as_ = m["week"], m["home_score"], m["away_score"]
+        if w >= week:
             continue
         for fid, pf, pa in ((m["home"], hs, as_), (m["away"], as_, hs)):
             d = per.setdefault(fid, {"pf": [], "w": 0, "t": 0})

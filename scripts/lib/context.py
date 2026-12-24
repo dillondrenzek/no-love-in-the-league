@@ -9,6 +9,7 @@ data (from the ESPN client) on top of these.
 
 from .standings import get_standings
 from .data import short_name_of, trade_asset_label
+from .playoffs import counted_games
 from .state import complete_weeks, is_in_progress
 
 
@@ -109,18 +110,16 @@ def perceived_strength(rosters_ctx, franchises):
              "proj_total": pt} for i, (fid, pt) in enumerate(rows, 1)]
 
 
-def _reg_results_through(season, upto_week):
-    """{fid: [(week, 'W'|'L'|'T', points)]} for every complete regular-season week
-    strictly before `upto_week`, plus that latest completed week number (or None).
-    The raw material for streaks and last-week form."""
+def _results_through(season, upto_week):
+    """{fid: [(week, 'W'|'L'|'T', points)]} for every game that counts (playoffs
+    included, byes not) in the complete weeks strictly before `upto_week`, plus that
+    latest completed week number (or None). The raw material for streaks and
+    last-week form."""
     complete = {w for w in complete_weeks(season) if w and w < upto_week}
     res = {}
-    for m in season.get("matchups") or []:
-        wk = m.get("week")
-        if wk not in complete or m.get("playoff"):
-            continue
-        hs, as_ = m.get("home_score"), m.get("away_score")
-        if hs is None or as_ is None:
+    for m in counted_games(season):
+        wk, hs, as_ = m["week"], m["home_score"], m["away_score"]
+        if wk not in complete:
             continue
         for fid, pf, pa in ((m["home"], hs, as_), (m["away"], as_, hs)):
             r = "T" if pf == pa else ("W" if pf > pa else "L")
@@ -141,7 +140,7 @@ def team_form(season, franchises, upto_week, projections=None):
     projection (needs `projections` = lib.data.load_projections output). Empty
     until at least one week is complete — so week 1 previews simply skip it. This
     is the 'can the heater continue / will they bounce back' fuel."""
-    results, last_wk = _reg_results_through(season, upto_week)
+    results, last_wk = _results_through(season, upto_week)
     if last_wk is None:
         return {}
     last_scores = {fid: pts for fid, seq in results.items()
