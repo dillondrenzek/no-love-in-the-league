@@ -1,6 +1,6 @@
 season: 2026
 week: 16
-captured_at: '2026-12-24T04:03:56+00:00'
+captured_at: '2026-12-24T15:14:25+00:00'
 rosters:
 - manager_id: '{1C08B299-B471-49F1-88B2-99B47149F176}'
   team_id: 1
@@ -221,7 +221,7 @@ rosters:
   - player: Xavier Hutchinson
     pos: WR
     starter: false
-    proj: 8.0
+    proj: 7.62
     actual: null
     injury: QUESTIONABLE
     pro_team: HOU
@@ -313,7 +313,7 @@ rosters:
   - player: Rachaad White
     pos: RB
     starter: false
-    proj: 2.75
+    proj: 2.76
     actual: null
     injury: ''
     pro_team: WSH
@@ -397,7 +397,7 @@ rosters:
   - player: DeVonta Smith
     pos: WR
     starter: true
-    proj: 13.02
+    proj: 12.46
     actual: null
     injury: QUESTIONABLE
     pro_team: PHI
@@ -445,7 +445,7 @@ rosters:
   - player: C.J. Stroud
     pos: QB
     starter: true
-    proj: 20.08
+    proj: 19.01
     actual: null
     injury: ''
     pro_team: HOU
@@ -453,7 +453,7 @@ rosters:
   - player: Makai Lemon
     pos: WR
     starter: false
-    proj: 5.92
+    proj: 5.54
     actual: null
     injury: ''
     pro_team: PHI
@@ -477,7 +477,7 @@ rosters:
   - player: Austin Ekeler
     pos: RB
     starter: false
-    proj: 6.34
+    proj: 6.36
     actual: null
     injury: ''
     pro_team: WSH
@@ -485,7 +485,7 @@ rosters:
   - player: Tank Bigsby
     pos: RB
     starter: true
-    proj: 10.87
+    proj: 10.86
     actual: null
     injury: ''
     pro_team: PHI
@@ -517,14 +517,14 @@ rosters:
   - player: Woody Marks
     pos: RB
     starter: true
-    proj: 9.08
+    proj: 9.17
     actual: null
     injury: ''
     pro_team: HOU
     bye_week: 8
 - manager_id: '{B957C133-CFCE-4DBC-88D7-D8F2CBC0D89F}'
   team_id: 6
-  team_name: I Love Skatt
+  team_name: Skol Tucking Kevs Team
   players:
   - player: Trevor Lawrence
     pos: QB
@@ -545,7 +545,7 @@ rosters:
   - player: Vikings D/ST
     pos: D/ST
     starter: true
-    proj: 7.13
+    proj: 7.07
     actual: null
     injury: ''
     pro_team: MIN
@@ -633,7 +633,7 @@ rosters:
   - player: Sean Tucker
     pos: RB
     starter: true
-    proj: 17.75
+    proj: 17.24
     actual: null
     injury: ''
     pro_team: TB
@@ -641,7 +641,7 @@ rosters:
   - player: Antonio Williams
     pos: WR
     starter: false
-    proj: 6.75
+    proj: 7.17
     actual: null
     injury: QUESTIONABLE
     pro_team: WSH
@@ -741,7 +741,7 @@ rosters:
   - player: T.J. Hockenson
     pos: TE
     starter: false
-    proj: 8.99
+    proj: 8.98
     actual: null
     injury: QUESTIONABLE
     pro_team: MIN
@@ -773,7 +773,7 @@ rosters:
   - player: Commanders D/ST
     pos: D/ST
     starter: true
-    proj: 6.33
+    proj: 6.27
     actual: null
     injury: ''
     pro_team: WSH
@@ -817,7 +817,7 @@ rosters:
   - player: Javonte Williams
     pos: RB
     starter: false
-    proj: 14.91
+    proj: 15.03
     actual: null
     injury: ''
     pro_team: DAL
@@ -873,7 +873,7 @@ rosters:
   - player: Lions D/ST
     pos: D/ST
     starter: true
-    proj: 7.11
+    proj: 7.05
     actual: null
     injury: ''
     pro_team: DET
@@ -989,7 +989,7 @@ rosters:
   - player: Steelers D/ST
     pos: D/ST
     starter: true
-    proj: 6.34
+    proj: 6.28
     actual: null
     injury: ''
     pro_team: PIT
@@ -1097,7 +1097,7 @@ rosters:
   - player: Stefon Diggs
     pos: WR
     starter: true
-    proj: 8.06
+    proj: 8.1
     actual: null
     injury: QUESTIONABLE
     pro_team: WSH
@@ -1129,7 +1129,7 @@ rosters:
   - player: Marvin Harrison Jr.
     pos: WR
     starter: true
-    proj: 7.63
+    proj: 7.27
     actual: null
     injury: ''
     pro_team: HOU
@@ -1237,7 +1237,7 @@ rosters:
   - player: Jacory Croskey-Merritt
     pos: RB
     starter: true
-    proj: 9.15
+    proj: 9.16
     actual: null
     injury: ''
     pro_team: WSH
@@ -1245,7 +1245,7 @@ rosters:
   - player: Buccaneers D/ST
     pos: D/ST
     starter: true
-    proj: 6.88
+    proj: 6.89
     actual: null
     injury: ''
     pro_team: TB
@@ -1337,7 +1337,7 @@ rosters:
   - player: Ka'imi Fairbairn
     pos: K
     starter: true
-    proj: 9.99
+    proj: 9.22
     actual: null
     injury: ''
     pro_team: HOU
@@ -1429,7 +1429,7 @@ rosters:
   - player: Nico Collins
     pos: WR
     starter: true
-    proj: 10.69
+    proj: 10.18
     actual: null
     injury: ''
     pro_team: HOU
@@ -1437,7 +1437,7 @@ rosters:
   - player: Dak Prescott
     pos: QB
     starter: false
-    proj: 19.45
+    proj: 19.49
     actual: null
     injury: ''
     pro_team: DAL
@@ -1541,7 +1541,7 @@ rosters:
   - player: Texans D/ST
     pos: D/ST
     starter: true
-    proj: 7.35
+    proj: 7.31
     actual: null
     injury: ''
     pro_team: HOU
