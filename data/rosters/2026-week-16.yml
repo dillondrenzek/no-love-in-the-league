@@ -1,6 +1,6 @@
 season: 2026
 week: 16
-captured_at: '2026-12-25T22:32:05+00:00'
+captured_at: '2026-12-25T23:37:42+00:00'
 rosters:
 - manager_id: '{1C08B299-B471-49F1-88B2-99B47149F176}'
   team_id: 1
@@ -244,7 +244,7 @@ rosters:
     bye_week: 8
   - player: Brian Robinson Jr.
     pos: RB
-    starter: false
+    starter: true
     proj: 13.09
     actual: null
     injury: ''
@@ -274,7 +274,7 @@ rosters:
     pos: QB
     starter: true
     proj: 22.32
-    actual: 3.5
+    actual: 13.0
     injury: ''
     pro_team: BUF
     bye_week: 7
@@ -282,7 +282,7 @@ rosters:
     pos: WR
     starter: true
     proj: 8.11
-    actual: 3.1
+    actual: 7.4
     injury: ''
     pro_team: DEN
     bye_week: 10
@@ -370,7 +370,7 @@ rosters:
     pos: TE
     starter: true
     proj: 6.23
-    actual: 1.8
+    actual: 13.3
     injury: ''
     pro_team: BUF
     bye_week: 7
@@ -406,7 +406,7 @@ rosters:
     pos: WR
     starter: true
     proj: 10.72
-    actual: 0.0
+    actual: -0.3
     injury: ''
     pro_team: BUF
     bye_week: 7
@@ -414,7 +414,7 @@ rosters:
     pos: RB
     starter: true
     proj: 10.18
-    actual: 6.2
+    actual: 7.0
     injury: ''
     pro_team: DEN
     bye_week: 10
@@ -512,8 +512,8 @@ rosters:
     proj: 6.07
     actual: null
     injury: ''
-    pro_team: ''
-    bye_week: null
+    pro_team: SEA
+    bye_week: 11
   - player: Woody Marks
     pos: RB
     starter: true
@@ -610,7 +610,7 @@ rosters:
     pos: RB
     starter: true
     proj: 15.33
-    actual: 3.2
+    actual: 5.9
     injury: ''
     pro_team: BUF
     bye_week: 7
@@ -750,7 +750,7 @@ rosters:
     pos: WR
     starter: false
     proj: 9.71
-    actual: 2.4
+    actual: 7.1
     injury: ''
     pro_team: BUF
     bye_week: 7
@@ -758,7 +758,7 @@ rosters:
     pos: K
     starter: true
     proj: 8.79
-    actual: 4.0
+    actual: 5.0
     injury: ''
     pro_team: BUF
     bye_week: 7
@@ -1214,7 +1214,7 @@ rosters:
     pos: RB
     starter: true
     proj: 13.87
-    actual: 3.2
+    actual: 5.9
     injury: ''
     pro_team: DEN
     bye_week: 10
@@ -1322,7 +1322,7 @@ rosters:
     pos: D/ST
     starter: true
     proj: 4.04
-    actual: 10.0
+    actual: 9.0
     injury: ''
     pro_team: DEN
     bye_week: 10
@@ -1346,7 +1346,7 @@ rosters:
     pos: D/ST
     starter: false
     proj: 4.27
-    actual: 7.0
+    actual: 6.0
     injury: ''
     pro_team: BUF
     bye_week: 7
@@ -1378,7 +1378,7 @@ rosters:
     pos: WR
     starter: true
     proj: 10.34
-    actual: 4.5
+    actual: 6.7
     injury: ''
     pro_team: DEN
     bye_week: 10
