@@ -4,7 +4,7 @@
 
 season: 2026
 source: the-league-espn-api
-updated_at: 2026-12-25T03:50:39+00:00
+updated_at: 2026-12-25T06:03:20+00:00
 weeks_in_regular_season: 14
 
 # Lifecycle state (see design/season-state.md) — the site renders off this,
@@ -180,11 +180,11 @@ matchups:
   - { week: 15, home: sturmanator15, away: kevbots22, home_score: 148.1, away_score: 175.7, playoff: true }
   - { week: 15, home: whowonthelastsuperbowl, away: gganoom, home_score: 85.4, away_score: 108.9, playoff: true }
   - { week: 16, home: jackperkins74, away: kevbots22, playoff: true, played: false, home_proj: 129.12, away_proj: 126.33 }
-  - { week: 16, home: lukstein, away: purpsworth, home_score: 30.6, away_score: 0.0, playoff: true, final: false, home_proj: 106.96, away_proj: 107.54 }
+  - { week: 16, home: lukstein, away: purpsworth, home_score: 43.4, away_score: 0.0, playoff: true, final: false, home_proj: 106.96, away_proj: 107.54 }
   - { week: 16, home: schirmerj, away: alexandra, playoff: true, played: false, home_proj: 101.9, away_proj: 94.96 }
-  - { week: 16, home: sturmanator15, away: whowonthelastsuperbowl, home_score: 0.0, away_score: 3.3, playoff: true, final: false, home_proj: 138.04, away_proj: 105.07 }
-  - { week: 16, home: theoceanpulse, away: shawne2520997, home_score: 0.0, away_score: 13.8, playoff: true, final: false, home_proj: 110.64, away_proj: 126.86 }
-  - { week: 16, home: zachzoske, away: gganoom, home_score: 0.0, away_score: 3.0, playoff: true, final: false, home_proj: 134.85, away_proj: 119.84 }
+  - { week: 16, home: sturmanator15, away: whowonthelastsuperbowl, home_score: 0.0, away_score: 15.6, playoff: true, final: false, home_proj: 138.04, away_proj: 105.07 }
+  - { week: 16, home: theoceanpulse, away: shawne2520997, home_score: 0.0, away_score: 12.8, playoff: true, final: false, home_proj: 110.64, away_proj: 126.86 }
+  - { week: 16, home: zachzoske, away: gganoom, home_score: 0.0, away_score: 4.0, playoff: true, final: false, home_proj: 134.85, away_proj: 119.84 }
 
 # Completed trades this season (franchise-keyed). ESPN reveals a trade's
 # contents only to its participants, so trades no merged account was in
