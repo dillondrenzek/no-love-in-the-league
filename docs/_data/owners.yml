@@ -1969,8 +1969,8 @@ tx_heatmap:
       color: '#fce5bf'
   - id: gganoom
     name: Grant
-    total: 91
-    tx_per_year: 30.3
+    total: 93
+    tx_per_year: 31.0
     cells:
     - year: 2018
       count: null
@@ -1997,8 +1997,8 @@ tx_heatmap:
       count: 34
       color: '#fbd9a2'
     - year: 2026
-      count: 30
-      color: '#fcdca9'
+      count: 32
+      color: '#fbdba5'
   - id: henpen28
     name: Henry
     total: 360

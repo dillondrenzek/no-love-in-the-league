@@ -9064,7 +9064,7 @@ gganoom:
     playoff_apps: 2
     trades: 1
     trades_known: true
-    tx_per_year: 30.3
+    tx_per_year: 31.0
     tx_known: true
     seasons: 3
     best_finish:
@@ -9089,7 +9089,7 @@ gganoom:
     logo: https://g.espncdn.com/lm-static/logo-packs/ffl/SmackTalk-LeoEspinosa/u_mad_bro-09.svg
     finish: 4th
     record: 9-5
-    tx: 30
+    tx: 32
     in_progress: true
     pf: 1703.9
     pa: 1406.2
@@ -9346,6 +9346,10 @@ gganoom:
       via: add
       week: 16
       waiver: true
+    - player: Isaac TeSlaa
+      via: add
+      week: 16
+      waiver: false
   - year: 2025
     players:
     - player: Ashton Jeanty
@@ -9606,11 +9610,6 @@ gganoom:
       cost: R13
       basis: Undrafted
       ineligible: false
-    - player: Samaje Perine
-      pos: RB
-      cost: R13
-      basis: Undrafted
-      ineligible: false
     - player: Amon-Ra St. Brown
       pos: WR
       cost: Ineligible
@@ -9627,6 +9626,11 @@ gganoom:
       basis: Drafted R10
       ineligible: false
     - player: Elic Ayomanor
+      pos: WR
+      cost: R13
+      basis: Undrafted
+      ineligible: false
+    - player: Isaac TeSlaa
       pos: WR
       cost: R13
       basis: Undrafted

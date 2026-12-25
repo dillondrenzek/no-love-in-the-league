@@ -657,7 +657,7 @@ detail:
           - label: null
             week: 16
             decided: false
-            live: false
+            live: true
             bye: false
             winner_fid: null
             loser_fid: null
@@ -666,13 +666,13 @@ detail:
               fid: jackperkins74
               name: Skol Tucking Kevs Team
               logo: https://g.espncdn.com/lm-static/logo-packs/ffl/BoneHeads-ToddDetwiler/BoneHeads-07a.svg
-              score: null
+              score: 3.2
             away:
               seed: 6
               fid: kevbots22
               name: Remember the Nice Guys, ChatGPT
               logo: http://news.images.itv.com/image/file/662476/stream_img.jpg
-              score: null
+              score: 8.6
           - label: null
             week: 16
             decided: false
@@ -685,13 +685,13 @@ detail:
               fid: zachzoske
               name: Tuten Your Mother, Respectfully
               logo: https://www.thedrawplay.com/wp-content/uploads/2021/08/Dolphins-3.png
-              score: 0.0
+              score: 3.7
             away:
               seed: 4
               fid: gganoom
               name: One Big Beautiful Dillbot
               logo: https://g.espncdn.com/lm-static/logo-packs/ffl/SmackTalk-LeoEspinosa/u_mad_bro-09.svg
-              score: 4.0
+              score: 18.5
           - label: 5th Place
             week: 16
             decided: false
@@ -704,7 +704,7 @@ detail:
               fid: sturmanator15
               name: The People's Commissioner
               logo: https://g.espncdn.com/lm-static/logo-packs/core/DIS_Avengers_EndGame/DIS_Avengers_EndGame_Thanos.svg
-              score: 0.0
+              score: 8.4
             away:
               seed: 5
               fid: whowonthelastsuperbowl
@@ -817,7 +817,7 @@ detail:
           - label: 7th Place
             week: 16
             decided: false
-            live: false
+            live: true
             bye: false
             winner_fid: null
             loser_fid: null
@@ -826,13 +826,13 @@ detail:
               fid: alexandra
               name: Cornstar
               logo: https://g.espncdn.com/lm-static/logo-packs/ffl/MickeyAndDonald-Disney/Disney-03.svg
-              score: null
+              score: 17.2
             away:
               seed: 8
               fid: schirmerj
               name: Return of the IDP
               logo: http://a.espncdn.com/photo/2012/0907/simmons_iliustration_g_mp_640.jpg
-              score: null
+              score: 8.4
           - label: null
             week: 16
             decided: false
@@ -845,13 +845,13 @@ detail:
               fid: lukstein
               name: 2x Runner Up
               logo: https://g.espncdn.com/s/ffllm/logos/TeamMascots-RobbHarskamp/Team_Mascots-08.svg
-              score: 43.4
+              score: 64.1
             away:
               seed: 7
               fid: purpsworth
               name: I am dead inside
               logo: https://i.pinimg.com/564x/0b/e6/03/0be603a7f804d6d4b34b6f09510859ce.jpg
-              score: 0.0
+              score: 8.6
           - label: null
             week: 16
             decided: false
@@ -864,13 +864,13 @@ detail:
               fid: theoceanpulse
               name: Im Bleeding Making Me the Shiva
               logo: https://mystique-api.fantasy.espn.com/apis/v1/domains/lm/images/7062ab60-dd9b-11f1-8902-81b7ea60f4aa
-              score: 0.0
+              score: 14.8
             away:
               seed: 9
               fid: shawne2520997
               name: Swift kick in the Dak
               logo: https://g.espncdn.com/lm-static/logo-packs/ffl/Talent-ChipWass/talent-russini_2.svg
-              score: 12.8
+              score: 33.8
           consolation: []
         - label: Round 3
           week: 17
