@@ -1,6 +1,6 @@
 season: 2026
 week: 16
-captured_at: '2026-12-26T03:48:18+00:00'
+captured_at: '2026-12-26T10:43:34+00:00'
 rosters:
 - manager_id: '{1C08B299-B471-49F1-88B2-99B47149F176}'
   team_id: 1
@@ -10,7 +10,7 @@ rosters:
     pos: WR
     starter: true
     proj: 16.62
-    actual: 19.0
+    actual: 22.7
     injury: ''
     pro_team: SEA
     bye_week: 11
@@ -98,7 +98,7 @@ rosters:
     pos: WR
     starter: false
     proj: 7.16
-    actual: 7.6
+    actual: 10.3
     injury: ''
     pro_team: LAR
     bye_week: 11
@@ -322,7 +322,7 @@ rosters:
     pos: RB
     starter: true
     proj: 7.93
-    actual: 4.7
+    actual: 7.6
     injury: ''
     pro_team: LAR
     bye_week: 11
@@ -362,7 +362,7 @@ rosters:
     pos: K
     starter: true
     proj: 8.95
-    actual: 7.0
+    actual: 10.0
     injury: ''
     pro_team: SEA
     bye_week: 11
@@ -371,7 +371,7 @@ rosters:
     starter: true
     proj: 6.23
     actual: 14.6
-    injury: ''
+    injury: QUESTIONABLE
     pro_team: BUF
     bye_week: 7
   - player: Ravens D/ST
@@ -494,7 +494,7 @@ rosters:
     pos: K
     starter: true
     proj: 7.26
-    actual: 4.0
+    actual: 9.0
     injury: ''
     pro_team: LAR
     bye_week: 11
@@ -510,7 +510,7 @@ rosters:
     pos: RB
     starter: false
     proj: 6.07
-    actual: 1.6
+    actual: 2.2
     injury: ''
     pro_team: SEA
     bye_week: 11
@@ -726,7 +726,7 @@ rosters:
     pos: QB
     starter: false
     proj: 11.3
-    actual: 3.2
+    actual: 3.6
     injury: ''
     pro_team: LAR
     bye_week: 11
@@ -834,7 +834,7 @@ rosters:
     pos: WR
     starter: true
     proj: 4.73
-    actual: 2.8
+    actual: 3.0
     injury: ''
     pro_team: SEA
     bye_week: 11
@@ -1122,7 +1122,7 @@ rosters:
     pos: D/ST
     starter: true
     proj: 7.06
-    actual: 8.0
+    actual: 9.0
     injury: ''
     pro_team: SEA
     bye_week: 11
@@ -1386,7 +1386,7 @@ rosters:
     pos: RB
     starter: true
     proj: 12.55
-    actual: 13.0
+    actual: 12.9
     injury: ''
     pro_team: SEA
     bye_week: 11
@@ -1446,7 +1446,7 @@ rosters:
     pos: D/ST
     starter: false
     proj: 6.83
-    actual: 4.0
+    actual: 1.0
     injury: ''
     pro_team: LAR
     bye_week: 11
