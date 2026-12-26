@@ -1,6 +1,6 @@
 season: 2026
 week: 16
-captured_at: '2026-12-26T10:43:34+00:00'
+captured_at: '2026-12-26T17:07:05+00:00'
 rosters:
 - manager_id: '{1C08B299-B471-49F1-88B2-99B47149F176}'
   team_id: 1
@@ -157,7 +157,7 @@ rosters:
   - player: Ashton Jeanty
     pos: RB
     starter: true
-    proj: 16.73
+    proj: 16.71
     actual: null
     injury: ''
     pro_team: LV
@@ -205,7 +205,7 @@ rosters:
   - player: Jakobi Meyers
     pos: WR
     starter: false
-    proj: 9.44
+    proj: 9.45
     actual: null
     injury: ''
     pro_team: JAX
@@ -253,7 +253,7 @@ rosters:
   - player: Saints D/ST
     pos: D/ST
     starter: true
-    proj: 7.77
+    proj: 7.74
     actual: null
     injury: ''
     pro_team: 'NO'
@@ -617,7 +617,7 @@ rosters:
   - player: Parker Washington
     pos: WR
     starter: true
-    proj: 14.25
+    proj: 14.27
     actual: null
     injury: ''
     pro_team: JAX
@@ -733,7 +733,7 @@ rosters:
   - player: Tre Tucker
     pos: WR
     starter: false
-    proj: 7.73
+    proj: 8.74
     actual: null
     injury: ''
     pro_team: LV
@@ -793,7 +793,7 @@ rosters:
   - player: Rashee Rice
     pos: WR
     starter: true
-    proj: 6.88
+    proj: 6.87
     actual: null
     injury: ''
     pro_team: KC
@@ -825,7 +825,7 @@ rosters:
   - player: J.K. Dobbins
     pos: RB
     starter: true
-    proj: 6.58
+    proj: 7.22
     actual: null
     injury: ''
     pro_team: JAX
@@ -949,7 +949,7 @@ rosters:
   - player: Rico Dowdle
     pos: RB
     starter: true
-    proj: 8.72
+    proj: 8.71
     actual: null
     injury: ''
     pro_team: PIT
@@ -1237,7 +1237,7 @@ rosters:
   - player: Buccaneers D/ST
     pos: D/ST
     starter: true
-    proj: 7.31
+    proj: 7.28
     actual: null
     injury: ''
     pro_team: TB
@@ -1269,7 +1269,7 @@ rosters:
   - player: Pat Freiermuth
     pos: TE
     starter: false
-    proj: 5.98
+    proj: 5.97
     actual: null
     injury: QUESTIONABLE
     pro_team: PIT
@@ -1297,7 +1297,7 @@ rosters:
   - player: Brock Bowers
     pos: TE
     starter: true
-    proj: 13.9
+    proj: 14.4
     actual: null
     injury: QUESTIONABLE
     pro_team: LV
@@ -1305,7 +1305,7 @@ rosters:
   - player: Jaylen Warren
     pos: RB
     starter: true
-    proj: 12.88
+    proj: 12.87
     actual: null
     injury: ''
     pro_team: PIT
@@ -1445,7 +1445,7 @@ rosters:
   - player: Rams D/ST
     pos: D/ST
     starter: false
-    proj: 6.83
+    proj: 6.91
     actual: 1.0
     injury: ''
     pro_team: LAR
@@ -1485,7 +1485,7 @@ rosters:
   - player: Cam Ward
     pos: QB
     starter: true
-    proj: 22.61
+    proj: 22.56
     actual: null
     injury: ''
     pro_team: TEN
