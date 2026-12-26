@@ -256,7 +256,7 @@
     result: miss
     winner_id: zachzoske
   projected_at: Sep 9, 2026 · 12:14 AM PDT
-  updated_at: Dec 25, 6:46 PM PST
+  updated_at: Dec 25, 7:48 PM PST
   current: false
   power:
   - rank: 1
@@ -656,7 +656,7 @@
     result: hit
     winner_id: schirmerj
   projected_at: Sep 17, 2026 · 1:57 PM PDT
-  updated_at: Dec 25, 6:46 PM PST
+  updated_at: Dec 25, 7:48 PM PST
   current: false
   power:
   - rank: 1
@@ -1049,7 +1049,7 @@
     result: hit
     winner_id: zachzoske
   projected_at: Sep 24, 2026 · 9:10 AM PDT
-  updated_at: Dec 25, 6:46 PM PST
+  updated_at: Dec 25, 7:48 PM PST
   current: false
   power:
   - rank: 1
@@ -1449,7 +1449,7 @@
     result: hit
     winner_id: zachzoske
   projected_at: Oct 1, 2026 · 3:13 PM PDT
-  updated_at: Dec 25, 6:46 PM PST
+  updated_at: Dec 25, 7:48 PM PST
   current: false
   power:
   - rank: 1
@@ -1830,7 +1830,7 @@
     result: miss
     winner_id: theoceanpulse
   projected_at: Oct 8, 2026 · 11:06 AM PDT
-  updated_at: Dec 25, 6:46 PM PST
+  updated_at: Dec 25, 7:48 PM PST
   current: false
   power:
   - rank: 1
@@ -2211,7 +2211,7 @@
     result: miss
     winner_id: zachzoske
   projected_at: Oct 15, 2026 · 3:56 PM PDT
-  updated_at: Dec 25, 6:46 PM PST
+  updated_at: Dec 25, 7:48 PM PST
   current: false
   power:
   - rank: 1
@@ -2592,7 +2592,7 @@
     result: hit
     winner_id: zachzoske
   projected_at: Oct 22, 2026 · 11:48 AM PDT
-  updated_at: Dec 25, 6:46 PM PST
+  updated_at: Dec 25, 7:48 PM PST
   current: false
   power:
   - rank: 1
@@ -2973,7 +2973,7 @@
     result: hit
     winner_id: zachzoske
   projected_at: Oct 29, 2026 · 12:13 PM PDT
-  updated_at: Dec 25, 6:46 PM PST
+  updated_at: Dec 25, 7:48 PM PST
   current: false
   power:
   - rank: 1
@@ -3354,7 +3354,7 @@
     result: hit
     winner_id: zachzoske
   projected_at: Nov 5, 2026 · 1:24 PM PST
-  updated_at: Dec 25, 6:46 PM PST
+  updated_at: Dec 25, 7:48 PM PST
   current: false
   power:
   - rank: 1
@@ -3735,7 +3735,7 @@
     result: hit
     winner_id: zachzoske
   projected_at: Nov 12, 2026 · 1:08 PM PST
-  updated_at: Dec 25, 6:46 PM PST
+  updated_at: Dec 25, 7:48 PM PST
   current: false
   power:
   - rank: 1
@@ -4116,7 +4116,7 @@
     result: hit
     winner_id: zachzoske
   projected_at: Nov 19, 2026 · 2:01 PM PST
-  updated_at: Dec 25, 6:46 PM PST
+  updated_at: Dec 25, 7:48 PM PST
   current: false
   power:
   - rank: 1
@@ -4497,7 +4497,7 @@
     result: miss
     winner_id: kevbots22
   projected_at: Nov 26, 2026 · 6:41 PM PST
-  updated_at: Dec 25, 6:46 PM PST
+  updated_at: Dec 25, 7:48 PM PST
   current: false
   power:
   - rank: 1
@@ -4878,7 +4878,7 @@
     result: hit
     winner_id: whowonthelastsuperbowl
   projected_at: Dec 3, 2026 · 12:12 PM PST
-  updated_at: Dec 25, 6:46 PM PST
+  updated_at: Dec 25, 7:48 PM PST
   current: false
   power:
   - rank: 1
@@ -5259,7 +5259,7 @@
     result: miss
     winner_id: zachzoske
   projected_at: Dec 10, 2026 · 3:16 PM PST
-  updated_at: Dec 25, 6:46 PM PST
+  updated_at: Dec 25, 7:48 PM PST
   current: false
   power:
   - rank: 1
@@ -5618,7 +5618,7 @@
     result: hit
     winner_id: schirmerj
   projected_at: Dec 17, 2026 · 2:16 PM PST
-  updated_at: Dec 25, 6:46 PM PST
+  updated_at: Dec 25, 7:48 PM PST
   current: false
   power:
   - rank: 1
@@ -5795,10 +5795,10 @@
     home_seed: 2
     away_seed: 4
     home_score: 3.7
-    away_score: 40.6
+    away_score: 46.1
     winner_id: null
     tie: false
-    margin: 36.9
+    margin: 42.4
     home_proj: 130.8
     away_proj: 119.9
   - &id007
@@ -5822,11 +5822,11 @@
     label: 5th Place
     home_seed: 3
     away_seed: 5
-    home_score: 23.3
+    home_score: 41.4
     away_score: 23.6
     winner_id: null
     tie: false
-    margin: 0.3
+    margin: 17.8
     home_proj: 127.8
     away_proj: 105.0
   - &id008
@@ -5850,11 +5850,11 @@
     label: 7th Place
     home_seed: 10
     away_seed: 8
-    home_score: 18.7
-    away_score: 59.4
+    home_score: 20.0
+    away_score: 62.8
     winner_id: null
     tie: false
-    margin: 40.7
+    margin: 42.8
     home_proj: 99.4
     away_proj: 102.3
   - &id009
@@ -6023,7 +6023,7 @@
     decided: false
     result: null
   projected_at: Dec 24, 2026 · 3:58 PM PST
-  updated_at: Dec 25, 6:46 PM PST
+  updated_at: Dec 25, 7:48 PM PST
   current: true
   power:
   - rank: 1

@@ -1,6 +1,6 @@
 season: 2026
 week: 16
-captured_at: '2026-12-26T02:46:06+00:00'
+captured_at: '2026-12-26T03:48:18+00:00'
 rosters:
 - manager_id: '{1C08B299-B471-49F1-88B2-99B47149F176}'
   team_id: 1
@@ -10,7 +10,7 @@ rosters:
     pos: WR
     starter: true
     proj: 16.62
-    actual: 3.7
+    actual: 19.0
     injury: ''
     pro_team: SEA
     bye_week: 11
@@ -50,7 +50,7 @@ rosters:
     pos: RB
     starter: true
     proj: 15.38
-    actual: 11.2
+    actual: 14.0
     injury: ''
     pro_team: LAR
     bye_week: 11
@@ -322,7 +322,7 @@ rosters:
     pos: RB
     starter: true
     proj: 7.93
-    actual: 2.3
+    actual: 4.7
     injury: ''
     pro_team: LAR
     bye_week: 11
@@ -362,7 +362,7 @@ rosters:
     pos: K
     starter: true
     proj: 8.95
-    actual: 6.0
+    actual: 7.0
     injury: ''
     pro_team: SEA
     bye_week: 11
@@ -407,7 +407,7 @@ rosters:
     starter: true
     proj: 10.72
     actual: 12.5
-    injury: ''
+    injury: QUESTIONABLE
     pro_team: BUF
     bye_week: 7
   - player: RJ Harvey
@@ -726,7 +726,7 @@ rosters:
     pos: QB
     starter: false
     proj: 11.3
-    actual: 2.4
+    actual: 3.2
     injury: ''
     pro_team: LAR
     bye_week: 11
@@ -834,7 +834,7 @@ rosters:
     pos: WR
     starter: true
     proj: 4.73
-    actual: 1.5
+    actual: 2.8
     injury: ''
     pro_team: SEA
     bye_week: 11
@@ -1386,7 +1386,7 @@ rosters:
     pos: RB
     starter: true
     proj: 12.55
-    actual: 7.5
+    actual: 13.0
     injury: ''
     pro_team: SEA
     bye_week: 11
@@ -1446,7 +1446,7 @@ rosters:
     pos: D/ST
     starter: false
     proj: 6.83
-    actual: 6.0
+    actual: 4.0
     injury: ''
     pro_team: LAR
     bye_week: 11
