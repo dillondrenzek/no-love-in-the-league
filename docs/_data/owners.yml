@@ -1617,8 +1617,8 @@ tx_heatmap:
   rows:
   - id: jackperkins74
     name: Jack
-    total: 1133
-    tx_per_year: 125.9
+    total: 1137
+    tx_per_year: 126.3
     cells:
     - year: 2018
       count: 75
@@ -1645,8 +1645,8 @@ tx_heatmap:
       count: 130
       color: '#f28742'
     - year: 2026
-      count: 128
-      color: '#f28942'
+      count: 132
+      color: '#f28541'
   - id: zachzoske
     name: Zach
     total: 1024
