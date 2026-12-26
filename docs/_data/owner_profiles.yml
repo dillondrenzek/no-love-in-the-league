@@ -11545,7 +11545,7 @@ purpsworth:
     playoff_apps: 5
     trades: 6
     trades_known: true
-    tx_per_year: 43.0
+    tx_per_year: 43.2
     tx_known: true
     seasons: 8
     best_finish:
@@ -11569,7 +11569,7 @@ purpsworth:
     logo: https://i.pinimg.com/564x/0b/e6/03/0be603a7f804d6d4b34b6f09510859ce.jpg
     finish: 6th
     record: 8-6
-    tx: 30
+    tx: 32
     in_progress: true
     pf: 1465.5
     pa: 1470.6
@@ -11954,6 +11954,10 @@ purpsworth:
       week: 15
       waiver: false
     - player: Matt Gay
+      via: add
+      week: 16
+      waiver: false
+    - player: Reggie Virgil
       via: add
       week: 16
       waiver: false
@@ -13100,11 +13104,6 @@ purpsworth:
       cost: R13
       basis: Undrafted
       ineligible: false
-    - player: Raheim Sanders
-      pos: RB
-      cost: R13
-      basis: Undrafted
-      ineligible: false
     - player: Drake London
       pos: WR
       cost: Ineligible
@@ -13131,6 +13130,11 @@ purpsworth:
       basis: Undrafted
       ineligible: false
     - player: Omar Cooper Jr.
+      pos: WR
+      cost: R13
+      basis: Undrafted
+      ineligible: false
+    - player: Reggie Virgil
       pos: WR
       cost: R13
       basis: Undrafted

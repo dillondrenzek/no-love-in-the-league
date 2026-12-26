@@ -1841,8 +1841,8 @@ tx_heatmap:
       color: '#fac97b'
   - id: purpsworth
     name: Trevor
-    total: 344
-    tx_per_year: 43.0
+    total: 346
+    tx_per_year: 43.2
     cells:
     - year: 2018
       count: null
@@ -1869,8 +1869,8 @@ tx_heatmap:
       count: 41
       color: '#fbd495'
     - year: 2026
-      count: 30
-      color: '#fcdca9'
+      count: 32
+      color: '#fbdba5'
   - id: whowonthelastsuperbowl
     name: Nate
     total: 344
