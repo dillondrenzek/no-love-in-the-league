@@ -1713,8 +1713,8 @@ tx_heatmap:
       color: '#f8ae4b'
   - id: theoceanpulse
     name: Dillon
-    total: 523
-    tx_per_year: 58.1
+    total: 525
+    tx_per_year: 58.3
     cells:
     - year: 2018
       count: 32
@@ -1741,8 +1741,8 @@ tx_heatmap:
       count: 50
       color: '#facd84'
     - year: 2026
-      count: 89
-      color: '#f8ae4b'
+      count: 91
+      color: '#f7ac4b'
   - id: schirmerj
     name: Jono
     total: 511

@@ -1,6 +1,6 @@
 season: 2026
 week: 16
-captured_at: '2026-12-27T03:23:16+00:00'
+captured_at: '2026-12-27T05:59:47+00:00'
 rosters:
 - manager_id: '{1C08B299-B471-49F1-88B2-99B47149F176}'
   team_id: 1
@@ -314,7 +314,7 @@ rosters:
     pos: RB
     starter: false
     proj: 2.76
-    actual: 1.5
+    actual: 4.2
     injury: ''
     pro_team: WSH
     bye_week: 7
@@ -478,7 +478,7 @@ rosters:
     pos: RB
     starter: false
     proj: 6.36
-    actual: 3.1
+    actual: 3.0
     injury: ''
     pro_team: WSH
     bye_week: 7
@@ -546,7 +546,7 @@ rosters:
     pos: D/ST
     starter: true
     proj: 7.07
-    actual: 11.0
+    actual: 7.0
     injury: ''
     pro_team: MIN
     bye_week: 6
@@ -626,7 +626,7 @@ rosters:
     pos: WR
     starter: false
     proj: 7.17
-    actual: 10.1
+    actual: 18.8
     injury: QUESTIONABLE
     pro_team: WSH
     bye_week: 7
@@ -670,7 +670,7 @@ rosters:
     pos: WR
     starter: true
     proj: 16.07
-    actual: 4.4
+    actual: 8.9
     injury: ''
     pro_team: MIN
     bye_week: 6
@@ -742,7 +742,7 @@ rosters:
     pos: TE
     starter: false
     proj: 8.99
-    actual: 3.6
+    actual: 6.4
     injury: QUESTIONABLE
     pro_team: MIN
     bye_week: 6
@@ -774,7 +774,7 @@ rosters:
     pos: D/ST
     starter: true
     proj: 6.14
-    actual: 8.0
+    actual: 9.0
     injury: ''
     pro_team: WSH
     bye_week: 7
@@ -958,7 +958,7 @@ rosters:
     pos: QB
     starter: false
     proj: 14.08
-    actual: 7.4
+    actual: 14.3
     injury: ''
     pro_team: WSH
     bye_week: 7
@@ -1014,7 +1014,7 @@ rosters:
     pos: QB
     starter: true
     proj: 15.83
-    actual: 10.5
+    actual: 13.3
     injury: ''
     pro_team: MIN
     bye_week: 6
@@ -1090,7 +1090,7 @@ rosters:
     pos: RB
     starter: true
     proj: 9.34
-    actual: 9.1
+    actual: 11.0
     injury: QUESTIONABLE
     pro_team: MIN
     bye_week: 6
@@ -1230,7 +1230,7 @@ rosters:
     pos: RB
     starter: true
     proj: 9.16
-    actual: 15.7
+    actual: 20.7
     injury: ''
     pro_team: WSH
     bye_week: 7
@@ -1266,13 +1266,13 @@ rosters:
     injury: ''
     pro_team: LV
     bye_week: 13
-  - player: Pat Freiermuth
+  - player: Gunnar Helm
     pos: TE
     starter: false
-    proj: 0.0
+    proj: 8.02
     actual: null
-    injury: OUT
-    pro_team: PIT
+    injury: ''
+    pro_team: TEN
     bye_week: 9
 - manager_id: '{B3BF20F1-A5BA-40D2-BF20-F1A5BA00D2BF}'
   team_id: 13
@@ -1470,7 +1470,7 @@ rosters:
     pos: WR
     starter: true
     proj: 9.29
-    actual: 2.6
+    actual: 4.7
     injury: ''
     pro_team: MIN
     bye_week: 6
