@@ -4,7 +4,7 @@
 
 season: 2026
 source: the-league-espn-api
-updated_at: 2026-12-27T17:37:35+00:00
+updated_at: 2026-12-27T21:26:10+00:00
 weeks_in_regular_season: 14
 
 # Lifecycle state (see design/season-state.md) — the site renders off this,
@@ -179,12 +179,12 @@ matchups:
   - { week: 15, home: schirmerj, away: shawne2520997, home_score: 126.4, away_score: 116.2, playoff: true }
   - { week: 15, home: sturmanator15, away: kevbots22, home_score: 148.1, away_score: 175.7, playoff: true }
   - { week: 15, home: whowonthelastsuperbowl, away: gganoom, home_score: 85.4, away_score: 108.9, playoff: true }
-  - { week: 16, home: jackperkins74, away: kevbots22, home_score: 24.6, away_score: 27.5, playoff: true, final: false, home_proj: 128.8, away_proj: 128.31 }
-  - { week: 16, home: lukstein, away: purpsworth, home_score: 90.1, away_score: 34.9, playoff: true, final: false, home_proj: 108.14, away_proj: 105.56 }
-  - { week: 16, home: schirmerj, away: alexandra, home_score: 68.7, away_score: 44.7, playoff: true, final: false, home_proj: 103.43, away_proj: 99.64 }
-  - { week: 16, home: sturmanator15, away: whowonthelastsuperbowl, home_score: 45.1, away_score: 54.1, playoff: true, final: false, home_proj: 127.78, away_proj: 105.03 }
-  - { week: 16, home: theoceanpulse, away: shawne2520997, home_score: 39.0, away_score: 38.5, playoff: true, final: false, home_proj: 111.19, away_proj: 125.13 }
-  - { week: 16, home: zachzoske, away: gganoom, home_score: 35.9, away_score: 46.0, playoff: true, final: false, home_proj: 130.33, away_proj: 117.71 }
+  - { week: 16, home: jackperkins74, away: kevbots22, home_score: 54.8, away_score: 96.9, playoff: true, final: false, home_proj: 128.8, away_proj: 128.31 }
+  - { week: 16, home: lukstein, away: purpsworth, home_score: 105.2, away_score: 91.6, playoff: true, final: false, home_proj: 108.14, away_proj: 105.56 }
+  - { week: 16, home: schirmerj, away: alexandra, home_score: 78.7, away_score: 53.6, playoff: true, final: false, home_proj: 103.43, away_proj: 99.64 }
+  - { week: 16, home: sturmanator15, away: whowonthelastsuperbowl, home_score: 63.3, away_score: 66.9, playoff: true, final: false, home_proj: 127.78, away_proj: 105.03 }
+  - { week: 16, home: theoceanpulse, away: shawne2520997, home_score: 81.4, away_score: 66.7, playoff: true, final: false, home_proj: 111.19, away_proj: 125.13 }
+  - { week: 16, home: zachzoske, away: gganoom, home_score: 80.0, away_score: 56.1, playoff: true, final: false, home_proj: 130.33, away_proj: 117.71 }
 
 # Completed trades this season (franchise-keyed). ESPN reveals a trade's
 # contents only to its participants, so trades no merged account was in
@@ -457,7 +457,7 @@ transactions:
   sturmanator15: { adds: 46, drops: 42, moves: 88 }
   theoceanpulse: { adds: 50, drops: 41, moves: 91 }
   whowonthelastsuperbowl: { adds: 32, drops: 16, moves: 48 }
-  zachzoske: { adds: 64, drops: 46, moves: 110 }
+  zachzoske: { adds: 65, drops: 47, moves: 112 }
 
 # Everyone rostered this season per franchise: the union of drafted players,
 # waiver/FA adds, and trade acquisitions, deduped by player and tagged with
@@ -2098,6 +2098,10 @@ rosters:
     week: 15
     waiver: false
   - player: Brian Robinson Jr.
+    via: add
+    week: 16
+    waiver: false
+  - player: Patrick Mahomes
     via: add
     week: 16
     waiver: false

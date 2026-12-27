@@ -3314,7 +3314,7 @@ zachzoske:
     playoff_apps: 6
     trades: 23
     trades_known: true
-    tx_per_year: 113.8
+    tx_per_year: 114.0
     tx_known: false
     seasons: 13
     best_finish:
@@ -3337,7 +3337,7 @@ zachzoske:
     logo: https://www.thedrawplay.com/wp-content/uploads/2021/08/Dolphins-3.png
     finish: 2nd
     record: 10-4
-    tx: 110
+    tx: 112
     in_progress: true
     pf: 1741.6
     pa: 1484.8
@@ -4111,6 +4111,10 @@ zachzoske:
       week: 15
       waiver: false
     - player: Brian Robinson Jr.
+      via: add
+      week: 16
+      waiver: false
+    - player: Patrick Mahomes
       via: add
       week: 16
       waiver: false
@@ -6297,6 +6301,11 @@ zachzoske:
       cost: R3
       basis: Drafted R5
       ineligible: false
+    - player: Patrick Mahomes
+      pos: QB
+      cost: R9
+      basis: Drafted R11
+      ineligible: false
     - player: Bijan Robinson
       pos: RB
       cost: Ineligible
@@ -6331,11 +6340,6 @@ zachzoske:
       pos: WR
       cost: R2
       basis: Drafted R4
-      ineligible: false
-    - player: De'Zhaun Stribling
-      pos: WR
-      cost: R4
-      basis: Drafted R6
       ineligible: false
     - player: Jakobi Meyers
       pos: WR
