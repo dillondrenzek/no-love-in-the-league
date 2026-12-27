@@ -16642,7 +16642,7 @@ shawne2520997:
     playoff_apps: 8
     trades: 5
     trades_known: true
-    tx_per_year: 54.9
+    tx_per_year: 55.1
     tx_known: false
     seasons: 11
     best_finish:
@@ -16666,7 +16666,7 @@ shawne2520997:
     logo: https://g.espncdn.com/lm-static/logo-packs/ffl/Talent-ChipWass/talent-russini_2.svg
     finish: 9th
     record: 5-9
-    tx: 79
+    tx: 81
     in_progress: true
     pf: 1574.6
     pa: 1636.7
@@ -17187,6 +17187,10 @@ shawne2520997:
       via: add
       week: 16
       waiver: true
+    - player: Tommy Tremble
+      via: add
+      week: 16
+      waiver: false
   - year: 2025
     players:
     - player: Jahmyr Gibbs
@@ -18465,11 +18469,6 @@ shawne2520997:
       cost: R10
       basis: Drafted R12
       ineligible: false
-    - player: Jaylen Wright
-      pos: RB
-      cost: R13
-      basis: Undrafted
-      ineligible: false
     - player: Kaelon Black
       pos: RB
       cost: R13
@@ -18501,6 +18500,11 @@ shawne2520997:
       basis: Drafted R11
       ineligible: false
     - player: Brenton Strange
+      pos: TE
+      cost: R13
+      basis: Undrafted
+      ineligible: false
+    - player: Tommy Tremble
       pos: TE
       cost: R13
       basis: Undrafted
