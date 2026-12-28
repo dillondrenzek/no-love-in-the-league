@@ -1,6 +1,6 @@
 season: 2026
 week: 16
-captured_at: '2026-12-28T03:52:20+00:00'
+captured_at: '2026-12-28T06:12:03+00:00'
 rosters:
 - manager_id: '{1C08B299-B471-49F1-88B2-99B47149F176}'
   team_id: 1
@@ -142,7 +142,7 @@ rosters:
     pos: RB
     starter: true
     proj: 17.08
-    actual: 11.3
+    actual: 11.5
     injury: QUESTIONABLE
     pro_team: JAX
     bye_week: 7
@@ -182,7 +182,7 @@ rosters:
     pos: K
     starter: true
     proj: 11.14
-    actual: 12.0
+    actual: 18.0
     injury: ''
     pro_team: JAX
     bye_week: 7
@@ -206,7 +206,7 @@ rosters:
     pos: WR
     starter: false
     proj: 9.45
-    actual: 12.1
+    actual: 13.6
     injury: ''
     pro_team: JAX
     bye_week: 7
@@ -530,7 +530,7 @@ rosters:
     pos: QB
     starter: true
     proj: 21.15
-    actual: 9.5
+    actual: 15.6
     injury: QUESTIONABLE
     pro_team: JAX
     bye_week: 7
@@ -586,7 +586,7 @@ rosters:
     pos: WR
     starter: true
     proj: 11.93
-    actual: 22.3
+    actual: 26.3
     injury: ''
     pro_team: DAL
     bye_week: 14
@@ -818,7 +818,7 @@ rosters:
     pos: RB
     starter: false
     proj: 14.98
-    actual: 4.9
+    actual: 5.4
     injury: ''
     pro_team: DAL
     bye_week: 14
@@ -826,7 +826,7 @@ rosters:
     pos: RB
     starter: true
     proj: 7.22
-    actual: 3.0
+    actual: 9.4
     injury: ''
     pro_team: JAX
     bye_week: 7
@@ -1059,7 +1059,7 @@ rosters:
     starter: true
     proj: 16.12
     actual: 9.2
-    injury: ''
+    injury: QUESTIONABLE
     pro_team: DAL
     bye_week: 14
   - player: Davante Adams
@@ -1430,7 +1430,7 @@ rosters:
     pos: QB
     starter: false
     proj: 19.48
-    actual: 21.6
+    actual: 22.8
     injury: ''
     pro_team: DAL
     bye_week: 14
