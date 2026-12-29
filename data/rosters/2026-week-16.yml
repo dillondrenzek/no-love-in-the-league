@@ -1,6 +1,6 @@
 season: 2026
 week: 16
-captured_at: '2026-12-29T00:21:35+00:00'
+captured_at: '2026-12-29T04:42:15+00:00'
 rosters:
 - manager_id: '{1C08B299-B471-49F1-88B2-99B47149F176}'
   team_id: 1
@@ -150,7 +150,7 @@ rosters:
     pos: TE
     starter: true
     proj: 11.16
-    actual: null
+    actual: 19.1
     injury: ''
     pro_team: NYG
     bye_week: 8
@@ -290,7 +290,7 @@ rosters:
     pos: WR
     starter: true
     proj: 12.26
-    actual: null
+    actual: 13.0
     injury: ''
     pro_team: DET
     bye_week: 6
@@ -578,7 +578,7 @@ rosters:
     pos: RB
     starter: false
     proj: 9.47
-    actual: null
+    actual: 3.3
     injury: ''
     pro_team: NYG
     bye_week: 8
@@ -650,7 +650,7 @@ rosters:
     pos: RB
     starter: false
     proj: 6.61
-    actual: null
+    actual: 5.8
     injury: ''
     pro_team: NYG
     bye_week: 8
@@ -874,7 +874,7 @@ rosters:
     pos: D/ST
     starter: true
     proj: 7.05
-    actual: null
+    actual: 7.0
     injury: ''
     pro_team: DET
     bye_week: 6
@@ -1082,7 +1082,7 @@ rosters:
     pos: TE
     starter: true
     proj: 8.01
-    actual: null
+    actual: 4.0
     injury: ''
     pro_team: DET
     bye_week: 6
@@ -1182,7 +1182,7 @@ rosters:
     pos: QB
     starter: true
     proj: 19.29
-    actual: null
+    actual: 14.0
     injury: ''
     pro_team: DET
     bye_week: 6
@@ -1282,7 +1282,7 @@ rosters:
     pos: WR
     starter: true
     proj: 12.15
-    actual: null
+    actual: 5.1
     injury: ''
     pro_team: NYG
     bye_week: 8
@@ -1370,7 +1370,7 @@ rosters:
     pos: WR
     starter: true
     proj: 12.42
-    actual: null
+    actual: 12.9
     injury: QUESTIONABLE
     pro_team: DET
     bye_week: 6
@@ -1402,7 +1402,7 @@ rosters:
     pos: WR
     starter: false
     proj: 5.81
-    actual: null
+    actual: 0.0
     injury: OUT
     pro_team: DET
     bye_week: 6
@@ -1478,7 +1478,7 @@ rosters:
     pos: RB
     starter: true
     proj: 24.34
-    actual: null
+    actual: 22.4
     injury: ''
     pro_team: DET
     bye_week: 6
@@ -1494,7 +1494,7 @@ rosters:
     pos: RB
     starter: false
     proj: 2.35
-    actual: null
+    actual: 0.0
     injury: OUT
     pro_team: DET
     bye_week: 6
