@@ -1,6 +1,6 @@
 season: 2026
 week: 17
-captured_at: '2026-12-29T11:49:43+00:00'
+captured_at: '2026-12-29T19:22:40+00:00'
 rosters:
 - manager_id: '{1C08B299-B471-49F1-88B2-99B47149F176}'
   team_id: 1
@@ -9,7 +9,7 @@ rosters:
   - player: Jaxon Smith-Njigba
     pos: WR
     starter: true
-    proj: 18.0
+    proj: 18.01
     actual: null
     injury: ''
     pro_team: SEA
@@ -17,7 +17,7 @@ rosters:
   - player: Kenneth Walker III
     pos: RB
     starter: true
-    proj: 19.65
+    proj: 19.66
     actual: null
     injury: ''
     pro_team: KC
@@ -25,7 +25,7 @@ rosters:
   - player: Zay Flowers
     pos: WR
     starter: true
-    proj: 12.09
+    proj: 12.1
     actual: null
     injury: ''
     pro_team: BAL
@@ -33,9 +33,9 @@ rosters:
   - player: Mike Evans
     pos: WR
     starter: true
-    proj: 11.15
+    proj: 11.16
     actual: null
-    injury: OUT
+    injury: QUESTIONABLE
     pro_team: SF
     bye_week: 8
   - player: Tony Pollard
@@ -49,7 +49,7 @@ rosters:
   - player: Blake Corum
     pos: RB
     starter: true
-    proj: 17.08
+    proj: 17.09
     actual: null
     injury: ''
     pro_team: LAR
@@ -57,7 +57,7 @@ rosters:
   - player: Trey McBride
     pos: TE
     starter: true
-    proj: 11.91
+    proj: 11.95
     actual: null
     injury: ''
     pro_team: ARI
@@ -89,7 +89,7 @@ rosters:
   - player: Caleb Williams
     pos: QB
     starter: true
-    proj: 20.11
+    proj: 19.81
     actual: null
     injury: ''
     pro_team: CHI
@@ -105,7 +105,7 @@ rosters:
   - player: Dylan Sampson
     pos: RB
     starter: false
-    proj: 10.51
+    proj: 10.52
     actual: null
     injury: ''
     pro_team: CLE
@@ -113,7 +113,7 @@ rosters:
   - player: Chiefs D/ST
     pos: D/ST
     starter: true
-    proj: 8.44
+    proj: 8.41
     actual: null
     injury: ''
     pro_team: KC
@@ -121,7 +121,7 @@ rosters:
   - player: Shedeur Sanders
     pos: QB
     starter: false
-    proj: 17.25
+    proj: 17.26
     actual: null
     injury: ''
     pro_team: CLE
@@ -133,7 +133,7 @@ rosters:
   - player: Joe Burrow
     pos: QB
     starter: true
-    proj: 22.49
+    proj: 22.51
     actual: null
     injury: ''
     pro_team: CIN
@@ -141,7 +141,7 @@ rosters:
   - player: Bhayshul Tuten
     pos: RB
     starter: true
-    proj: 11.91
+    proj: 11.92
     actual: null
     injury: ''
     pro_team: JAX
@@ -149,7 +149,7 @@ rosters:
   - player: Isaiah Likely
     pos: TE
     starter: true
-    proj: 12.34
+    proj: 12.74
     actual: null
     injury: ''
     pro_team: NYG
@@ -157,15 +157,15 @@ rosters:
   - player: Ashton Jeanty
     pos: RB
     starter: true
-    proj: 17.08
+    proj: 17.09
     actual: null
     injury: ''
     pro_team: LV
     bye_week: 13
   - player: Garrett Wilson
     pos: WR
-    starter: true
-    proj: 10.62
+    starter: false
+    proj: 10.63
     actual: null
     injury: ''
     pro_team: NYJ
@@ -173,7 +173,7 @@ rosters:
   - player: Luther Burden III
     pos: WR
     starter: true
-    proj: 10.55
+    proj: 10.41
     actual: null
     injury: ''
     pro_team: CHI
@@ -205,7 +205,7 @@ rosters:
   - player: Jakobi Meyers
     pos: WR
     starter: false
-    proj: 8.47
+    proj: 8.48
     actual: null
     injury: ''
     pro_team: JAX
@@ -213,15 +213,15 @@ rosters:
   - player: Bijan Robinson
     pos: RB
     starter: true
-    proj: 16.43
+    proj: 16.42
     actual: null
-    injury: OUT
+    injury: QUESTIONABLE
     pro_team: ATL
     bye_week: 11
   - player: Harrison Wallace III
     pos: WR
     starter: false
-    proj: 9.24
+    proj: 9.28
     actual: null
     injury: ''
     pro_team: ARI
@@ -229,7 +229,7 @@ rosters:
   - player: Brian Robinson Jr.
     pos: RB
     starter: false
-    proj: 4.66
+    proj: 4.65
     actual: null
     injury: ''
     pro_team: ATL
@@ -237,19 +237,11 @@ rosters:
   - player: Saints D/ST
     pos: D/ST
     starter: false
-    proj: 6.77
+    proj: 6.69
     actual: null
     injury: ''
     pro_team: 'NO'
     bye_week: 8
-  - player: Patrick Mahomes
-    pos: QB
-    starter: false
-    proj: 18.16
-    actual: null
-    injury: ''
-    pro_team: KC
-    bye_week: 5
 - manager_id: '{D92FE464-BE9C-482A-AFE4-64BE9C882A83}'
   team_id: 3
   team_name: Return of the IDP
@@ -257,7 +249,7 @@ rosters:
   - player: Christian McCaffrey
     pos: RB
     starter: true
-    proj: 20.11
+    proj: 19.55
     actual: null
     injury: ''
     pro_team: SF
@@ -265,7 +257,7 @@ rosters:
   - player: Josh Allen
     pos: QB
     starter: true
-    proj: 25.34
+    proj: 25.36
     actual: null
     injury: ''
     pro_team: BUF
@@ -281,7 +273,7 @@ rosters:
   - player: Jameson Williams
     pos: WR
     starter: true
-    proj: 10.73
+    proj: 10.6
     actual: null
     injury: ''
     pro_team: DET
@@ -289,9 +281,9 @@ rosters:
   - player: Carnell Tate
     pos: WR
     starter: false
-    proj: 12.34
+    proj: 12.35
     actual: null
-    injury: OUT
+    injury: QUESTIONABLE
     pro_team: TEN
     bye_week: 9
   - player: Tucker Kraft
@@ -305,7 +297,7 @@ rosters:
   - player: Rachaad White
     pos: RB
     starter: false
-    proj: 4.16
+    proj: 4.17
     actual: null
     injury: ''
     pro_team: WSH
@@ -313,7 +305,7 @@ rosters:
   - player: Kyren Williams
     pos: RB
     starter: true
-    proj: 9.31
+    proj: 9.32
     actual: null
     injury: ''
     pro_team: LAR
@@ -323,7 +315,7 @@ rosters:
     starter: false
     proj: 3.99
     actual: null
-    injury: ''
+    injury: QUESTIONABLE
     pro_team: KC
     bye_week: 5
   - player: Keaton Mitchell
@@ -361,7 +353,7 @@ rosters:
   - player: Dalton Kincaid
     pos: TE
     starter: true
-    proj: 7.4
+    proj: 7.41
     actual: null
     injury: QUESTIONABLE
     pro_team: BUF
@@ -389,7 +381,7 @@ rosters:
   - player: DeVonta Smith
     pos: WR
     starter: true
-    proj: 11.94
+    proj: 11.96
     actual: null
     injury: ''
     pro_team: PHI
@@ -397,7 +389,7 @@ rosters:
   - player: DJ Moore
     pos: WR
     starter: true
-    proj: 12.37
+    proj: 12.38
     actual: null
     injury: QUESTIONABLE
     pro_team: BUF
@@ -405,7 +397,7 @@ rosters:
   - player: RJ Harvey
     pos: RB
     starter: true
-    proj: 11.59
+    proj: 11.6
     actual: null
     injury: ''
     pro_team: DEN
@@ -421,7 +413,7 @@ rosters:
   - player: Kyle Pitts Sr.
     pos: TE
     starter: true
-    proj: 6.4
+    proj: 6.42
     actual: null
     injury: ''
     pro_team: ATL
@@ -437,7 +429,7 @@ rosters:
   - player: C.J. Stroud
     pos: QB
     starter: true
-    proj: 17.83
+    proj: 17.85
     actual: null
     injury: ''
     pro_team: HOU
@@ -445,7 +437,7 @@ rosters:
   - player: Makai Lemon
     pos: WR
     starter: false
-    proj: 5.49
+    proj: 5.5
     actual: null
     injury: ''
     pro_team: PHI
@@ -453,7 +445,7 @@ rosters:
   - player: 49ers D/ST
     pos: D/ST
     starter: true
-    proj: 7.8
+    proj: 7.81
     actual: null
     injury: ''
     pro_team: SF
@@ -463,13 +455,13 @@ rosters:
     starter: false
     proj: 5.01
     actual: null
-    injury: OUT
+    injury: QUESTIONABLE
     pro_team: CAR
     bye_week: 5
   - player: Austin Ekeler
     pos: RB
     starter: false
-    proj: 5.22
+    proj: 5.23
     actual: null
     injury: ''
     pro_team: WSH
@@ -477,7 +469,7 @@ rosters:
   - player: Tank Bigsby
     pos: RB
     starter: true
-    proj: 4.98
+    proj: 4.99
     actual: null
     injury: ''
     pro_team: PHI
@@ -493,7 +485,7 @@ rosters:
   - player: Mike Washington Jr.
     pos: RB
     starter: false
-    proj: 6.88
+    proj: 6.89
     actual: null
     injury: QUESTIONABLE
     pro_team: LV
@@ -509,19 +501,19 @@ rosters:
   - player: Woody Marks
     pos: RB
     starter: true
-    proj: 8.95
+    proj: 8.96
     actual: null
     injury: ''
     pro_team: HOU
     bye_week: 8
 - manager_id: '{B957C133-CFCE-4DBC-88D7-D8F2CBC0D89F}'
   team_id: 6
-  team_name: Skol Tucking Kevs Team
+  team_name: Cooking with Love
   players:
   - player: Trevor Lawrence
     pos: QB
     starter: true
-    proj: 17.39
+    proj: 17.4
     actual: null
     injury: ''
     pro_team: JAX
@@ -537,7 +529,7 @@ rosters:
   - player: Vikings D/ST
     pos: D/ST
     starter: true
-    proj: 6.53
+    proj: 6.62
     actual: null
     injury: ''
     pro_team: MIN
@@ -545,7 +537,7 @@ rosters:
   - player: Omarion Hampton
     pos: RB
     starter: false
-    proj: 10.59
+    proj: 10.6
     actual: null
     injury: ''
     pro_team: LAC
@@ -553,7 +545,7 @@ rosters:
   - player: George Kittle
     pos: TE
     starter: true
-    proj: 10.41
+    proj: 10.42
     actual: null
     injury: ''
     pro_team: SF
@@ -569,7 +561,7 @@ rosters:
   - player: Cam Skattebo
     pos: RB
     starter: false
-    proj: 11.71
+    proj: 9.22
     actual: null
     injury: ''
     pro_team: NYG
@@ -577,7 +569,7 @@ rosters:
   - player: George Pickens
     pos: WR
     starter: true
-    proj: 13.74
+    proj: 13.67
     actual: null
     injury: ''
     pro_team: DAL
@@ -585,7 +577,7 @@ rosters:
   - player: James Cook III
     pos: RB
     starter: true
-    proj: 16.43
+    proj: 16.44
     actual: null
     injury: ''
     pro_team: BUF
@@ -593,7 +585,7 @@ rosters:
   - player: Parker Washington
     pos: WR
     starter: true
-    proj: 12.92
+    proj: 12.93
     actual: null
     injury: ''
     pro_team: JAX
@@ -601,7 +593,7 @@ rosters:
   - player: Jeremiyah Love
     pos: RB
     starter: true
-    proj: 12.09
+    proj: 12.11
     actual: null
     injury: ''
     pro_team: ARI
@@ -609,7 +601,7 @@ rosters:
   - player: Sean Tucker
     pos: RB
     starter: true
-    proj: 15.84
+    proj: 15.83
     actual: null
     injury: ''
     pro_team: TB
@@ -617,31 +609,15 @@ rosters:
   - player: Antonio Williams
     pos: WR
     starter: true
-    proj: 8.33
+    proj: 8.34
     actual: null
     injury: ''
     pro_team: WSH
     bye_week: 7
-  - player: Xavier Restrepo
-    pos: WR
-    starter: false
-    proj: 6.31
-    actual: null
-    injury: ''
-    pro_team: TEN
-    bye_week: 9
-  - player: Chargers D/ST
-    pos: D/ST
-    starter: false
-    proj: 3.73
-    actual: null
-    injury: ''
-    pro_team: LAC
-    bye_week: 7
   - player: Tyrone Tracy Jr.
     pos: RB
     starter: false
-    proj: 8.1
+    proj: 9.04
     actual: null
     injury: ''
     pro_team: NYG
@@ -661,7 +637,7 @@ rosters:
   - player: Justin Jefferson
     pos: WR
     starter: true
-    proj: 15.0
+    proj: 15.01
     actual: null
     injury: ''
     pro_team: MIN
@@ -669,7 +645,7 @@ rosters:
   - player: Josh Jacobs
     pos: RB
     starter: true
-    proj: 14.03
+    proj: 14.04
     actual: null
     injury: ''
     pro_team: GB
@@ -677,7 +653,7 @@ rosters:
   - player: Tetairoa McMillan
     pos: WR
     starter: true
-    proj: 12.35
+    proj: 12.34
     actual: null
     injury: ''
     pro_team: CAR
@@ -685,7 +661,7 @@ rosters:
   - player: Chris Olave
     pos: WR
     starter: true
-    proj: 12.14
+    proj: 12.15
     actual: null
     injury: ''
     pro_team: 'NO'
@@ -693,7 +669,7 @@ rosters:
   - player: Rhamondre Stevenson
     pos: RB
     starter: true
-    proj: 13.75
+    proj: 13.76
     actual: null
     injury: ''
     pro_team: NE
@@ -709,7 +685,7 @@ rosters:
   - player: Chuba Hubbard
     pos: RB
     starter: true
-    proj: 17.5
+    proj: 17.52
     actual: null
     injury: ''
     pro_team: CAR
@@ -717,7 +693,7 @@ rosters:
   - player: Matthew Stafford
     pos: QB
     starter: false
-    proj: 12.65
+    proj: 12.67
     actual: null
     injury: ''
     pro_team: LAR
@@ -725,7 +701,7 @@ rosters:
   - player: Tre Tucker
     pos: WR
     starter: false
-    proj: 6.74
+    proj: 6.75
     actual: null
     injury: ''
     pro_team: LV
@@ -741,7 +717,7 @@ rosters:
   - player: Khalil Shakir
     pos: WR
     starter: false
-    proj: 11.24
+    proj: 11.25
     actual: null
     injury: ''
     pro_team: BUF
@@ -765,7 +741,7 @@ rosters:
   - player: Commanders D/ST
     pos: D/ST
     starter: true
-    proj: 4.58
+    proj: 4.63
     actual: null
     injury: ''
     pro_team: WSH
@@ -777,7 +753,7 @@ rosters:
   - player: Ja'Marr Chase
     pos: WR
     starter: true
-    proj: 17.31
+    proj: 17.32
     actual: null
     injury: ''
     pro_team: CIN
@@ -785,7 +761,7 @@ rosters:
   - player: Rashee Rice
     pos: WR
     starter: true
-    proj: 8.45
+    proj: 8.46
     actual: null
     injury: ''
     pro_team: KC
@@ -809,7 +785,7 @@ rosters:
   - player: Javonte Williams
     pos: RB
     starter: false
-    proj: 16.09
+    proj: 16.14
     actual: null
     injury: ''
     pro_team: DAL
@@ -817,7 +793,7 @@ rosters:
   - player: J.K. Dobbins
     pos: RB
     starter: true
-    proj: 6.6
+    proj: 6.61
     actual: null
     injury: ''
     pro_team: JAX
@@ -825,7 +801,7 @@ rosters:
   - player: Rashid Shaheed
     pos: WR
     starter: true
-    proj: 6.21
+    proj: 6.22
     actual: null
     injury: ''
     pro_team: SEA
@@ -833,7 +809,7 @@ rosters:
   - player: Jordan Love
     pos: QB
     starter: true
-    proj: 18.45
+    proj: 18.47
     actual: null
     injury: ''
     pro_team: GB
@@ -841,7 +817,7 @@ rosters:
   - player: DeMario Douglas
     pos: WR
     starter: false
-    proj: 5.86
+    proj: 5.87
     actual: null
     injury: ''
     pro_team: NE
@@ -857,7 +833,7 @@ rosters:
   - player: Tyler Allgeier
     pos: RB
     starter: false
-    proj: 7.45
+    proj: 7.46
     actual: null
     injury: ''
     pro_team: ARI
@@ -865,7 +841,7 @@ rosters:
   - player: Lions D/ST
     pos: D/ST
     starter: true
-    proj: 4.44
+    proj: 4.53
     actual: null
     injury: ''
     pro_team: DET
@@ -873,7 +849,7 @@ rosters:
   - player: Mack Hollins
     pos: WR
     starter: false
-    proj: 6.18
+    proj: 6.19
     actual: null
     injury: ''
     pro_team: NE
@@ -881,7 +857,7 @@ rosters:
   - player: Travis Etienne Jr.
     pos: RB
     starter: true
-    proj: 11.98
+    proj: 11.99
     actual: null
     injury: ''
     pro_team: 'NO'
@@ -889,7 +865,7 @@ rosters:
   - player: Hunter Henry
     pos: TE
     starter: true
-    proj: 6.29
+    proj: 6.3
     actual: null
     injury: ''
     pro_team: NE
@@ -909,7 +885,7 @@ rosters:
   - player: Jonathan Taylor
     pos: RB
     starter: true
-    proj: 13.34
+    proj: 13.35
     actual: null
     injury: ''
     pro_team: IND
@@ -917,7 +893,7 @@ rosters:
   - player: Emeka Egbuka
     pos: WR
     starter: true
-    proj: 8.06
+    proj: 8.07
     actual: null
     injury: ''
     pro_team: TB
@@ -925,7 +901,7 @@ rosters:
   - player: Rome Odunze
     pos: WR
     starter: true
-    proj: 9.88
+    proj: 9.76
     actual: null
     injury: ''
     pro_team: CHI
@@ -941,7 +917,7 @@ rosters:
   - player: Rico Dowdle
     pos: RB
     starter: true
-    proj: 8.47
+    proj: 8.53
     actual: null
     injury: ''
     pro_team: PIT
@@ -949,7 +925,7 @@ rosters:
   - player: Jayden Daniels
     pos: QB
     starter: false
-    proj: 13.6
+    proj: 13.62
     actual: null
     injury: ''
     pro_team: WSH
@@ -965,23 +941,23 @@ rosters:
   - player: Deebo Samuel Sr.
     pos: WR
     starter: false
-    proj: 11.56
+    proj: 11.58
     actual: null
-    injury: OUT
+    injury: QUESTIONABLE
     pro_team: SF
     bye_week: 8
   - player: Drake London
     pos: WR
     starter: false
-    proj: 12.16
+    proj: 12.2
     actual: null
-    injury: OUT
+    injury: QUESTIONABLE
     pro_team: ATL
     bye_week: 11
   - player: Steelers D/ST
     pos: D/ST
     starter: true
-    proj: 6.9
+    proj: 6.81
     actual: null
     injury: ''
     pro_team: PIT
@@ -989,7 +965,7 @@ rosters:
   - player: Ollie Gordon II
     pos: RB
     starter: true
-    proj: 10.88
+    proj: 11.55
     actual: null
     injury: ''
     pro_team: MIA
@@ -997,7 +973,7 @@ rosters:
   - player: Omar Cooper Jr.
     pos: WR
     starter: false
-    proj: 4.91
+    proj: 4.92
     actual: null
     injury: ''
     pro_team: NYJ
@@ -1005,7 +981,7 @@ rosters:
   - player: Kirk Cousins
     pos: QB
     starter: true
-    proj: 14.31
+    proj: 14.33
     actual: null
     injury: ''
     pro_team: MIN
@@ -1029,7 +1005,7 @@ rosters:
   - player: Reggie Virgil
     pos: WR
     starter: true
-    proj: 9.57
+    proj: 9.1
     actual: null
     injury: ''
     pro_team: ARI
@@ -1041,7 +1017,7 @@ rosters:
   - player: Derrick Henry
     pos: RB
     starter: true
-    proj: 11.67
+    proj: 11.69
     actual: null
     injury: ''
     pro_team: BAL
@@ -1049,7 +1025,7 @@ rosters:
   - player: CeeDee Lamb
     pos: WR
     starter: true
-    proj: 16.53
+    proj: 16.44
     actual: null
     injury: QUESTIONABLE
     pro_team: DAL
@@ -1073,7 +1049,7 @@ rosters:
   - player: Sam LaPorta
     pos: TE
     starter: true
-    proj: 7.79
+    proj: 7.7
     actual: null
     injury: ''
     pro_team: DET
@@ -1081,7 +1057,7 @@ rosters:
   - player: Aaron Jones Sr.
     pos: RB
     starter: true
-    proj: 9.43
+    proj: 9.44
     actual: null
     injury: ''
     pro_team: MIN
@@ -1097,7 +1073,7 @@ rosters:
   - player: Brandon Aubrey
     pos: K
     starter: true
-    proj: 8.9
+    proj: 8.91
     actual: null
     injury: ''
     pro_team: DAL
@@ -1121,7 +1097,7 @@ rosters:
   - player: Marvin Harrison Jr.
     pos: WR
     starter: true
-    proj: 7.94
+    proj: 7.95
     actual: null
     injury: ''
     pro_team: HOU
@@ -1129,7 +1105,7 @@ rosters:
   - player: Anthony Richardson Sr.
     pos: QB
     starter: true
-    proj: 15.77
+    proj: 15.8
     actual: null
     injury: ''
     pro_team: IND
@@ -1137,7 +1113,7 @@ rosters:
   - player: Quentin Johnston
     pos: WR
     starter: true
-    proj: 6.55
+    proj: 6.56
     actual: null
     injury: ''
     pro_team: LAC
@@ -1149,7 +1125,7 @@ rosters:
   - player: Christian Watson
     pos: WR
     starter: true
-    proj: 12.22
+    proj: 12.23
     actual: null
     injury: ''
     pro_team: GB
@@ -1157,7 +1133,7 @@ rosters:
   - player: Colston Loveland
     pos: TE
     starter: true
-    proj: 8.67
+    proj: 8.56
     actual: null
     injury: ''
     pro_team: CHI
@@ -1173,7 +1149,7 @@ rosters:
   - player: Jared Goff
     pos: QB
     starter: true
-    proj: 17.56
+    proj: 17.07
     actual: null
     injury: ''
     pro_team: DET
@@ -1181,7 +1157,7 @@ rosters:
   - player: Breece Hall
     pos: RB
     starter: true
-    proj: 11.47
+    proj: 11.48
     actual: null
     injury: ''
     pro_team: NYJ
@@ -1189,7 +1165,7 @@ rosters:
   - player: DK Metcalf
     pos: WR
     starter: true
-    proj: 9.97
+    proj: 9.98
     actual: null
     injury: ''
     pro_team: PIT
@@ -1197,7 +1173,7 @@ rosters:
   - player: Caleb Douglas
     pos: WR
     starter: false
-    proj: 10.25
+    proj: 10.22
     actual: null
     injury: ''
     pro_team: MIA
@@ -1205,7 +1181,7 @@ rosters:
   - player: Jonah Coleman
     pos: RB
     starter: true
-    proj: 11.69
+    proj: 11.7
     actual: null
     injury: ''
     pro_team: DEN
@@ -1213,7 +1189,7 @@ rosters:
   - player: Ladd McConkey
     pos: WR
     starter: true
-    proj: 8.61
+    proj: 8.62
     actual: null
     injury: ''
     pro_team: LAC
@@ -1221,7 +1197,7 @@ rosters:
   - player: Jacory Croskey-Merritt
     pos: RB
     starter: true
-    proj: 8.89
+    proj: 8.91
     actual: null
     injury: ''
     pro_team: WSH
@@ -1229,7 +1205,7 @@ rosters:
   - player: Buccaneers D/ST
     pos: D/ST
     starter: true
-    proj: 4.91
+    proj: 4.94
     actual: null
     injury: ''
     pro_team: TB
@@ -1245,7 +1221,7 @@ rosters:
   - player: Denzel Boston
     pos: WR
     starter: false
-    proj: 10.2
+    proj: 10.21
     actual: null
     injury: ''
     pro_team: CLE
@@ -1253,7 +1229,7 @@ rosters:
   - player: Fernando Mendoza
     pos: QB
     starter: false
-    proj: 20.99
+    proj: 21.01
     actual: null
     injury: ''
     pro_team: LV
@@ -1273,7 +1249,7 @@ rosters:
   - player: Malik Nabers
     pos: WR
     starter: true
-    proj: 13.29
+    proj: 12.93
     actual: null
     injury: ''
     pro_team: NYG
@@ -1281,7 +1257,7 @@ rosters:
   - player: Quinshon Judkins
     pos: RB
     starter: false
-    proj: 11.47
+    proj: 11.48
     actual: null
     injury: ''
     pro_team: CLE
@@ -1289,7 +1265,7 @@ rosters:
   - player: Brock Bowers
     pos: TE
     starter: true
-    proj: 13.83
+    proj: 13.84
     actual: null
     injury: ''
     pro_team: LV
@@ -1297,7 +1273,7 @@ rosters:
   - player: Jaylen Warren
     pos: RB
     starter: true
-    proj: 12.67
+    proj: 12.63
     actual: null
     injury: ''
     pro_team: PIT
@@ -1305,7 +1281,7 @@ rosters:
   - player: Brock Purdy
     pos: QB
     starter: true
-    proj: 24.21
+    proj: 24.24
     actual: null
     injury: ''
     pro_team: SF
@@ -1321,7 +1297,7 @@ rosters:
   - player: Ka'imi Fairbairn
     pos: K
     starter: true
-    proj: 9.81
+    proj: 9.82
     actual: null
     injury: ''
     pro_team: HOU
@@ -1337,7 +1313,7 @@ rosters:
   - player: Bills D/ST
     pos: D/ST
     starter: false
-    proj: 7.71
+    proj: 7.47
     actual: null
     injury: ''
     pro_team: BUF
@@ -1345,7 +1321,7 @@ rosters:
   - player: Justice Hill
     pos: RB
     starter: false
-    proj: 11.06
+    proj: 11.07
     actual: null
     injury: ''
     pro_team: BAL
@@ -1353,15 +1329,15 @@ rosters:
   - player: Zach Charbonnet
     pos: RB
     starter: false
-    proj: 15.24
+    proj: 15.26
     actual: null
-    injury: OUT
+    injury: QUESTIONABLE
     pro_team: SEA
     bye_week: 11
   - player: Amon-Ra St. Brown
     pos: WR
     starter: true
-    proj: 14.67
+    proj: 14.63
     actual: null
     injury: ''
     pro_team: DET
@@ -1369,7 +1345,7 @@ rosters:
   - player: Pat Bryant
     pos: WR
     starter: true
-    proj: 11.14
+    proj: 11.15
     actual: null
     injury: ''
     pro_team: DEN
@@ -1377,7 +1353,7 @@ rosters:
   - player: Emanuel Wilson
     pos: RB
     starter: true
-    proj: 8.41
+    proj: 8.42
     actual: null
     injury: ''
     pro_team: SEA
@@ -1385,7 +1361,7 @@ rosters:
   - player: Elic Ayomanor
     pos: WR
     starter: false
-    proj: 5.57
+    proj: 5.58
     actual: null
     injury: ''
     pro_team: TEN
@@ -1393,7 +1369,7 @@ rosters:
   - player: Isaac TeSlaa
     pos: WR
     starter: false
-    proj: 4.05
+    proj: 4.06
     actual: null
     injury: OUT
     pro_team: DET
@@ -1405,7 +1381,7 @@ rosters:
   - player: D'Andre Swift
     pos: RB
     starter: true
-    proj: 17.92
+    proj: 17.62
     actual: null
     injury: ''
     pro_team: CHI
@@ -1413,7 +1389,7 @@ rosters:
   - player: Nico Collins
     pos: WR
     starter: true
-    proj: 10.07
+    proj: 10.08
     actual: null
     injury: ''
     pro_team: HOU
@@ -1421,7 +1397,7 @@ rosters:
   - player: Dak Prescott
     pos: QB
     starter: false
-    proj: 23.41
+    proj: 23.38
     actual: null
     injury: ''
     pro_team: DAL
@@ -1437,7 +1413,7 @@ rosters:
   - player: Rams D/ST
     pos: D/ST
     starter: false
-    proj: 7.49
+    proj: 7.4
     actual: null
     injury: ''
     pro_team: LAR
@@ -1445,7 +1421,7 @@ rosters:
   - player: Kaelon Black
     pos: RB
     starter: false
-    proj: 5.6
+    proj: 6.14
     actual: null
     injury: ''
     pro_team: SF
@@ -1461,7 +1437,7 @@ rosters:
   - player: Jordan Addison
     pos: WR
     starter: true
-    proj: 8.91
+    proj: 8.92
     actual: null
     injury: ''
     pro_team: MIN
@@ -1469,7 +1445,7 @@ rosters:
   - player: Jahmyr Gibbs
     pos: RB
     starter: true
-    proj: 22.41
+    proj: 22.31
     actual: null
     injury: QUESTIONABLE
     pro_team: DET
@@ -1477,7 +1453,7 @@ rosters:
   - player: Cam Ward
     pos: QB
     starter: true
-    proj: 14.25
+    proj: 14.27
     actual: null
     injury: ''
     pro_team: TEN
@@ -1485,9 +1461,9 @@ rosters:
   - player: Isiah Pacheco
     pos: RB
     starter: false
-    proj: 2.72
+    proj: 1.51
     actual: null
-    injury: OUT
+    injury: QUESTIONABLE
     pro_team: DET
     bye_week: 6
   - player: Ted Hurst III
