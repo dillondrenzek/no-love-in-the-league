@@ -1,6 +1,6 @@
 season: 2026
 week: 16
-captured_at: '2026-12-28T12:39:56+00:00'
+captured_at: '2026-12-29T00:21:35+00:00'
 rosters:
 - manager_id: '{1C08B299-B471-49F1-88B2-99B47149F176}'
   team_id: 1
@@ -1403,7 +1403,7 @@ rosters:
     starter: false
     proj: 5.81
     actual: null
-    injury: ''
+    injury: OUT
     pro_team: DET
     bye_week: 6
 - manager_id: '{E5B17EFA-E8A4-46EE-A59C-C19B62FC4F68}'
@@ -1495,7 +1495,7 @@ rosters:
     starter: false
     proj: 2.35
     actual: null
-    injury: QUESTIONABLE
+    injury: OUT
     pro_team: DET
     bye_week: 6
   - player: Ted Hurst III
