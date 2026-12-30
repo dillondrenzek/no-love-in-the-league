@@ -1,6 +1,6 @@
 season: 2026
 week: 17
-captured_at: '2026-12-30T00:59:55+00:00'
+captured_at: '2026-12-30T11:25:58+00:00'
 rosters:
 - manager_id: '{1C08B299-B471-49F1-88B2-99B47149F176}'
   team_id: 1
@@ -17,7 +17,7 @@ rosters:
   - player: Kenneth Walker III
     pos: RB
     starter: true
-    proj: 19.66
+    proj: 19.67
     actual: null
     injury: ''
     pro_team: KC
@@ -41,7 +41,7 @@ rosters:
   - player: Tony Pollard
     pos: RB
     starter: true
-    proj: 14.55
+    proj: 14.56
     actual: null
     injury: ''
     pro_team: TEN
@@ -133,7 +133,7 @@ rosters:
   - player: Joe Burrow
     pos: QB
     starter: true
-    proj: 22.51
+    proj: 22.5
     actual: null
     injury: ''
     pro_team: CIN
@@ -157,14 +157,14 @@ rosters:
   - player: Ashton Jeanty
     pos: RB
     starter: true
-    proj: 17.09
+    proj: 17.12
     actual: null
     injury: ''
     pro_team: LV
     bye_week: 13
   - player: Garrett Wilson
     pos: WR
-    starter: true
+    starter: false
     proj: 10.63
     actual: null
     injury: ''
@@ -220,7 +220,7 @@ rosters:
     bye_week: 11
   - player: Harrison Wallace III
     pos: WR
-    starter: false
+    starter: true
     proj: 9.28
     actual: null
     injury: ''
@@ -234,14 +234,22 @@ rosters:
     injury: ''
     pro_team: ATL
     bye_week: 11
-  - player: Saints D/ST
-    pos: D/ST
+  - player: Braelon Allen
+    pos: RB
     starter: false
-    proj: 6.69
+    proj: 9.85
     actual: null
     injury: ''
-    pro_team: 'NO'
-    bye_week: 8
+    pro_team: NYJ
+    bye_week: 13
+  - player: Samaje Perine
+    pos: RB
+    starter: false
+    proj: 7.99
+    actual: null
+    injury: QUESTIONABLE
+    pro_team: CIN
+    bye_week: 6
 - manager_id: '{D92FE464-BE9C-482A-AFE4-64BE9C882A83}'
   team_id: 3
   team_name: Return of the IDP
@@ -257,7 +265,7 @@ rosters:
   - player: Josh Allen
     pos: QB
     starter: true
-    proj: 25.36
+    proj: 25.37
     actual: null
     injury: ''
     pro_team: BUF
@@ -281,7 +289,7 @@ rosters:
   - player: Carnell Tate
     pos: WR
     starter: false
-    proj: 12.35
+    proj: 11.9
     actual: null
     injury: QUESTIONABLE
     pro_team: TEN
@@ -361,7 +369,7 @@ rosters:
   - player: Ravens D/ST
     pos: D/ST
     starter: true
-    proj: 3.74
+    proj: 3.79
     actual: null
     injury: ''
     pro_team: BAL
@@ -369,7 +377,7 @@ rosters:
   - player: Calvin Ridley
     pos: WR
     starter: true
-    proj: 2.54
+    proj: 2.92
     actual: null
     injury: ''
     pro_team: TEN
@@ -381,7 +389,7 @@ rosters:
   - player: DeVonta Smith
     pos: WR
     starter: true
-    proj: 11.96
+    proj: 11.56
     actual: null
     injury: ''
     pro_team: PHI
@@ -437,7 +445,7 @@ rosters:
   - player: Makai Lemon
     pos: WR
     starter: false
-    proj: 5.5
+    proj: 5.83
     actual: null
     injury: ''
     pro_team: PHI
@@ -490,14 +498,6 @@ rosters:
     injury: QUESTIONABLE
     pro_team: LV
     bye_week: 13
-  - player: Joe Mixon
-    pos: RB
-    starter: false
-    proj: 0.0
-    actual: null
-    injury: ''
-    pro_team: SEA
-    bye_week: 11
   - player: Woody Marks
     pos: RB
     starter: true
@@ -505,6 +505,14 @@ rosters:
     actual: null
     injury: ''
     pro_team: HOU
+    bye_week: 8
+  - player: Audric Estime
+    pos: RB
+    starter: false
+    proj: 9.93
+    actual: null
+    injury: ''
+    pro_team: 'NO'
     bye_week: 8
 - manager_id: '{B957C133-CFCE-4DBC-88D7-D8F2CBC0D89F}'
   team_id: 6
@@ -622,6 +630,22 @@ rosters:
     injury: ''
     pro_team: NYG
     bye_week: 8
+  - player: Ja'Kobi Lane
+    pos: WR
+    starter: false
+    proj: 8.6
+    actual: null
+    injury: ''
+    pro_team: BAL
+    bye_week: 13
+  - player: Savion Williams
+    pos: WR
+    starter: false
+    proj: 8.42
+    actual: null
+    injury: ''
+    pro_team: GB
+    bye_week: 11
 - manager_id: '{F2121BF6-458B-47A2-921B-F6458BC7A227}'
   team_id: 7
   team_name: Remember the Nice Guys, ChatGPT
@@ -677,7 +701,7 @@ rosters:
   - player: Travis Kelce
     pos: TE
     starter: true
-    proj: 11.27
+    proj: 11.28
     actual: null
     injury: ''
     pro_team: KC
@@ -701,7 +725,7 @@ rosters:
   - player: Tre Tucker
     pos: WR
     starter: false
-    proj: 6.75
+    proj: 7.26
     actual: null
     injury: ''
     pro_team: LV
@@ -925,7 +949,7 @@ rosters:
   - player: Jayden Daniels
     pos: QB
     starter: false
-    proj: 13.62
+    proj: 13.63
     actual: null
     injury: ''
     pro_team: WSH
@@ -1065,7 +1089,7 @@ rosters:
   - player: Stefon Diggs
     pos: WR
     starter: true
-    proj: 7.03
+    proj: 7.04
     actual: null
     injury: QUESTIONABLE
     pro_team: WSH
@@ -1237,7 +1261,7 @@ rosters:
   - player: Gunnar Helm
     pos: TE
     starter: false
-    proj: 4.9
+    proj: 4.92
     actual: null
     injury: ''
     pro_team: TEN
@@ -1265,7 +1289,7 @@ rosters:
   - player: Brock Bowers
     pos: TE
     starter: true
-    proj: 13.84
+    proj: 14.41
     actual: null
     injury: ''
     pro_team: LV
@@ -1361,7 +1385,7 @@ rosters:
   - player: Elic Ayomanor
     pos: WR
     starter: false
-    proj: 5.58
+    proj: 5.59
     actual: null
     injury: ''
     pro_team: TEN
@@ -1493,7 +1517,7 @@ rosters:
   - player: Texans D/ST
     pos: D/ST
     starter: true
-    proj: 4.86
+    proj: 4.89
     actual: null
     injury: ''
     pro_team: HOU

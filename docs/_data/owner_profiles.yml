@@ -26,7 +26,7 @@ jackperkins74:
     playoff_apps: 10
     trades: 18
     trades_known: true
-    tx_per_year: 126.3
+    tx_per_year: 126.6
     tx_known: false
     seasons: 13
     best_finish:
@@ -50,7 +50,7 @@ jackperkins74:
     logo: https://g.espncdn.com/lm-static/logo-packs/ffl/BoneHeads-ToddDetwiler/BoneHeads-07a.svg
     finish: 1st
     record: 10-4
-    tx: 132
+    tx: 134
     in_progress: true
     pf: 1790.5
     pa: 1522.6
@@ -822,6 +822,14 @@ jackperkins74:
     - player: Xavier Restrepo
       via: add
       week: 16
+      waiver: true
+    - player: Ja'Kobi Lane
+      via: add
+      week: 17
+      waiver: true
+    - player: Savion Williams
+      via: add
+      week: 17
       waiver: true
   - year: 2025
     players:
@@ -3256,7 +3264,17 @@ jackperkins74:
       cost: R7
       basis: Drafted R9
       ineligible: false
+    - player: Ja'Kobi Lane
+      pos: WR
+      cost: R12
+      basis: Drafted R14
+      ineligible: false
     - player: Antonio Williams
+      pos: WR
+      cost: R13
+      basis: Undrafted
+      ineligible: false
+    - player: Savion Williams
       pos: WR
       cost: R13
       basis: Undrafted
@@ -3304,7 +3322,7 @@ zachzoske:
     playoff_apps: 6
     trades: 23
     trades_known: true
-    tx_per_year: 114.0
+    tx_per_year: 114.2
     tx_known: false
     seasons: 13
     best_finish:
@@ -3327,7 +3345,7 @@ zachzoske:
     logo: https://www.thedrawplay.com/wp-content/uploads/2021/08/Dolphins-3.png
     finish: 2nd
     record: 10-4
-    tx: 112
+    tx: 114
     in_progress: true
     pf: 1741.6
     pa: 1484.8
@@ -4112,6 +4130,10 @@ zachzoske:
       via: add
       week: 16
       waiver: false
+    - player: Braelon Allen
+      via: add
+      week: 17
+      waiver: true
   - year: 2025
     players:
     - player: CeeDee Lamb
@@ -6311,6 +6333,16 @@ zachzoske:
       cost: R12
       basis: Drafted R14
       ineligible: false
+    - player: Braelon Allen
+      pos: RB
+      cost: R13
+      basis: Undrafted
+      ineligible: false
+    - player: Samaje Perine
+      pos: RB
+      cost: R13
+      basis: Undrafted
+      ineligible: false
     - player: Garrett Wilson
       pos: WR
       cost: R1
@@ -6350,11 +6382,6 @@ zachzoske:
       pos: D/ST
       cost: R13
       basis: Drafted R15
-      ineligible: false
-    - player: Saints D/ST
-      pos: D/ST
-      cost: R13
-      basis: Undrafted
       ineligible: false
 sturmanator15:
   name: Wade
@@ -21078,7 +21105,7 @@ lukstein:
     playoff_apps: 6
     trades: 9
     trades_known: true
-    tx_per_year: 50.1
+    tx_per_year: 50.3
     tx_known: false
     seasons: 13
     best_finish:
@@ -21101,7 +21128,7 @@ lukstein:
     logo: https://g.espncdn.com/s/ffllm/logos/TeamMascots-RobbHarskamp/Team_Mascots-08.svg
     finish: 12th
     record: 3-11
-    tx: 55
+    tx: 57
     in_progress: true
     pf: 1295.7
     pa: 1692.8
@@ -21615,6 +21642,10 @@ lukstein:
       via: add
       week: 16
       waiver: false
+    - player: Audric Estime
+      via: add
+      week: 17
+      waiver: true
   - year: 2025
     players:
     - player: Amon-Ra St. Brown
@@ -23010,12 +23041,12 @@ lukstein:
       cost: R10
       basis: Drafted R12
       ineligible: false
-    - player: Austin Ekeler
+    - player: Audric Estime
       pos: RB
       cost: R13
       basis: Undrafted
       ineligible: false
-    - player: Joe Mixon
+    - player: Austin Ekeler
       pos: RB
       cost: R13
       basis: Undrafted

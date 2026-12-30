@@ -4,7 +4,7 @@
 
 season: 2026
 source: the-league-espn-api
-updated_at: 2026-12-30T00:59:48+00:00
+updated_at: 2026-12-30T11:25:52+00:00
 weeks_in_regular_season: 14
 
 # Lifecycle state (see design/season-state.md) — the site renders off this,
@@ -185,12 +185,12 @@ matchups:
   - { week: 16, home: sturmanator15, away: whowonthelastsuperbowl, home_score: 102.3, away_score: 88.1, playoff: true }
   - { week: 16, home: theoceanpulse, away: shawne2520997, home_score: 95.4, away_score: 97.6, playoff: true }
   - { week: 16, home: zachzoske, away: gganoom, home_score: 146.5, away_score: 88.7, playoff: true }
-  - { week: 17, home: alexandra, away: shawne2520997, playoff: true, played: false, home_proj: 94.16, away_proj: 109.79 }
-  - { week: 17, home: kevbots22, away: gganoom, playoff: true, played: false, home_proj: 127.34, away_proj: 123.11 }
-  - { week: 17, home: lukstein, away: theoceanpulse, playoff: true, played: false, home_proj: 102.11, away_proj: 101.52 }
-  - { week: 17, home: schirmerj, away: purpsworth, playoff: true, played: false, home_proj: 101.15, away_proj: 101.52 }
-  - { week: 17, home: sturmanator15, away: whowonthelastsuperbowl, playoff: true, played: false, home_proj: 141.74, away_proj: 97.64 }
-  - { week: 17, home: zachzoske, away: jackperkins74, playoff: true, played: false, home_proj: 130.65, away_proj: 122.0 }
+  - { week: 17, home: kevbots22, away: gganoom, playoff: true, played: false, home_proj: 127.35, away_proj: 123.68 }
+  - { week: 17, home: lukstein, away: theoceanpulse, playoff: true, played: false, home_proj: 101.71, away_proj: 101.52 }
+  - { week: 17, home: purpsworth, away: shawne2520997, playoff: true, played: false, home_proj: 101.52, away_proj: 109.82 }
+  - { week: 17, home: schirmerj, away: alexandra, playoff: true, played: false, home_proj: 101.59, away_proj: 94.16 }
+  - { week: 17, home: sturmanator15, away: whowonthelastsuperbowl, playoff: true, played: false, home_proj: 141.76, away_proj: 97.65 }
+  - { week: 17, home: zachzoske, away: jackperkins74, playoff: true, played: false, home_proj: 129.32, away_proj: 122.0 }
 
 # Completed trades this season (franchise-keyed). ESPN reveals a trade's
 # contents only to its participants, so trades no merged account was in
@@ -454,16 +454,16 @@ transactions_known: true
 transactions:
   alexandra: { adds: 18, drops: 17, moves: 35 }
   gganoom: { adds: 19, drops: 13, moves: 32 }
-  jackperkins74: { adds: 74, drops: 58, moves: 132 }
+  jackperkins74: { adds: 76, drops: 58, moves: 134 }
   kevbots22: { adds: 10, drops: 8, moves: 18 }
-  lukstein: { adds: 31, drops: 24, moves: 55 }
+  lukstein: { adds: 32, drops: 25, moves: 57 }
   purpsworth: { adds: 21, drops: 11, moves: 32 }
   schirmerj: { adds: 28, drops: 27, moves: 55 }
   shawne2520997: { adds: 45, drops: 36, moves: 81 }
   sturmanator15: { adds: 46, drops: 42, moves: 88 }
   theoceanpulse: { adds: 50, drops: 41, moves: 91 }
   whowonthelastsuperbowl: { adds: 32, drops: 16, moves: 48 }
-  zachzoske: { adds: 65, drops: 47, moves: 112 }
+  zachzoske: { adds: 67, drops: 47, moves: 114 }
 
 # Everyone rostered this season per franchise: the union of drafted players,
 # waiver/FA adds, and trade acquisitions, deduped by player and tagged with
@@ -763,6 +763,14 @@ rosters:
   - player: Xavier Restrepo
     via: add
     week: 16
+    waiver: true
+  - player: Ja'Kobi Lane
+    via: add
+    week: 17
+    waiver: true
+  - player: Savion Williams
+    via: add
+    week: 17
     waiver: true
   gganoom:
   - player: Bijan Robinson
@@ -1513,6 +1521,10 @@ rosters:
     via: add
     week: 16
     waiver: false
+  - player: Audric Estime
+    via: add
+    week: 17
+    waiver: true
   purpsworth:
   - player: Jonathan Taylor
     via: draft
@@ -2115,6 +2127,10 @@ rosters:
     via: add
     week: 16
     waiver: false
+  - player: Braelon Allen
+    via: add
+    week: 17
+    waiver: true
   theoceanpulse:
   - player: Omarion Hampton
     via: draft
