@@ -3322,7 +3322,7 @@ zachzoske:
     playoff_apps: 6
     trades: 23
     trades_known: true
-    tx_per_year: 114.2
+    tx_per_year: 114.4
     tx_known: false
     seasons: 13
     best_finish:
@@ -3345,7 +3345,7 @@ zachzoske:
     logo: https://www.thedrawplay.com/wp-content/uploads/2021/08/Dolphins-3.png
     finish: 2nd
     record: 10-4
-    tx: 114
+    tx: 116
     in_progress: true
     pf: 1741.6
     pa: 1484.8
@@ -4134,6 +4134,10 @@ zachzoske:
       via: add
       week: 17
       waiver: true
+    - player: Savion Williams
+      via: add
+      week: 17
+      waiver: false
   - year: 2025
     players:
     - player: CeeDee Lamb
@@ -6338,11 +6342,6 @@ zachzoske:
       cost: R13
       basis: Undrafted
       ineligible: false
-    - player: Samaje Perine
-      pos: RB
-      cost: R13
-      basis: Undrafted
-      ineligible: false
     - player: Garrett Wilson
       pos: WR
       cost: R1
@@ -6364,6 +6363,11 @@ zachzoske:
       basis: Drafted R8
       ineligible: false
     - player: Harrison Wallace III
+      pos: WR
+      cost: R13
+      basis: Undrafted
+      ineligible: false
+    - player: Savion Williams
       pos: WR
       cost: R13
       basis: Undrafted
