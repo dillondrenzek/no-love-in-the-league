@@ -4,7 +4,7 @@
 
 season: 2026
 source: the-league-espn-api
-updated_at: 2026-12-31T00:44:12+00:00
+updated_at: 2026-12-31T11:44:43+00:00
 weeks_in_regular_season: 14
 
 # Lifecycle state (see design/season-state.md) — the site renders off this,
@@ -190,7 +190,7 @@ matchups:
   - { week: 17, home: purpsworth, away: shawne2520997, playoff: true, played: false, home_proj: 101.52, away_proj: 109.82 }
   - { week: 17, home: schirmerj, away: alexandra, playoff: true, played: false, home_proj: 101.59, away_proj: 94.16 }
   - { week: 17, home: sturmanator15, away: whowonthelastsuperbowl, playoff: true, played: false, home_proj: 141.76, away_proj: 97.65 }
-  - { week: 17, home: zachzoske, away: jackperkins74, playoff: true, played: false, home_proj: 130.67, away_proj: 122.0 }
+  - { week: 17, home: zachzoske, away: jackperkins74, playoff: true, played: false, home_proj: 129.32, away_proj: 122.0 }
 
 # Completed trades this season (franchise-keyed). ESPN reveals a trade's
 # contents only to its participants, so trades no merged account was in

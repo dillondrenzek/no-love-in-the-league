@@ -1,6 +1,6 @@
 season: 2026
 week: 17
-captured_at: '2026-12-31T00:44:16+00:00'
+captured_at: '2026-12-31T11:44:49+00:00'
 rosters:
 - manager_id: '{1C08B299-B471-49F1-88B2-99B47149F176}'
   team_id: 1
@@ -164,7 +164,7 @@ rosters:
     bye_week: 13
   - player: Garrett Wilson
     pos: WR
-    starter: true
+    starter: false
     proj: 10.63
     actual: null
     injury: ''
@@ -220,7 +220,7 @@ rosters:
     bye_week: 11
   - player: Harrison Wallace III
     pos: WR
-    starter: false
+    starter: true
     proj: 9.28
     actual: null
     injury: ''
