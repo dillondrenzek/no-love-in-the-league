@@ -26,7 +26,7 @@ jackperkins74:
     playoff_apps: 10
     trades: 18
     trades_known: true
-    tx_per_year: 126.8
+    tx_per_year: 127.1
     tx_known: false
     seasons: 13
     best_finish:
@@ -50,7 +50,7 @@ jackperkins74:
     logo: https://g.espncdn.com/lm-static/logo-packs/ffl/BoneHeads-ToddDetwiler/BoneHeads-07a.svg
     finish: 1st
     record: 10-4
-    tx: 136
+    tx: 139
     in_progress: true
     pf: 1790.5
     pa: 1522.6
@@ -827,6 +827,10 @@ jackperkins74:
       via: add
       week: 17
       waiver: true
+    - player: Samaje Perine
+      via: add
+      week: 17
+      waiver: false
     - player: Savion Williams
       via: add
       week: 17
@@ -3239,12 +3243,12 @@ jackperkins74:
       cost: R2
       basis: Drafted R4
       ineligible: false
-    - player: Sean Tucker
+    - player: Samaje Perine
       pos: RB
       cost: R13
       basis: Undrafted
       ineligible: false
-    - player: Tyrone Tracy Jr.
+    - player: Sean Tucker
       pos: RB
       cost: R13
       basis: Undrafted
@@ -3264,17 +3268,17 @@ jackperkins74:
       cost: R7
       basis: Drafted R9
       ineligible: false
-    - player: Ja'Kobi Lane
-      pos: WR
-      cost: R12
-      basis: Drafted R14
-      ineligible: false
     - player: Antonio Williams
       pos: WR
       cost: R13
       basis: Undrafted
       ineligible: false
     - player: Ryan Flournoy
+      pos: WR
+      cost: R13
+      basis: Undrafted
+      ineligible: false
+    - player: Xavier Hutchinson
       pos: WR
       cost: R13
       basis: Undrafted
@@ -9645,11 +9649,6 @@ gganoom:
       basis: Drafted R10
       ineligible: false
     - player: Elic Ayomanor
-      pos: WR
-      cost: R13
-      basis: Undrafted
-      ineligible: false
-    - player: Isaac TeSlaa
       pos: WR
       cost: R13
       basis: Undrafted
