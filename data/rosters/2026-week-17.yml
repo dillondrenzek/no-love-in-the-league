@@ -1,6 +1,6 @@
 season: 2026
 week: 17
-captured_at: '2027-01-01T06:57:45+00:00'
+captured_at: '2027-01-01T11:58:17+00:00'
 rosters:
 - manager_id: '{1C08B299-B471-49F1-88B2-99B47149F176}'
   team_id: 1
@@ -256,7 +256,7 @@ rosters:
   players:
   - player: Christian McCaffrey
     pos: RB
-    starter: true
+    starter: false
     proj: 0.0
     actual: null
     injury: DOUBTFUL
@@ -288,7 +288,7 @@ rosters:
     bye_week: 6
   - player: Carnell Tate
     pos: WR
-    starter: false
+    starter: true
     proj: 11.9
     actual: null
     injury: QUESTIONABLE
