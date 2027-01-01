@@ -21116,7 +21116,7 @@ lukstein:
     playoff_apps: 6
     trades: 9
     trades_known: true
-    tx_per_year: 50.3
+    tx_per_year: 50.8
     tx_known: false
     seasons: 13
     best_finish:
@@ -21139,7 +21139,7 @@ lukstein:
     logo: https://g.espncdn.com/s/ffllm/logos/TeamMascots-RobbHarskamp/Team_Mascots-08.svg
     finish: 12th
     record: 3-11
-    tx: 57
+    tx: 61
     in_progress: true
     pf: 1295.7
     pa: 1692.8
@@ -21657,6 +21657,14 @@ lukstein:
       via: add
       week: 17
       waiver: true
+    - player: Chase McLaughlin
+      via: add
+      week: 17
+      waiver: false
+    - player: KaVontae Turpin
+      via: add
+      week: 17
+      waiver: false
   - year: 2025
     players:
     - player: Amon-Ra St. Brown
@@ -23087,17 +23095,17 @@ lukstein:
       cost: R13
       basis: Drafted R15
       ineligible: false
+    - player: KaVontae Turpin
+      pos: WR
+      cost: R13
+      basis: Undrafted
+      ineligible: false
     - player: Kyle Pitts Sr.
       pos: TE
       cost: R10
       basis: Drafted R12
       ineligible: false
-    - player: Darren Waller
-      pos: TE
-      cost: R13
-      basis: Undrafted
-      ineligible: false
-    - player: Brandon McManus
+    - player: Chase McLaughlin
       pos: K
       cost: R13
       basis: Undrafted
