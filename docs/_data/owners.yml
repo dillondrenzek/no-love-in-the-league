@@ -1617,8 +1617,8 @@ tx_heatmap:
   rows:
   - id: jackperkins74
     name: Jack
-    total: 1144
-    tx_per_year: 127.1
+    total: 1148
+    tx_per_year: 127.6
     cells:
     - year: 2018
       count: 75
@@ -1645,8 +1645,8 @@ tx_heatmap:
       count: 130
       color: '#f28742'
     - year: 2026
-      count: 139
-      color: '#f17f40'
+      count: 143
+      color: '#f07b3f'
   - id: zachzoske
     name: Zach
     total: 1030
@@ -1713,8 +1713,8 @@ tx_heatmap:
       color: '#f8ae4b'
   - id: theoceanpulse
     name: Dillon
-    total: 525
-    tx_per_year: 58.3
+    total: 527
+    tx_per_year: 58.6
     cells:
     - year: 2018
       count: 32
@@ -1741,8 +1741,8 @@ tx_heatmap:
       count: 50
       color: '#facd84'
     - year: 2026
-      count: 91
-      color: '#f7ac4b'
+      count: 93
+      color: '#f7aa4a'
   - id: schirmerj
     name: Jono
     total: 511

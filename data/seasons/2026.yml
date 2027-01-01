@@ -4,7 +4,7 @@
 
 season: 2026
 source: the-league-espn-api
-updated_at: 2026-12-31T19:13:56+00:00
+updated_at: 2027-01-01T01:01:03+00:00
 weeks_in_regular_season: 14
 
 # Lifecycle state (see design/season-state.md) — the site renders off this,
@@ -185,12 +185,12 @@ matchups:
   - { week: 16, home: sturmanator15, away: whowonthelastsuperbowl, home_score: 102.3, away_score: 88.1, playoff: true }
   - { week: 16, home: theoceanpulse, away: shawne2520997, home_score: 95.4, away_score: 97.6, playoff: true }
   - { week: 16, home: zachzoske, away: gganoom, home_score: 146.5, away_score: 88.7, playoff: true }
-  - { week: 17, home: kevbots22, away: gganoom, playoff: true, played: false, home_proj: 127.35, away_proj: 129.21 }
-  - { week: 17, home: lukstein, away: theoceanpulse, playoff: true, played: false, home_proj: 101.71, away_proj: 101.46 }
+  - { week: 17, home: kevbots22, away: gganoom, playoff: true, played: false, home_proj: 124.78, away_proj: 129.51 }
+  - { week: 17, home: lukstein, away: theoceanpulse, playoff: true, played: false, home_proj: 101.71, away_proj: 103.11 }
   - { week: 17, home: purpsworth, away: shawne2520997, playoff: true, played: false, home_proj: 101.52, away_proj: 109.83 }
-  - { week: 17, home: schirmerj, away: alexandra, playoff: true, played: false, home_proj: 101.36, away_proj: 94.17 }
-  - { week: 17, home: sturmanator15, away: whowonthelastsuperbowl, playoff: true, played: false, home_proj: 141.78, away_proj: 97.64 }
-  - { week: 17, home: zachzoske, away: jackperkins74, playoff: true, played: false, home_proj: 129.22, away_proj: 121.98 }
+  - { week: 17, home: schirmerj, away: alexandra, playoff: true, played: false, home_proj: 81.81, away_proj: 95.79 }
+  - { week: 17, home: sturmanator15, away: whowonthelastsuperbowl, playoff: true, played: false, home_proj: 141.9, away_proj: 97.81 }
+  - { week: 17, home: zachzoske, away: jackperkins74, playoff: true, played: false, home_proj: 129.22, away_proj: 122.88 }
 
 # Completed trades this season (franchise-keyed). ESPN reveals a trade's
 # contents only to its participants, so trades no merged account was in
@@ -454,14 +454,14 @@ transactions_known: true
 transactions:
   alexandra: { adds: 18, drops: 17, moves: 35 }
   gganoom: { adds: 19, drops: 13, moves: 32 }
-  jackperkins74: { adds: 79, drops: 60, moves: 139 }
+  jackperkins74: { adds: 81, drops: 62, moves: 143 }
   kevbots22: { adds: 10, drops: 8, moves: 18 }
   lukstein: { adds: 32, drops: 25, moves: 57 }
   purpsworth: { adds: 21, drops: 11, moves: 32 }
   schirmerj: { adds: 28, drops: 27, moves: 55 }
   shawne2520997: { adds: 45, drops: 36, moves: 81 }
   sturmanator15: { adds: 46, drops: 42, moves: 88 }
-  theoceanpulse: { adds: 50, drops: 41, moves: 91 }
+  theoceanpulse: { adds: 51, drops: 42, moves: 93 }
   whowonthelastsuperbowl: { adds: 32, drops: 16, moves: 48 }
   zachzoske: { adds: 68, drops: 48, moves: 116 }
 
@@ -768,6 +768,14 @@ rosters:
     via: add
     week: 17
     waiver: true
+  - player: Lucky Jackson
+    via: add
+    week: 17
+    waiver: false
+  - player: Ray Davis
+    via: add
+    week: 17
+    waiver: false
   - player: Samaje Perine
     via: add
     week: 17
