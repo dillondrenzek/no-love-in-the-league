@@ -1,6 +1,6 @@
 season: 2026
 week: 17
-captured_at: '2027-01-01T01:01:10+00:00'
+captured_at: '2027-01-01T05:00:03+00:00'
 rosters:
 - manager_id: '{1C08B299-B471-49F1-88B2-99B47149F176}'
   team_id: 1
@@ -26,7 +26,7 @@ rosters:
     pos: WR
     starter: true
     proj: 12.12
-    actual: null
+    actual: 19.4
     injury: ''
     pro_team: BAL
     bye_week: 13
@@ -134,7 +134,7 @@ rosters:
     pos: QB
     starter: true
     proj: 22.54
-    actual: null
+    actual: 36.6
     injury: ''
     pro_team: CIN
     bye_week: 6
@@ -198,7 +198,7 @@ rosters:
     pos: WR
     starter: true
     proj: 11.7
-    actual: null
+    actual: 14.1
     injury: ''
     pro_team: CIN
     bye_week: 6
@@ -370,7 +370,7 @@ rosters:
     pos: D/ST
     starter: true
     proj: 3.55
-    actual: null
+    actual: -4.0
     injury: ''
     pro_team: BAL
     bye_week: 13
@@ -654,7 +654,7 @@ rosters:
     pos: RB
     starter: true
     proj: 11.19
-    actual: null
+    actual: 6.7
     injury: ''
     pro_team: CIN
     bye_week: 6
@@ -778,7 +778,7 @@ rosters:
     pos: WR
     starter: true
     proj: 17.33
-    actual: null
+    actual: 42.5
     injury: ''
     pro_team: CIN
     bye_week: 6
@@ -794,7 +794,7 @@ rosters:
     pos: QB
     starter: false
     proj: 0.0
-    actual: null
+    actual: 0.0
     injury: INJURY_RESERVE
     pro_team: BAL
     bye_week: 13
@@ -898,7 +898,7 @@ rosters:
     pos: K
     starter: true
     proj: 8.81
-    actual: null
+    actual: 17.0
     injury: ''
     pro_team: CIN
     bye_week: 6
@@ -1042,7 +1042,7 @@ rosters:
     pos: RB
     starter: true
     proj: 11.69
-    actual: null
+    actual: 24.2
     injury: ''
     pro_team: BAL
     bye_week: 13
@@ -1346,7 +1346,7 @@ rosters:
     pos: RB
     starter: true
     proj: 11.07
-    actual: null
+    actual: 12.0
     injury: ''
     pro_team: BAL
     bye_week: 13
@@ -1436,7 +1436,7 @@ rosters:
     bye_week: 11
   - player: Kaelon Black
     pos: RB
-    starter: false
+    starter: true
     proj: 14.92
     actual: null
     injury: ''
@@ -1516,7 +1516,7 @@ rosters:
     bye_week: 8
   - player: Tommy Tremble
     pos: TE
-    starter: true
+    starter: false
     proj: 4.94
     actual: null
     injury: ''

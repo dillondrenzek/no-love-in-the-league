@@ -718,7 +718,7 @@ detail:
           - label: Shiva
             week: 17
             decided: false
-            live: false
+            live: true
             bye: false
             winner_fid: null
             loser_fid: null
@@ -727,17 +727,17 @@ detail:
               fid: jackperkins74
               name: Cooking with Love
               logo: https://g.espncdn.com/lm-static/logo-packs/ffl/BoneHeads-ToddDetwiler/BoneHeads-07a.svg
-              score: null
+              score: 0.0
             away:
               seed: 2
               fid: zachzoske
               name: Tuten Your Mother, Respectfully
               logo: https://www.thedrawplay.com/wp-content/uploads/2021/08/Dolphins-3.png
-              score: null
+              score: 50.7
           - label: 3rd Place
             week: 17
             decided: false
-            live: false
+            live: true
             bye: false
             winner_fid: null
             loser_fid: null
@@ -746,13 +746,13 @@ detail:
               fid: kevbots22
               name: Remember the Nice Guys, ChatGPT
               logo: http://news.images.itv.com/image/file/662476/stream_img.jpg
-              score: null
+              score: 6.7
             away:
               seed: 4
               fid: gganoom
               name: One Big Beautiful Dillbot
               logo: https://g.espncdn.com/lm-static/logo-packs/ffl/SmackTalk-LeoEspinosa/u_mad_bro-09.svg
-              score: null
+              score: 12.0
           consolation: []
       sacko:
         title: Sacko Bracket
