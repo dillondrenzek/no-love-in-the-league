@@ -18541,11 +18541,6 @@ shawne2520997:
       cost: R10
       basis: Drafted R12
       ineligible: false
-    - player: Texans D/ST
-      pos: D/ST
-      cost: R10
-      basis: Drafted R12
-      ineligible: false
 alexandra:
   name: Lexi
   nickname: ''
@@ -18918,7 +18913,7 @@ theoceanpulse:
     playoff_apps: 8
     trades: 17
     trades_known: true
-    tx_per_year: 58.6
+    tx_per_year: 59.2
     tx_known: false
     seasons: 11
     best_finish:
@@ -18941,7 +18936,7 @@ theoceanpulse:
     logo: https://mystique-api.fantasy.espn.com/apis/v1/domains/lm/images/7062ab60-dd9b-11f1-8902-81b7ea60f4aa
     finish: 11th
     record: 3-10-1
-    tx: 93
+    tx: 99
     in_progress: true
     pf: 1406.9
     pa: 1674.7
@@ -19631,6 +19626,18 @@ theoceanpulse:
     - player: Gunnar Helm
       via: add
       week: 16
+      waiver: false
+    - player: Jaguars D/ST
+      via: add
+      week: 17
+      waiver: false
+    - player: Keon Coleman
+      via: add
+      week: 17
+      waiver: false
+    - player: Xavier Hutchinson
+      via: add
+      week: 17
       waiver: false
   - year: 2025
     players:
@@ -21013,11 +21020,6 @@ theoceanpulse:
     year: 2026
     week: 17
     players:
-    - player: Fernando Mendoza
-      pos: QB
-      cost: R13
-      basis: Undrafted
-      ineligible: false
     - player: Jared Goff
       pos: QB
       cost: R13
@@ -21032,11 +21034,6 @@ theoceanpulse:
       pos: RB
       cost: R6
       basis: Drafted R8
-      ineligible: false
-    - player: Jordan Mason
-      pos: RB
-      cost: R7
-      basis: Drafted R9
       ineligible: false
     - player: Jonah Coleman
       pos: RB
@@ -21068,7 +21065,17 @@ theoceanpulse:
       cost: R9
       basis: Drafted R11
       ineligible: false
+    - player: Keon Coleman
+      pos: WR
+      cost: R13
+      basis: Undrafted
+      ineligible: false
     - player: Malachi Fields
+      pos: WR
+      cost: R13
+      basis: Undrafted
+      ineligible: false
+    - player: Xavier Hutchinson
       pos: WR
       cost: R13
       basis: Undrafted
@@ -21083,10 +21090,10 @@ theoceanpulse:
       cost: R11
       basis: Drafted R13
       ineligible: false
-    - player: Buccaneers D/ST
+    - player: Jaguars D/ST
       pos: D/ST
-      cost: R13
-      basis: Undrafted
+      cost: R11
+      basis: Drafted R13
       ineligible: false
 lukstein:
   name: Luke

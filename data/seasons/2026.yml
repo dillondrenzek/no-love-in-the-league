@@ -4,7 +4,7 @@
 
 season: 2026
 source: the-league-espn-api
-updated_at: 2027-01-01T19:27:15+00:00
+updated_at: 2027-01-02T00:59:04+00:00
 weeks_in_regular_season: 14
 
 # Lifecycle state (see design/season-state.md) — the site renders off this,
@@ -185,12 +185,12 @@ matchups:
   - { week: 16, home: sturmanator15, away: whowonthelastsuperbowl, home_score: 102.3, away_score: 88.1, playoff: true }
   - { week: 16, home: theoceanpulse, away: shawne2520997, home_score: 95.4, away_score: 97.6, playoff: true }
   - { week: 16, home: zachzoske, away: gganoom, home_score: 146.5, away_score: 88.7, playoff: true }
-  - { week: 17, home: kevbots22, away: gganoom, home_score: 6.7, away_score: 12.0, playoff: true, final: false, home_proj: 124.78, away_proj: 129.45 }
-  - { week: 17, home: lukstein, away: theoceanpulse, playoff: true, played: false, home_proj: 100.16, away_proj: 103.44 }
-  - { week: 17, home: purpsworth, away: shawne2520997, playoff: true, played: false, home_proj: 101.49, away_proj: 119.61 }
-  - { week: 17, home: schirmerj, away: alexandra, home_score: -4.0, away_score: 59.5, playoff: true, final: false, home_proj: 85.25, away_proj: 95.79 }
-  - { week: 17, home: sturmanator15, away: whowonthelastsuperbowl, home_score: 19.4, away_score: 24.2, playoff: true, final: false, home_proj: 142.39, away_proj: 81.39 }
-  - { week: 17, home: zachzoske, away: jackperkins74, home_score: 50.7, away_score: 0.0, playoff: true, final: false, home_proj: 129.3, away_proj: 124.45 }
+  - { week: 17, home: kevbots22, away: gganoom, home_score: 6.7, away_score: 12.0, playoff: true, final: false, home_proj: 124.73, away_proj: 129.98 }
+  - { week: 17, home: lukstein, away: theoceanpulse, playoff: true, played: false, home_proj: 98.97, away_proj: 105.88 }
+  - { week: 17, home: purpsworth, away: shawne2520997, playoff: true, played: false, home_proj: 101.51, away_proj: 131.4 }
+  - { week: 17, home: schirmerj, away: alexandra, home_score: -4.0, away_score: 59.5, playoff: true, final: false, home_proj: 85.52, away_proj: 101.0 }
+  - { week: 17, home: sturmanator15, away: whowonthelastsuperbowl, home_score: 19.4, away_score: 24.2, playoff: true, final: false, home_proj: 131.15, away_proj: 81.37 }
+  - { week: 17, home: zachzoske, away: jackperkins74, home_score: 50.7, away_score: 0.0, playoff: true, final: false, home_proj: 132.1, away_proj: 125.35 }
 
 # Completed trades this season (franchise-keyed). ESPN reveals a trade's
 # contents only to its participants, so trades no merged account was in
@@ -461,7 +461,7 @@ transactions:
   schirmerj: { adds: 28, drops: 27, moves: 55 }
   shawne2520997: { adds: 45, drops: 36, moves: 81 }
   sturmanator15: { adds: 46, drops: 42, moves: 88 }
-  theoceanpulse: { adds: 51, drops: 42, moves: 93 }
+  theoceanpulse: { adds: 54, drops: 45, moves: 99 }
   whowonthelastsuperbowl: { adds: 32, drops: 16, moves: 48 }
   zachzoske: { adds: 68, drops: 48, moves: 116 }
 
@@ -2409,6 +2409,18 @@ rosters:
   - player: Gunnar Helm
     via: add
     week: 16
+    waiver: false
+  - player: Jaguars D/ST
+    via: add
+    week: 17
+    waiver: false
+  - player: Keon Coleman
+    via: add
+    week: 17
+    waiver: false
+  - player: Xavier Hutchinson
+    via: add
+    week: 17
     waiver: false
   kevbots22:
   - player: Chase Brown
